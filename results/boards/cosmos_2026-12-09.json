@@ -1,0 +1,93 @@
+{
+ "source": "https://ytu-ce-cosmos-turkish-speech-benchmark.hf.space/",
+ "board_date": "2026-12-09",
+ "fetched": "2026-12-10",
+ "note": "Published by COSMOS on their own unpublished sets, not measured by us. Ranked by WER on real calls. Rows 1 to 12 kept: every open model this repo compares and every system ahead of them.",
+ "systems": 19,
+ "rows": [
+  {
+   "rank": 1,
+   "system": "CBOT ASR",
+   "type": "own",
+   "real_wer": 4.01,
+   "syn_wer": 2.25
+  },
+  {
+   "rank": 2,
+   "system": "Sestek STT",
+   "type": "api",
+   "real_wer": 5.41,
+   "syn_wer": 5.81
+  },
+  {
+   "rank": 3,
+   "system": "Speechmatics",
+   "type": "api",
+   "real_wer": 16.67,
+   "syn_wer": 7.88
+  },
+  {
+   "rank": 4,
+   "system": "Deepgram Nova-3",
+   "type": "api",
+   "real_wer": 18.24,
+   "syn_wer": 2.4
+  },
+  {
+   "rank": 5,
+   "system": "Freya",
+   "type": "api",
+   "real_wer": 18.59,
+   "syn_wer": 6.6
+  },
+  {
+   "rank": 6,
+   "system": "MAI-Transcribe-2",
+   "type": "api",
+   "real_wer": 20.16,
+   "syn_wer": 2.89
+  },
+  {
+   "rank": 7,
+   "system": "Gemini 3.5 Transcribe",
+   "type": "api",
+   "real_wer": 20.16,
+   "syn_wer": 2.46
+  },
+  {
+   "rank": 8,
+   "system": "Kashgari Large 1.0",
+   "type": "open",
+   "real_wer": 22.25,
+   "syn_wer": 4.81
+  },
+  {
+   "rank": 9,
+   "system": "TurkMedSTT Whisper large-v3 Turkish General",
+   "type": "open",
+   "real_wer": 22.34,
+   "syn_wer": 4.77
+  },
+  {
+   "rank": 10,
+   "system": "balbal-v2-manas",
+   "type": "open",
+   "real_wer": 23.56,
+   "syn_wer": 2.34
+  },
+  {
+   "rank": 11,
+   "system": "TurkMedSTT Whisper large-v3 Turkish Medical",
+   "type": "open",
+   "real_wer": 24.0,
+   "syn_wer": 3.01
+  },
+  {
+   "rank": 12,
+   "system": "Bitig Large 1.0",
+   "type": "open",
+   "real_wer": 24.43,
+   "syn_wer": 3.77
+  }
+ ]
+}

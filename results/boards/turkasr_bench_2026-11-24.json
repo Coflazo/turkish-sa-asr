@@ -1,0 +1,102 @@
+{
+ "source": "https://huggingface.co/spaces/yagmurtuncer/turkish-asr-leaderboard/resolve/main/turkasr_bench.json",
+ "version": "2026-11-24",
+ "fetched": "2026-12-10",
+ "note": "Published by the board's maintainer, not measured by us. Setting num: raw + digits verbalized in Turkish (48 → kırk sekiz)",
+ "utterances": 5200,
+ "models": 33,
+ "top5": [
+  {
+   "rank": 1,
+   "model": "bitig-large-v1.0",
+   "hf_id": "turkish-sa-asr/bitig-large-v1.0",
+   "wer": 12.04,
+   "rank_ci95": [
+    1,
+    3
+   ]
+  },
+  {
+   "rank": 2,
+   "model": "whisper-tr-turkmedstt-medical",
+   "hf_id": "turkmedstt/whisper-large-v3-turkish-medical",
+   "wer": 12.08,
+   "rank_ci95": [
+    1,
+    3
+   ]
+  },
+  {
+   "rank": 3,
+   "model": "kashgari-large-v1.0",
+   "hf_id": "turkish-sa-asr/kashgari-large-v1.0",
+   "wer": 12.37,
+   "rank_ci95": [
+    1,
+    7
+   ]
+  },
+  {
+   "rank": 4,
+   "model": "whisper-tr-turkmedstt",
+   "hf_id": "turkmedstt/whisper-large-v3-turkish-general",
+   "wer": 12.39,
+   "rank_ci95": [
+    3,
+    4
+   ]
+  },
+  {
+   "rank": 5,
+   "model": "large-v3",
+   "hf_id": "openai/whisper-large-v3",
+   "wer": 12.83,
+   "rank_ci95": [
+    4,
+    7
+   ]
+  }
+ ],
+ "adjacent_pairs_top5": [
+  {
+   "better": "bitig-large-v1.0",
+   "worse": "whisper-tr-turkmedstt-medical",
+   "diff": -0.0004,
+   "ci95": [
+    -0.003,
+    0.0025
+   ],
+   "significant": false
+  },
+  {
+   "better": "whisper-tr-turkmedstt-medical",
+   "worse": "kashgari-large-v1.0",
+   "diff": -0.0028,
+   "ci95": [
+    -0.0089,
+    0.0017
+   ],
+   "significant": false
+  },
+  {
+   "better": "kashgari-large-v1.0",
+   "worse": "whisper-tr-turkmedstt",
+   "diff": -0.0002,
+   "ci95": [
+    -0.0054,
+    0.0064
+   ],
+   "significant": false
+  },
+  {
+   "better": "whisper-tr-turkmedstt",
+   "worse": "large-v3",
+   "diff": -0.0044,
+   "ci95": [
+    -0.0077,
+    -0.0008
+   ],
+   "significant": true
+  }
+ ]
+}

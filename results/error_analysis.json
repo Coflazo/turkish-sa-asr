@@ -1,0 +1,178 @@
+{
+ "normalizer": "tr-norm-v1",
+ "unit": "errors per 100 reference words",
+ "sets": {
+  "fleurs_tr_test": {
+   "bitig-large-v1.0": {
+    "letters": 0.11,
+    "suffix": 1.02,
+    "other": 1.65,
+    "deleted": 0.39,
+    "inserted": 1.53,
+    "compound": 0.74,
+    "wer": 4.69,
+    "ref_words": 12948,
+    "lowercase_outputs": 0
+   },
+   "kashgari-large-v1.0": {
+    "letters": 0.07,
+    "suffix": 0.84,
+    "other": 1.71,
+    "deleted": 0.32,
+    "inserted": 1.58,
+    "compound": 0.68,
+    "wer": 4.53,
+    "ref_words": 12948,
+    "lowercase_outputs": 0
+   },
+   "whisper-large-v3": {
+    "letters": 0.09,
+    "suffix": 1.14,
+    "other": 2.3,
+    "deleted": 0.28,
+    "inserted": 2.24,
+    "compound": 0.86,
+    "wer": 6.05,
+    "ref_words": 12948,
+    "lowercase_outputs": 0
+   }
+  },
+  "cv17_tr_test": {
+   "bitig-large-v1.0": {
+    "letters": 0.23,
+    "suffix": 1.56,
+    "other": 3.14,
+    "deleted": 0.65,
+    "inserted": 0.51,
+    "compound": 0.65,
+    "wer": 6.09,
+    "ref_words": 11655,
+    "lowercase_outputs": 0
+   },
+   "kashgari-large-v1.0": {
+    "letters": 0.14,
+    "suffix": 1.39,
+    "other": 2.88,
+    "deleted": 0.51,
+    "inserted": 0.47,
+    "compound": 0.48,
+    "wer": 5.39,
+    "ref_words": 11655,
+    "lowercase_outputs": 1
+   },
+   "whisper-large-v3": {
+    "letters": 0.28,
+    "suffix": 1.76,
+    "other": 4.29,
+    "deleted": 0.81,
+    "inserted": 0.76,
+    "compound": 0.74,
+    "wer": 7.9,
+    "ref_words": 11655,
+    "lowercase_outputs": 0
+   }
+  },
+  "worldspeech_tr_heldout": {
+   "bitig-large-v1.0": {
+    "letters": 0.14,
+    "suffix": 1.94,
+    "other": 3.06,
+    "deleted": 1.37,
+    "inserted": 2.96,
+    "compound": 0.71,
+    "wer": 9.48,
+    "ref_words": 25921,
+    "lowercase_outputs": 3
+   },
+   "kashgari-large-v1.0": {
+    "letters": 0.03,
+    "suffix": 1.25,
+    "other": 1.77,
+    "deleted": 1.53,
+    "inserted": 2.03,
+    "compound": 0.29,
+    "wer": 6.6,
+    "ref_words": 25921,
+    "lowercase_outputs": 2
+   },
+   "whisper-large-v3": {
+    "letters": 0.14,
+    "suffix": 1.93,
+    "other": 3.24,
+    "deleted": 1.5,
+    "inserted": 2.78,
+    "compound": 0.65,
+    "wer": 9.59,
+    "ref_words": 25921,
+    "lowercase_outputs": 3
+   }
+  },
+  "mediaspeech_tr": {
+   "bitig-large-v1.0": {
+    "letters": 0.05,
+    "suffix": 1.99,
+    "other": 2.88,
+    "deleted": 3.2,
+    "inserted": 2.04,
+    "compound": 0.86,
+    "wer": 10.16,
+    "ref_words": 29713,
+    "lowercase_outputs": 0
+   },
+   "kashgari-large-v1.0": {
+    "letters": 0.05,
+    "suffix": 1.82,
+    "other": 4.05,
+    "deleted": 1.9,
+    "inserted": 3.47,
+    "compound": 3.04,
+    "wer": 11.28,
+    "ref_words": 29713,
+    "lowercase_outputs": 614
+   },
+   "whisper-large-v3": {
+    "letters": 0.04,
+    "suffix": 2.03,
+    "other": 3.1,
+    "deleted": 4.17,
+    "inserted": 1.87,
+    "compound": 0.88,
+    "wer": 11.21,
+    "ref_words": 29713,
+    "lowercase_outputs": 0
+   }
+  }
+ },
+ "all_sets": {
+  "bitig-large-v1.0": {
+   "letters": 0.11,
+   "suffix": 1.75,
+   "other": 2.78,
+   "deleted": 1.79,
+   "inserted": 2.03,
+   "compound": 0.76,
+   "wer": 8.47,
+   "ref_words": 80237
+  },
+  "kashgari-large-v1.0": {
+   "letters": 0.06,
+   "suffix": 1.41,
+   "other": 2.76,
+   "deleted": 1.32,
+   "inserted": 2.26,
+   "compound": 1.4,
+   "wer": 7.82,
+   "ref_words": 80237
+  },
+  "whisper-large-v3": {
+   "letters": 0.12,
+   "suffix": 1.81,
+   "other": 3.19,
+   "deleted": 2.19,
+   "inserted": 2.07,
+   "compound": 0.78,
+   "wer": 9.38,
+   "ref_words": 80237
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "note": "Kashgari and Bitig keep the whisper-large-v3 architecture (1.55B parameters), so they run at its speed. RTF is decode seconds over audio seconds for the whole set, so lower is faster.",
+ "weights": {
+  "ctranslate2_float16_bytes": 3087284237
+ },
+ "kaggle_t4": {
+  "hardware": "Kaggle, 2 x NVIDIA T4, one worker per GPU, CTranslate2",
+  "set": "fleurs_tr_dev, 338 utterances, 4,034 s of audio",
+  "decoding": "beam 5, no timestamps, no previous text conditioning",
+  "rows": [
+   {"model": "openai/whisper-large-v3", "compute": "float16", "rtf": 0.0447},
+   {"model": "an earlier Turkish fine tune of the same architecture", "compute": "float16", "rtf": 0.0458},
+   {"model": "an earlier Turkish fine tune of the same architecture", "compute": "int8_float16", "rtf": 0.0438}
+  ],
+  "int8_cost": {
+   "model": "the same earlier fine tune",
+   "wer_float16": 5.67,
+   "wer_int8_float16": 5.96,
+   "diff_points": 0.29,
+   "ci95_points": [-0.06, 0.73],
+   "bootstrap": "paired, resampling sentences, 10,000 resamples"
+  }
+ },
+ "laptop_rtx_4050": {
+  "hardware": "NVIDIA RTX 4050 laptop GPU, 6 GB, faster-whisper, int8_float16",
+  "set": "first 40 utterances of fleurs_tr_dev, 501 s of audio",
+  "decoding": "Silero VAD chunks, beam 5, no timestamp tokens, word alignment on, batch 1",
+  "rows": [
+   {"model": "Kashgari Large 1.0", "rtf": 0.0811},
+   {"model": "openai/whisper-large-v3", "rtf": 0.0807}
+  ]
+ },
+ "cpu_smoke": {
+  "hardware": "Kaggle CPU, int8",
+  "set": "20 utterances of fleurs_tr_dev",
+  "rule": "the run exits 0 and its WER is within 1.0 point of the stored WER",
+  "rows": [
+   {"model": "Kashgari Large 1.0", "wer": 4.89, "pass": true},
+   {"model": "Bitig Large 1.0", "wer": 4.89, "pass": true}
+  ]
+ }
+}
