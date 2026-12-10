@@ -4,6 +4,33 @@ Every number in the README is listed here with the file that holds it and the co
 in percent after tr-norm-v1 unless a row says otherwise. Intervals are 95% paired block bootstrap intervals on
 the difference in WER points, ours minus theirs.
 
+## Normalization (Section 1)
+
+The example sentence is rebuilt with `python -c "from tsa.text.normalize import normalize; print(normalize(s,
+version=v))"` for v in tr-norm-v1 and tr-norm-v2. The Open ASR Leaderboard numbers are Doruk Dumlu's, measured with
+the board's own scoring code. They are not ours, and his gist reruns them without a GPU.
+
+| Claim | Value | Source |
+|---|---|---|
+| whisper-large-v3-turbo on FLEURS tr test, Whisper's basic normalizer, plain WER | 7.03 | Dumlu (2026a), table 1 |
+| Same, the board's multilingual path | 4.41 | same |
+| Same path, without writing digits as words | 4.98 | Dumlu (2026a), table 2 |
+| Turkish casing alone on that path | 4.33, so 0.08 points | Dumlu (2026a), table 3 |
+| All six Turkish fixes, turbo and whisper-medium | 3.94 and 6.29, from 4.41 and 6.82 | same |
+
+## Worked example (Section 3)
+
+FLEURS test clip `7863199354759930199`, outputs in `results/hyps/fleurs_tr_test.json.gz`, reference from
+`scripts/fetch_refs.py`, both through tr-norm-v1 and aligned with jiwer.
+
+| Claim | Value |
+|---|---|
+| Reference words | 12 |
+| whisper-large-v3: substitutions, deletions, insertions | 2, 0, 0, so 16.7% WER on the sentence |
+| Kashgari and Bitig | 0 errors |
+
+The *tüfeği ile* example in Section 5 is FLEURS clip `6287505816645827074`, from the same files.
+
 ## Sealed test sets
 
 Rebuild with `python scripts/fetch_refs.py` and then `python scripts/score_sealed.py --refs refs --speakers

@@ -1,12 +1,17 @@
 # Kashgari and Bitig: open speech recognition for Turkish
 
-Kashgari and Bitig are two Turkish speech to text models, fine tuned from whisper-large-v3. On the FLEURS Turkish
-test set, Kashgari gets 4.53% of words wrong and Bitig 4.69%, against 6.05% for whisper-large-v3 decoded the same
-way. For Kashgari that is 1.53 points fewer errors, with a 95% interval of 1.09 to 1.98. Bitig is Apache 2.0 and free
-for commercial use. Kashgari is shared for research only.
+<p align="center">
+  <img src="docs/figures/film.webp" width="720" alt="A 25 second silent film. Two open Turkish speech models, Kashgari and Bitig. On the FLEURS test set, whisper-large-v3 has a word error rate of 6.05%, Kashgari 4.53% and Bitig 4.69%. On TurkASR-Bench, Bitig is first and Kashgari third of 33 models, and the top four are within 0.35 points. Kashgari is for research. Bitig is Apache 2.0 and free for commercial use.">
+</p>
 
-This page is the technical report behind both models. Every number in it points to a file in this repo, and one
-command rebuilds them.
+Kashgari and Bitig are two speech-to-text models for Turkish, fine-tuned from whisper-large-v3 (Radford et al.,
+2023). On the FLEURS Turkish test set, Kashgari gets 4.53% of words wrong and Bitig 4.69%, against 6.05% for
+whisper-large-v3 decoded the same way. For Kashgari that is 1.53 points fewer errors, with a 95% interval of 1.09 to
+1.98. Bitig is released under Apache 2.0 and is free for commercial use. Kashgari is shared for research only.
+
+This page is the technical report behind both models. We describe why Turkish is hard to score, what we built, how
+we scored it, and where the models still fail. Every number points to a file in this repo, and one command rebuilds
+them.
 
 [Bitig on Hugging Face](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) ·
 [Kashgari on Hugging Face](https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0) ·
@@ -56,36 +61,62 @@ pip install -e ".[transcribe]"
 python -m tsa.transcribe turkish-sa-asr/bitig-large-v1.0 my_audio/ out.jsonl   # add --long for files over 30 s
 ```
 
-## 1. Why Turkish needs its own scoring
+## 1. Scoring Turkish
 
-Turkish builds words by adding suffixes. "Evlerinizden" means "from your houses", and one wrong suffix makes the
-whole word an error. The alphabet has a dotted and a dotless i (i, ı, İ, I), and lowercasing with the default Unicode
-rules turns "I" into "i" instead of "ı". Proper nouns take their suffixes after an apostrophe, as in "Ankara'da"
-(Türk Dil Kurumu, n.d.-b). Numbers can be written as digits or as words ("15" or "on beş"), and the spelling guide of
-the Türk Dil Kurumu (TDK) allows both in many places (Türk Dil Kurumu, n.d.-a).
+How many words did a model get wrong? For English the answer is nearly settled before the question is asked. For
+Turkish it is not. Turkish builds words by adding suffixes: *evlerinizden* means "from your houses", so one wrong
+suffix makes the whole word an error. The alphabet has a dotted and a dotless i (i, ı, İ, I), and lowercasing with
+the default Unicode rules turns I into i instead of ı. Proper nouns take their suffixes after an apostrophe, as in
+*Ankara'da* (Türk Dil Kurumu, n.d.-b). Numbers can be written as digits or as words (*15* or *on beş*), and the
+spelling guide of the Türk Dil Kurumu (TDK) allows both in many places (Türk Dil Kurumu, n.d.-c).
 
-So a model can write the right words in a different but valid form and still be marked wrong. A plain step that
-lowercases and strips punctuation does not fix that for Turkish. Before scoring anything, I wrote a normalizer for
-it, tr-norm-v1 (`src/tsa/text/normalize.py`). It runs on the reference and on the output alike:
+A model can therefore write the right words in a different but valid form and still be marked wrong. Systems
+normally normalize text before computing an error rate (Jurafsky & Martin, 2026, Chapter 16), but the rules written
+for English (bracketed notes, filled pauses, contractions, English number words, US and UK spelling) handle neither
+Turkish casing nor suffixes after an apostrophe nor Turkish number words. So before we
+scored anything, we wrote a **normalizer** for Turkish: a function that maps both the reference and the model output
+to one written form, so that only real differences remain. We call it tr-norm-v1 (`src/tsa/text/normalize.py`). It
+applies four rules to both sides:
 
 * It lowercases with Turkish rules, so I becomes ı and İ becomes i.
-* It removes punctuation, apostrophes and circumflexes, so "kâğıt" and "kağıt" match.
-* It writes every number as Turkish words, percent signs included ("%3,5" becomes "yüzde üç virgül beş").
-* It drops bracketed notes such as "(alkışlar)".
+* It removes punctuation, apostrophes and circumflexes, so *kâğıt* and *kağıt* match.
+* It writes every number as Turkish words, percent signs included (*%3,5* becomes *yüzde üç virgül beş*).
+* It drops bracketed notes such as *(alkışlar)*.
 
-Spelling and suffix errors still count. A second version, tr-norm-v2, reads ordinals ("3. madde" is "üçüncü madde")
-and dotted dates the way the TDK guide writes them (Türk Dil Kurumu, n.d.-a). Every claim below has to hold under
-both versions, so no result depends on how one normalizer reads numbers.
+Here is what it does to one sentence:
 
-## 2. What was built
+```
+input        Kanunun 3. maddesi İstanbul'da nüfusun %3,5 arttığını yazar (alkışlar).
+tr-norm-v1   kanunun üç maddesi istanbulda nüfusun yüzde üç virgül beş arttığını yazar
+tr-norm-v2   kanunun üçüncü maddesi istanbulda nüfusun yüzde üç virgül beş arttığını yazar
+```
+
+Spelling and suffix errors still count. The two versions differ in one place: tr-norm-v2 reads an ordinal such as
+*3. madde* as *üçüncü madde*, and reads dotted dates, the way the TDK guide writes them (Türk Dil Kurumu, n.d.-c).
+Every claim below has to hold under both versions, so no result depends on how one normalizer reads numbers.
+
+How much does normalization move a Turkish score? Doruk Dumlu measured it independently, on the scoring path of the
+Open ASR Leaderboard (Srivastav et al., 2025), the public board for speech recognition that Hugging Face runs
+(Dumlu, 2026a, 2026b). On the FLEURS Turkish test set, whisper-large-v3-turbo scores 7.03% WER under Whisper's basic
+normalizer and 4.41% under the board's multilingual path. Six Turkish fixes on top of that path (Turkish casing, the
+ordinal dot, the percent sign, circumflexes, joined apostrophes and the spoken bracket *parantez içinde*) bring it to
+3.94%, and whisper-medium goes from 6.82% to 6.29%. Casing alone is worth only 0.08 points there, because the board
+already removes punctuation and joins split words. Numbers matter more: without the step that writes digits as
+words, turbo scores 4.98% instead of 4.41%. A gap of this size is larger than many of the differences between
+systems in Section 4. This is why tr-norm-v1 was written and committed before any sealed score existed.
+
+## 2. What we built
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/approach-dark.svg">
-  <img alt="Bitig is fine tuned from whisper-large-v3 on speech whose licences allow commercial use. Kashgari is fine tuned on that speech and on speech licensed for research only. Both are scored with the tr-norm-v1 normalizer on four sealed test sets, with paired block bootstrap intervals and a protocol fixed in advance." src="docs/figures/approach-light.svg" width="760">
+  <img alt="Bitig is fine-tuned from whisper-large-v3 on speech whose licences allow commercial use. Kashgari is fine-tuned on that speech and on speech licensed for research only. Both are scored with the tr-norm-v1 normalizer on four sealed test sets, with paired block bootstrap intervals and a protocol fixed in advance." src="docs/figures/approach-light.svg" width="760">
 </picture>
 
-Both models start from whisper-large-v3 (Radford et al., 2023) and are fine tuned on Turkish speech. The two lines
-differ only in what data they may learn from.
+**Figure 1.** The two model lines. Both start from whisper-large-v3 and are scored the same way. They differ only in
+what data they may learn from.
+
+Both models start from whisper-large-v3 (Radford et al., 2023) and are fine-tuned on Turkish speech. The licence of
+the training speech decides which line a model belongs to:
 
 * **Bitig** learns only from speech whose licence allows commercial use. It never sees Kashgari, its outputs or the
   research data, which is what lets it ship under Apache 2.0.
@@ -96,11 +127,35 @@ differ only in what data they may learn from.
 All training ran on Kaggle's free notebooks. The data mix, filtering and training settings are not part of this
 release. The model cards list the public training sets.
 
-## 3. How the models were scored
+## 3. How we scored the models
 
-The rules were written down and committed before the scores existed. Both models were frozen on 7 December 2026,
-and each test set was scored once per frozen model. `docs/protocol.md` has the full protocol, and its table of SHA256
-hashes fixes the content of every pre registration file together with its commit time.
+The rules came first. We wrote them down and committed them before any score existed, froze both models on 7
+December 2026, and scored each test set once per frozen model. `docs/protocol.md` has the full protocol, and its
+table of SHA256 hashes fixes the content of every pre-registration file together with its commit time.
+
+### Word error rate
+
+The standard metric for speech recognition is the **word error rate** (WER). We align the normalized output with the
+normalized reference by minimum edit distance and count the words that were substituted (S), deleted (D) and
+inserted (I). With N words in the reference, the word error rate is:
+
+$$\mathrm{WER} = 100 \times \frac{S + D + I}{N}$$
+
+Because insertions count, WER can exceed 100%. A score over a whole test set pools the errors and the reference
+words of all its utterances before dividing.
+
+Let's work through one sentence from the FLEURS test set (clip `7863199354759930199`). The reader says *oluşur*
+("is made of") twice, and whisper-large-v3 writes *oluşuyor* both times:
+
+```
+REF   evrendeki her şey maddeden oluşur   her madde atomlar denilen küçük parçacıklardan oluşur
+HYP   evrendeki her şey maddeden oluşuyor her madde atomlar denilen küçük parçacıklardan oluşuyor
+                                 S                                                       S
+```
+
+The stem is right and the tense suffix is wrong, twice. That is 2 substitutions in 12 words, a WER of 16.7% on this
+sentence, although every stem was heard correctly. Kashgari and Bitig both write *oluşur*. Much of what separates
+Turkish systems is errors of this kind: a suffix, not a word.
 
 ### Test sets
 
@@ -112,9 +167,9 @@ hashes fixes the content of every pre registration file together with its commit
 | MediaSpeech | Turkish broadcast media (Kolobov et al., 2021) | 1,000 | speaker cluster | CC BY 4.0 |
 
 Each set is pinned to one dataset commit in `src/tsa/eval/testsets.py`. Where a set is a subset, its clips are the
-first n by the SHA1 of their id, so anyone can rebuild the same subset. WorldSpeech splits clips at random, which
-puts the same sessions in its train and test splits. I hold out 10 whole sessions instead, picked by the SHA1 of
-their source URL, and neither model trained on them.
+first n by the SHA1 of their id, so anyone can rebuild the same subset. WorldSpeech splits clips at random, which puts
+the same sessions in its train and test splits. We hold out 10 whole sessions instead, picked by the SHA1 of their
+source URL, and neither model trained on them.
 
 ### Decoding
 
@@ -125,17 +180,30 @@ model's own package), decoded the way their cards describe. The two APIs ran thr
 
 ### Statistics
 
-Every comparison is the difference in WER, ours minus theirs, in points, over the same utterances. Its 95% interval
-comes from a paired bootstrap with 10,000 resamples, the method of Efron and Tibshirani (1993) as Bisani and Ney
-(2004) apply it to speech recognition. The bootstrap resamples whole blocks rather than single clips (Künsch, 1989),
-because FLEURS reads most sentences two or three times, Common Voice has many clips per speaker and parliament clips
-come from long sittings. Treating those clips as independent would make the intervals too narrow.
+Every comparison is the difference in WER between two systems on the same utterances, ours minus theirs, in points:
+
+$$\Delta = \mathrm{WER}_{\text{ours}} - \mathrm{WER}_{\text{theirs}}$$
+
+A negative Δ means fewer errors for our model. How sure can we be of a difference like −1.53? The classic test for
+two speech recognizers, the matched-pair sentence segment word error test of Gillick and Cox (1989), compares error
+counts segment by segment and assumes that segments are independent. Our test sets break that assumption: FLEURS
+reads most sentences two or three times, Common Voice has many clips per speaker, and parliament clips come from
+long sittings. Treating those clips as independent would make every interval too narrow.
+
+We therefore use a paired **block bootstrap**, which resamples whole groups of related clips rather than single
+clips (Künsch, 1989). Each of 10,000 resamples draws blocks (a sentence, a speaker, a session or a speaker cluster)
+with replacement and recomputes Δ on the same draw for both systems, following Efron and Tibshirani (1993) as Bisani
+and Ney (2004) apply the bootstrap to speech recognition. The 2.5th and 97.5th percentiles of the resampled Δ give
+the 95% interval.
 
 A comparison counts as a win only if its interval lies wholly below zero under tr-norm-v1 and under tr-norm-v2.
-Otherwise it is a tie or a loss, and I call it that. Holm's correction (Holm, 1979) runs over the 44 comparisons of
+Otherwise it is a tie or a loss, and we call it that. Holm's correction (Holm, 1979) runs over the 44 comparisons of
 each model and is reported next to the raw intervals.
 
 ## 4. Results
+
+We now turn to the scores, first on our four test sets, then against other systems, then on two boards run by
+other people.
 
 ### Four test sets
 
@@ -143,6 +211,9 @@ each model and is reported next to the raw intervals.
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/sets-dark.svg">
   <img alt="WER on the four test sets. FLEURS: whisper-large-v3 6.05, Kashgari 4.53, Bitig 4.69. Common Voice: 7.90, 5.39, 6.09. Parliament: 9.59, 6.60, 9.48. MediaSpeech: 11.21, 11.28, 10.16." src="docs/figures/sets-light.svg" width="760">
 </picture>
+
+**Figure 2.** WER on the four sealed test sets after tr-norm-v1, for whisper-large-v3, Kashgari and Bitig. Lower
+is better.
 
 | Set | whisper-large-v3 | Kashgari | Bitig | Kashgari minus whisper | Bitig minus whisper |
 |---|---:|---:|---:|---|---|
@@ -165,8 +236,11 @@ broadcast media, and level on parliament, which it never trained on. Between the
   <img alt="WER difference on FLEURS Turkish test, ours minus each other system, with 95% intervals. Both models are ahead of every open model measured and of the Speechmatics batch API. Gemini 3.5 Transcribe is a tie." src="docs/figures/fleurs-light.svg" width="760">
 </picture>
 
-I ran every system in this chart on the same 743 FLEURS utterances and scored it with the same normalizer. Both
-models are ahead of every open model I measured, and of the Speechmatics batch API. Gemini 3.5 Transcribe is a tie:
+**Figure 3.** Difference in WER on the FLEURS Turkish test set, our model minus each other system, with 95% block
+bootstrap intervals. An interval wholly left of zero is a win for our model.
+
+We ran every system in this chart on the same 743 FLEURS utterances and scored it with the same normalizer. Both
+models are ahead of every open model we measured, and of the Speechmatics batch API. Gemini 3.5 Transcribe is a tie:
 Kashgari minus Gemini is 0.22 [−0.29, 0.71]. Gemini ran on the free tier, which forced joined requests of several
 utterances, so that comparison resamples the 28 requests and its interval is wider.
 
@@ -181,11 +255,11 @@ The open models are
 [turkmedstt/whisper-large-v3-turkish-general](https://huggingface.co/turkmedstt/whisper-large-v3-turkish-general).
 whisper-large-v3 appears twice: once decoded with CTranslate2 like our models, and once through Transformers.
 
-### What the pre registration asked, and what happened
+### What the pre-registration asked, and what happened
 
-The protocol named three claims before any sealed score existed. None of them was met, and I report all three.
+The protocol named three claims before any sealed score existed. None of them was met, and we report all three.
 
-1. **Lower WER than every open model I measured, on all four sets.** Not met. On MediaSpeech, Kashgari is behind
+1. **Lower WER than every open model we measured, on all four sets.** Not met. On MediaSpeech, Kashgari is behind
    five open models and ties three. On Common Voice, balbal-v2-manas ties it (0.22 [−0.28, 0.73]).
 2. **The same against the APIs whose terms allow benchmarking.** Not met. Gemini ties Kashgari on FLEURS, and on
    Common Voice both Speechmatics (−0.13 [−0.71, 0.44]) and Gemini (−0.50 [−1.15, 0.16]) tie it.
@@ -197,7 +271,7 @@ and losses is in `results/sealed_v4.json`.
 
 ### Outside boards
 
-Two public boards ran the models themselves. These are their numbers, not mine.
+Two public boards ran the models themselves. These are their numbers, not ours.
 
 | Board | What it tests | Kashgari | Bitig | Place |
 |---|---|---:|---:|---|
@@ -210,11 +284,11 @@ and the seven systems ahead of it are closed. Snapshots of both boards are in `r
 
 ### Errors by type
 
-To see where the gains come from, `scripts/error_analysis.py` aligns each output with its reference after
-tr-norm-v1 and sorts every error into one class:
+Where do the gains come from? `scripts/error_analysis.py` aligns each output with its reference after tr-norm-v1 and
+sorts every error into one class:
 
 * **letters:** the words match once ç, ğ, ı, ö, ş and ü are folded to plain letters, so the error is a Turkish letter.
-* **suffix:** the words share a stem of at least 4 letters and differ in the ending.
+* **suffix:** the words share a stem of at least 4 letters and differ in the ending, as *oluşur* and *oluşuyor* do.
 * **other:** any other substituted word.
 * **deleted** and **inserted** words.
 
@@ -229,25 +303,26 @@ Kashgari's gain over whisper-large-v3 is fewer dropped words (0.87 points), then
 words (about 0.4 points each).
 
 The one place Kashgari makes more errors is insertions, and that comes from MediaSpeech. There, 614 of its 1,000
-outputs are written in lowercase without any punctuation, with suffixes split off the word: "türkiye nin", "i
-stanbul". None of the test sets is written that way, and neither whisper-large-v3 nor Bitig does it. Split words
-explain 3.04 of Kashgari's 11.28 points on MediaSpeech, against 0.88 for whisper-large-v3 and 0.86 for Bitig. I think
-broadcast audio pulls Kashgari toward the transcript style of part of its research data. It is the main reason
+outputs are written in lowercase without any punctuation, with suffixes split off the word: *türkiye nin*,
+*i stanbul*. None of the test sets is written that way, and neither whisper-large-v3 nor Bitig does it. Split words
+explain 3.04 of Kashgari's 11.28 points on MediaSpeech, against 0.88 for whisper-large-v3 and 0.86 for Bitig. We
+think broadcast audio pulls Kashgari toward the transcript style of part of its research data. It is the main reason
 Kashgari does not beat whisper-large-v3 on that set, and the first thing to fix in a next version.
 
 ### Speed and memory
 
-Both models have the whisper-large-v3 architecture, so they cost the same to run.
+Both models have the whisper-large-v3 architecture, so they cost the same to run. We report the **real-time
+factor** (RTF): decoding time divided by audio duration, so lower is faster.
 
-| Setting | Measured | Real time factor |
+| Setting | Measured | RTF |
 |---|---|---:|
 | Kaggle, 2 x T4, CTranslate2 float16, beam 5 | whisper-large-v3 on 338 FLEURS dev clips | 0.045 |
 | Laptop RTX 4050 (6 GB), int8_float16, with voice activity detection | Kashgari on 40 FLEURS dev clips | 0.081 |
 | Same laptop and settings | whisper-large-v3 on the same clips | 0.081 |
 
-The CTranslate2 float16 weights take 3.09 GB, and int8_float16 fits a 6 GB laptop GPU. On an earlier fine tune of the
-same architecture, int8_float16 cost 0.29 [−0.06, 0.73] WER points against float16, which is within noise, but every
-claim here uses float16. On CPU, both models pass a smoke test in int8 on 20 FLEURS clips. The details are in
+The CTranslate2 float16 weights take 3.09 GB, and int8_float16 fits a 6 GB laptop GPU. On an earlier fine-tune of
+the same architecture, int8_float16 cost 0.29 [−0.06, 0.73] WER points against float16, which is within noise, but
+every claim here uses float16. On CPU, both models pass a smoke test in int8 on 20 FLEURS clips. The details are in
 `results/speed.json`.
 
 ## 5. Limitations
@@ -262,8 +337,12 @@ claim here uses float16. On CPU, both models pass a smoke test in int8 on 20 FLE
   The check finds about 6 in 10 degraded copies, so it can miss some.
 * Not every rival is measured. Nemotron-3.5-Transcribe-30B-A4B is not in the comparison, and the APIs were not run
   on parliament or MediaSpeech.
+* Some valid spellings still count as errors. The TDK guide allows *ile* ("with") to be written apart or joined to
+  the word before it (Türk Dil Kurumu, n.d.-a), but tr-norm-v1 does not join it. On one FLEURS sentence,
+  whisper-large-v3 writes *tüfeği ile* where the reference has *tüfeğiyle*, and the score counts two errors for a
+  correct transcript. A later normalizer should join *ile*. We did not change tr-norm-v1 once scores existed.
 * Scores depend on the normalizer. Holding every claim under two normalizer versions limits this but does not
-  remove it. Other boards use other rules, which is part of why their numbers differ from mine.
+  remove it. Other boards use other rules, which is part of why their numbers differ from ours.
 * Each test set was scored once per model, so no tuning touched the test sets, but the numbers describe exactly one
   version of each model.
 
@@ -301,6 +380,32 @@ pytest
 then exits with an error if any number differs from `results/sealed_v4.json`. To decode from scratch instead of
 using the stored outputs, run `python -m tsa.transcribe` on each test set.
 
+## 8. Summary
+
+This report has introduced two open speech recognition models for Turkish and the protocol we used to score them.
+The main points:
+
+* Turkish needs its own normalizer before WER means anything. Ours writes numbers as words and handles Turkish
+  casing, apostrophes and circumflexes, and every claim holds under two versions of it.
+* Kashgari gets 4.53% WER on FLEURS, 1.53 points [1.09, 1.98] fewer errors than whisper-large-v3. It is also ahead
+  on Common Voice and parliament, and ties on broadcast media.
+* Bitig, the Apache 2.0 model, is ahead of whisper-large-v3 on FLEURS, Common Voice and broadcast media, and ties on
+  parliament.
+* None of the three pre-registered claims was met, so we claim no first place. Kashgari passes 32 and Bitig 31 of
+  44 comparisons after Holm's correction.
+* Most of Kashgari's gain is fewer deleted words. Its main weakness is split suffixes on broadcast audio.
+
+## 9. Status as of 10 December 2026
+
+Turkish is not yet one of the languages on the Open ASR Leaderboard (Srivastav et al., 2025). On 8 November 2026 we
+opened [issue #279](https://github.com/huggingface/open_asr_leaderboard/issues/279) to add it, and on 20 November
+Eric Bezzam of Hugging Face, one of the authors of the board's paper, welcomed the addition. This route is joint work
+with Doruk Dumlu. His measurements of the board's scoring on Turkish (Section 1) shaped the fixes we proposed in
+[pull request #317](https://github.com/huggingface/open_asr_leaderboard/pull/317) on 3 December. He reran it, found
+one bug in the ordinal rule, and checked the fix on 4 December. [Pull request #322](https://github.com/huggingface/open_asr_leaderboard/pull/322),
+opened on 7 December, adds the Turkish FLEURS test set to the board's multilingual benchmark. Both pull requests are
+open and wait for review by the maintainers.
+
 ## Citation
 
 ```bibtex
@@ -315,9 +420,11 @@ using the stored outputs, run `python -m tsa.transcribe` on each test set.
 
 ## Acknowledgements
 
-Kaggle's free GPU and TPU notebooks carried all training and evaluation. Thanks to the people behind FLEURS, Common
-Voice, WorldSpeech, MediaSpeech and the ISSAI Turkish Speech Corpus for sharing their data, to the maintainers of
-TurkASR-Bench and the COSMOS benchmark for running the models, and to OpenAI for releasing Whisper.
+Kaggle's free GPU and TPU notebooks carried all training and evaluation. Thanks to Doruk Dumlu for measuring how the
+Open ASR Leaderboard scores Turkish and for reviewing the normalizer fixes, and to Eric Bezzam for welcoming Turkish
+on the board. Thanks to the people behind FLEURS, Common Voice, WorldSpeech, MediaSpeech and the ISSAI Turkish Speech
+Corpus for sharing their data, to the maintainers of TurkASR-Bench and the COSMOS benchmark for running the models,
+and to OpenAI for releasing Whisper.
 
 ## References
 
@@ -337,10 +444,24 @@ Conneau, A., Ma, M., Khanuja, S., Zhang, Y., Axelrod, V., Dalmia, S., Riesa, J.,
 FLEURS: Few-shot learning evaluation of universal representations of speech. In *2022 IEEE Spoken Language
 Technology Workshop* (pp. 798-805). IEEE. https://doi.org/10.1109/SLT54892.2023.10023141
 
+Dumlu, D. (2026a, November 28). *Add Turkish (tr) to the multilingual benchmark* [Comment on GitHub issue #279].
+GitHub. https://github.com/huggingface/open_asr_leaderboard/issues/279#issuecomment-7240232281
+
+Dumlu, D. (2026b). *Turkish FLEURS under the Open ASR Leaderboard scoring* [Computer software]. GitHub Gist.
+https://gist.github.com/dorukdumlu/2b5be5c55c54a4118d5f781ece5eaa6d
+
 Efron, B., & Tibshirani, R. J. (1993). *An introduction to the bootstrap*. Chapman & Hall.
+
+Gillick, L., & Cox, S. J. (1989). Some statistical issues in the comparison of speech recognition algorithms. In
+*International Conference on Acoustics, Speech, and Signal Processing* (pp. 532-535). IEEE.
+https://doi.org/10.1109/ICASSP.1989.266481
 
 Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics,
 6*(2), 65-70.
+
+Jurafsky, D., & Martin, J. H. (2026). *Speech and language processing: An introduction to natural language
+processing, computational linguistics, and speech recognition with language models* (3rd ed., draft of August 19,
+2026). https://web.stanford.edu/~jurafsky/slp3/
 
 Kolobov, R., Okhapkina, O., Omelchishina, O., Platunov, A., Bedyakin, R., Moshkin, V., Menshikov, D., &
 Mikhaylovskiy, N. (2021). *MediaSpeech: Multilanguage ASR benchmark and dataset* (arXiv:2103.16193). arXiv.
@@ -356,17 +477,24 @@ Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C., & Sutskever, I. (20
 large-scale weak supervision. In *Proceedings of the 40th International Conference on Machine Learning* (pp.
 28492-28518). PMLR. https://proceedings.mlr.press/v202/radford23a.html
 
+Srivastav, V., Zheng, S., Bezzam, E., Le Bihan, E., Koluguri, N. R., Żelasko, P., Majumdar, S., Moumen, A., &
+Gandhi, S. (2025). *Open ASR Leaderboard: Towards reproducible and transparent multilingual and long-form speech
+recognition evaluation* (arXiv:2510.06961). arXiv. https://arxiv.org/abs/2510.06961
+
 SYSTRAN. (n.d.). *faster-whisper* [Computer software]. GitHub. Retrieved December 10, 2026, from
 https://github.com/SYSTRAN/faster-whisper
 
 Tuncer, N. Y. (2026). *Turkish ASR leaderboard* [Leaderboard]. Hugging Face. Retrieved December 10, 2026, from
 https://huggingface.co/spaces/yagmurtuncer/turkish-asr-leaderboard
 
-Türk Dil Kurumu. (n.d.-a). *Sayıların yazılışı*. Retrieved December 10, 2026, from
-https://tdk.gov.tr/icerik/yazim-kurallari/sayilarin-yazilisi/
+Türk Dil Kurumu. (n.d.-a). *İle'nin yazılışı*. Retrieved December 10, 2026, from
+https://tdk.gov.tr/icerik/yazim-kurallari/ilenin-yazilisi/
 
 Türk Dil Kurumu. (n.d.-b). *Kesme işareti*. Retrieved December 10, 2026, from
 https://tdk.gov.tr/icerik/yazim-kurallari/kesme-isareti/
+
+Türk Dil Kurumu. (n.d.-c). *Sayıların yazılışı*. Retrieved December 10, 2026, from
+https://tdk.gov.tr/icerik/yazim-kurallari/sayilarin-yazilisi/
 
 YTU COSMOS. (2026). *COSMOS speech benchmark* [Leaderboard]. Hugging Face. Retrieved December 10, 2026, from
 https://huggingface.co/spaces/ytu-ce-cosmos/Turkish-Speech-Benchmark
