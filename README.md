@@ -25,7 +25,7 @@ same speed. Each Hub repo holds Transformers weights and a CTranslate2 copy in `
 
 ## Quick start
 
-With faster-whisper, which is how every score below was made:
+With faster-whisper (`pip install faster-whisper "av<19"`), which is how every score below was made:
 
 ```python
 from faster_whisper import WhisperModel
