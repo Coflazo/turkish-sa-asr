@@ -1,0 +1,34 @@
+name: quickstart
+
+# runs the README's faster-whisper quick start, as written, on a CPU runner
+on: workflow_dispatch
+
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --extra transcribe
+      - name: one FLEURS Turkish dev clip
+        run: |
+          uv run python - <<'PY'
+          import csv
+          import tarfile
+
+          from huggingface_hub import hf_hub_download
+
+          tsv = hf_hub_download("google/fleurs", "data/tr_tr/dev.tsv", repo_type="dataset")
+          tar = hf_hub_download("google/fleurs", "data/tr_tr/audio/dev.tar.gz", repo_type="dataset")
+          row = next(csv.reader(open(tsv, encoding="utf-8"), delimiter="\t"))
+          with tarfile.open(tar) as t:
+              member = next(m for m in t.getmembers() if m.name.endswith(row[1]))
+              open("audio.wav", "wb").write(t.extractfile(member).read())
+          print("reference:", row[2])
+          PY
+      - name: README quick start on CPU
+        run: |
+          awk '/^```python/{n++; next} /^```/{if (n == 1) exit} n == 1' README.md \
+            | sed 's/device="cuda", compute_type="float16"/device="cpu", compute_type="int8"/' > quickstart.py
+          cat quickstart.py
+          uv run python quickstart.py
