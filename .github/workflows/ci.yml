@@ -20,3 +20,4 @@ jobs:
       - run: uv run pytest -q
       # the figures must match results/*.json
       - run: uv run python scripts/figures.py --check
+      - run: uv run python paper/make_tables.py --check
