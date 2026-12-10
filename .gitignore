@@ -4,3 +4,9 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg

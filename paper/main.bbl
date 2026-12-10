@@ -1,0 +1,134 @@
+\begin{thebibliography}{}
+
+\bibitem[Ardila et~al., 2020]{ardila2020}
+Ardila, R., Branson, M., Davis, K., Kohler, M., Meyer, J., Henretty, M.,
+  Morais, R., Saunders, L., Tyers, F., and Weber, G. (2020).
+\newblock Common {V}oice: A massively-multilingual speech corpus.
+\newblock In {\em Proceedings of the Twelfth Language Resources and Evaluation
+  Conference}, pages 4218--4222. European Language Resources Association.
+
+\bibitem[Ar{\i}soy et~al., 2009]{arisoy2009}
+Ar{\i}soy, E., Can, D., Parlak, S., Sak, H., and Sara{\c{c}}lar, M. (2009).
+\newblock Turkish broadcast news transcription and retrieval.
+\newblock {\em IEEE Transactions on Audio, Speech, and Language Processing},
+  17(5):874--883.
+
+\bibitem[Asonitis et~al., 2026]{asonitis2026}
+Asonitis, A., Lanzend{\"o}rfer, L.~A., Berdoz, F., and Wattenhofer, R. (2026).
+\newblock {WorldSpeech}: A multilingual speech corpus from around the world.
+\newblock arXiv:2605.09167.
+
+\bibitem[Bisani and Ney, 2004]{bisani2004}
+Bisani, M. and Ney, H. (2004).
+\newblock Bootstrap estimates for confidence intervals in {ASR} performance
+  evaluation.
+\newblock In {\em 2004 IEEE International Conference on Acoustics, Speech, and
+  Signal Processing}, volume~1, pages 409--412. IEEE.
+
+\bibitem[Conneau et~al., 2023]{conneau2023}
+Conneau, A., Ma, M., Khanuja, S., Zhang, Y., Axelrod, V., Dalmia, S., Riesa,
+  J., Rivera, C., and Bapna, A. (2023).
+\newblock {FLEURS}: Few-shot learning evaluation of universal representations
+  of speech.
+\newblock In {\em 2022 IEEE Spoken Language Technology Workshop}, pages
+  798--805. IEEE.
+
+\bibitem[Dumlu, 2026a]{dumlu2026a}
+Dumlu, D. (2026a).
+\newblock Add {T}urkish (tr) to the multilingual benchmark.
+\newblock Comment on GitHub issue \#279, huggingface/open\_asr\_leaderboard.
+
+\bibitem[Dumlu, 2026b]{dumlu2026b}
+Dumlu, D. (2026b).
+\newblock {T}urkish {FLEURS} under the {O}pen {ASR} {L}eaderboard scoring.
+\newblock GitHub Gist.
+
+\bibitem[Efron and Tibshirani, 1993]{efron1993}
+Efron, B. and Tibshirani, R.~J. (1993).
+\newblock {\em An introduction to the bootstrap}.
+\newblock Chapman \& Hall.
+
+\bibitem[Gillick and Cox, 1989]{gillick1989}
+Gillick, L. and Cox, S.~J. (1989).
+\newblock Some statistical issues in the comparison of speech recognition
+  algorithms.
+\newblock In {\em International Conference on Acoustics, Speech, and Signal
+  Processing}, pages 532--535. IEEE.
+
+\bibitem[Holm, 1979]{holm1979}
+Holm, S. (1979).
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock {\em Scandinavian Journal of Statistics}, 6(2):65--70.
+
+\bibitem[Jurafsky and Martin, 2026]{jurafsky2026}
+Jurafsky, D. and Martin, J.~H. (2026).
+\newblock {\em Speech and language processing: An introduction to natural
+  language processing, computational linguistics, and speech recognition with
+  language models}.
+\newblock 3rd ed., draft of august 19, 2026 edition.
+
+\bibitem[Kolobov et~al., 2021]{kolobov2021}
+Kolobov, R., Okhapkina, O., Omelchishina, O., Platunov, A., Bedyakin, R.,
+  Moshkin, V., Menshikov, D., and Mikhaylovskiy, N. (2021).
+\newblock {MediaSpeech}: Multilanguage {ASR} benchmark and dataset.
+\newblock arXiv:2103.16193.
+
+\bibitem[K{\"u}nsch, 1989]{kunsch1989}
+K{\"u}nsch, H.~R. (1989).
+\newblock The jackknife and the bootstrap for general stationary observations.
+\newblock {\em The Annals of Statistics}, 17(3):1217--1241.
+
+\bibitem[Mussakhojayeva et~al., 2023]{mussakhojayeva2023}
+Mussakhojayeva, S., Dauletbek, K., Yeshpanov, R., and Varol, H.~A. (2023).
+\newblock Multilingual speech recognition for {T}urkic languages.
+\newblock {\em Information}, 14(2):74.
+
+\bibitem[{OpenNMT}, n.d.]{opennmt}
+{OpenNMT} (n.d.).
+\newblock {CTranslate2}.
+\newblock Computer software, GitHub.
+
+\bibitem[Radford et~al., 2023]{radford2023}
+Radford, A., Kim, J.~W., Xu, T., Brockman, G., McLeavey, C., and Sutskever, I.
+  (2023).
+\newblock Robust speech recognition via large-scale weak supervision.
+\newblock In {\em Proceedings of the 40th International Conference on Machine
+  Learning}, pages 28492--28518. PMLR.
+
+\bibitem[Srivastav et~al., 2025]{srivastav2025}
+Srivastav, V., Zheng, S., Bezzam, E., Le~Bihan, E., Koluguri, N.~R.,
+  {\.Z}elasko, P., Majumdar, S., Moumen, A., and Gandhi, S. (2025).
+\newblock Open {ASR} {L}eaderboard: Towards reproducible and transparent
+  multilingual and long-form speech recognition evaluation.
+\newblock arXiv:2510.06961.
+
+\bibitem[{SYSTRAN}, n.d.]{systran}
+{SYSTRAN} (n.d.).
+\newblock faster-whisper.
+\newblock Computer software, GitHub.
+
+\bibitem[Tuncer, 2026]{tuncer2026}
+Tuncer, N.~Y. (2026).
+\newblock {T}urkish {ASR} leaderboard.
+\newblock Leaderboard, Hugging Face.
+
+\bibitem[{T{\"u}rk Dil Kurumu}, n.d.a]{tdk-ile}
+{T{\"u}rk Dil Kurumu} (n.d.a).
+\newblock {\.I}le'nin yaz{\i}l{\i}{\c{s}}{\i}.
+
+\bibitem[{T{\"u}rk Dil Kurumu}, n.d.b]{tdk-kesme}
+{T{\"u}rk Dil Kurumu} (n.d.b).
+\newblock Kesme i{\c{s}}areti.
+
+\bibitem[{T{\"u}rk Dil Kurumu}, n.d.c]{tdk-sayi}
+{T{\"u}rk Dil Kurumu} (n.d.c).
+\newblock Say{\i}lar{\i}n yaz{\i}l{\i}{\c{s}}{\i}.
+
+\bibitem[{YTU COSMOS}, 2026]{cosmos2026}
+{YTU COSMOS} (2026).
+\newblock {COSMOS} speech benchmark.
+\newblock Leaderboard, Hugging Face.
+\newblock Retrieved December 10, 2026, from
+  \url{https://huggingface.co/spaces/ytu-ce-cosmos/Turkish-Speech-Benchmark}.
+
+\end{thebibliography}
