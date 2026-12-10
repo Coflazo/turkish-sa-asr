@@ -1,0 +1,1128 @@
+{
+ "normalizer": "tr-norm-v1 unless a field names another",
+ "unit": "WER in points; counts of utterances",
+ "sets": {
+  "fleurs_tr_test": {
+   "utterances": 743,
+   "blocks": "as in docs/protocol.md",
+   "n_blocks": 329,
+   "ref_words": {
+    "total": 12948,
+    "median": 17,
+    "max": 54
+   },
+   "length_hist": [
+    {
+     "lo": 1,
+     "hi": 5,
+     "n": 1
+    },
+    {
+     "lo": 6,
+     "hi": 10,
+     "n": 92
+    },
+    {
+     "lo": 11,
+     "hi": 15,
+     "n": 223
+    },
+    {
+     "lo": 16,
+     "hi": 20,
+     "n": 235
+    },
+    {
+     "lo": 21,
+     "hi": 30,
+     "n": 173
+    },
+    {
+     "lo": 31,
+     "hi": null,
+     "n": 19
+    }
+   ],
+   "block_size_hist": [
+    {
+     "lo": 1,
+     "hi": 1,
+     "n": 57
+    },
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": 130
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": 142
+    },
+    {
+     "lo": 4,
+     "hi": 5,
+     "n": 0
+    },
+    {
+     "lo": 6,
+     "hi": 10,
+     "n": 0
+    },
+    {
+     "lo": 11,
+     "hi": 50,
+     "n": 0
+    },
+    {
+     "lo": 51,
+     "hi": null,
+     "n": 0
+    }
+   ],
+   "wer_by_normalizer": {
+    "whisper-large-v3": {
+     "none": 13.91,
+     "generic": 6.48,
+     "tr-norm-v1": 6.05,
+     "tr-norm-v2": 5.96
+    },
+    "kashgari-large-v1.0": {
+     "none": 11.09,
+     "generic": 5.51,
+     "tr-norm-v1": 4.53,
+     "tr-norm-v2": 4.49
+    },
+    "bitig-large-v1.0": {
+     "none": 11.18,
+     "generic": 5.6,
+     "tr-norm-v1": 4.69,
+     "tr-norm-v2": 4.63
+    }
+   },
+   "wer_by_length": {
+    "1-5": {
+     "n": 1,
+     "ref_words": 5,
+     "whisper-large-v3": 180.0,
+     "kashgari-large-v1.0": 180.0,
+     "bitig-large-v1.0": 180.0
+    },
+    "6-10": {
+     "n": 92,
+     "ref_words": 792,
+     "whisper-large-v3": 14.02,
+     "kashgari-large-v1.0": 10.98,
+     "bitig-large-v1.0": 11.24
+    },
+    "11-15": {
+     "n": 223,
+     "ref_words": 2972,
+     "whisper-large-v3": 5.25,
+     "kashgari-large-v1.0": 3.5,
+     "bitig-large-v1.0": 4.07
+    },
+    "16-20": {
+     "n": 235,
+     "ref_words": 4226,
+     "whisper-large-v3": 6.18,
+     "kashgari-large-v1.0": 4.33,
+     "bitig-large-v1.0": 4.35
+    },
+    "21-30": {
+     "n": 173,
+     "ref_words": 4224,
+     "whisper-large-v3": 4.97,
+     "kashgari-large-v1.0": 4.19,
+     "bitig-large-v1.0": 4.17
+    },
+    "31-": {
+     "n": 19,
+     "ref_words": 729,
+     "whisper-large-v3": 5.08,
+     "kashgari-large-v1.0": 3.57,
+     "bitig-large-v1.0": 3.84
+    }
+   },
+   "outcomes": {
+    "kashgari-large-v1.0": {
+     "fewer_errors": 151,
+     "same": 550,
+     "more_errors": 42
+    },
+    "bitig-large-v1.0": {
+     "fewer_errors": 142,
+     "same": 554,
+     "more_errors": 47
+    }
+   },
+   "bootstrap": {
+    "kashgari-large-v1.0": {
+     "diff": -1.53,
+     "ci95": [
+      -1.98,
+      -1.09
+     ],
+     "start": -2.55,
+     "width": 0.05,
+     "counts": [
+      1,
+      1,
+      0,
+      1,
+      3,
+      6,
+      11,
+      17,
+      40,
+      59,
+      77,
+      127,
+      200,
+      250,
+      381,
+      467,
+      576,
+      657,
+      811,
+      839,
+      882,
+      880,
+      799,
+      697,
+      610,
+      509,
+      374,
+      267,
+      192,
+      118,
+      65,
+      39,
+      29,
+      10,
+      4,
+      0,
+      1
+     ]
+    },
+    "bitig-large-v1.0": {
+     "diff": -1.37,
+     "ci95": [
+      -1.85,
+      -0.91
+     ],
+     "start": -2.35,
+     "width": 0.05,
+     "counts": [
+      1,
+      0,
+      3,
+      4,
+      7,
+      16,
+      22,
+      40,
+      66,
+      95,
+      139,
+      211,
+      292,
+      374,
+      457,
+      553,
+      645,
+      715,
+      755,
+      776,
+      843,
+      801,
+      669,
+      651,
+      558,
+      408,
+      322,
+      206,
+      144,
+      100,
+      61,
+      29,
+      17,
+      13,
+      5,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "cv17_tr_test": {
+   "utterances": 2000,
+   "blocks": "as in docs/protocol.md",
+   "n_blocks": 874,
+   "ref_words": {
+    "total": 11655,
+    "median": 5,
+    "max": 16
+   },
+   "length_hist": [
+    {
+     "lo": 1,
+     "hi": 5,
+     "n": 1006
+    },
+    {
+     "lo": 6,
+     "hi": 10,
+     "n": 836
+    },
+    {
+     "lo": 11,
+     "hi": 15,
+     "n": 157
+    },
+    {
+     "lo": 16,
+     "hi": 20,
+     "n": 1
+    },
+    {
+     "lo": 21,
+     "hi": 30,
+     "n": 0
+    },
+    {
+     "lo": 31,
+     "hi": null,
+     "n": 0
+    }
+   ],
+   "block_size_hist": [
+    {
+     "lo": 1,
+     "hi": 1,
+     "n": 401
+    },
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": 229
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": 109
+    },
+    {
+     "lo": 4,
+     "hi": 5,
+     "n": 74
+    },
+    {
+     "lo": 6,
+     "hi": 10,
+     "n": 52
+    },
+    {
+     "lo": 11,
+     "hi": 50,
+     "n": 9
+    },
+    {
+     "lo": 51,
+     "hi": null,
+     "n": 0
+    }
+   ],
+   "wer_by_normalizer": {
+    "whisper-large-v3": {
+     "none": 17.91,
+     "generic": 12.49,
+     "tr-norm-v1": 7.9,
+     "tr-norm-v2": 7.82
+    },
+    "kashgari-large-v1.0": {
+     "none": 13.32,
+     "generic": 9.02,
+     "tr-norm-v1": 5.39,
+     "tr-norm-v2": 5.38
+    },
+    "bitig-large-v1.0": {
+     "none": 12.56,
+     "generic": 8.17,
+     "tr-norm-v1": 6.09,
+     "tr-norm-v2": 6.09
+    }
+   },
+   "wer_by_length": {
+    "1-5": {
+     "n": 1006,
+     "ref_words": 3624,
+     "whisper-large-v3": 8.39,
+     "kashgari-large-v1.0": 5.08,
+     "bitig-large-v1.0": 6.07
+    },
+    "6-10": {
+     "n": 836,
+     "ref_words": 6110,
+     "whisper-large-v3": 8.22,
+     "kashgari-large-v1.0": 5.86,
+     "bitig-large-v1.0": 6.4
+    },
+    "11-15": {
+     "n": 157,
+     "ref_words": 1905,
+     "whisper-large-v3": 5.98,
+     "kashgari-large-v1.0": 4.46,
+     "bitig-large-v1.0": 5.14
+    },
+    "16-20": {
+     "n": 1,
+     "ref_words": 16,
+     "whisper-large-v3": 6.25,
+     "kashgari-large-v1.0": 6.25,
+     "bitig-large-v1.0": 6.25
+    },
+    "21-30": {
+     "n": 0,
+     "ref_words": 0,
+     "whisper-large-v3": null,
+     "kashgari-large-v1.0": null,
+     "bitig-large-v1.0": null
+    },
+    "31-": {
+     "n": 0,
+     "ref_words": 0,
+     "whisper-large-v3": null,
+     "kashgari-large-v1.0": null,
+     "bitig-large-v1.0": null
+    }
+   },
+   "outcomes": {
+    "kashgari-large-v1.0": {
+     "fewer_errors": 268,
+     "same": 1653,
+     "more_errors": 79
+    },
+    "bitig-large-v1.0": {
+     "fewer_errors": 230,
+     "same": 1675,
+     "more_errors": 95
+    }
+   },
+   "bootstrap": {
+    "kashgari-large-v1.0": {
+     "diff": -2.51,
+     "ci95": [
+      -3.1,
+      -1.96
+     ],
+     "start": -3.65,
+     "width": 0.05,
+     "counts": [
+      2,
+      1,
+      4,
+      0,
+      11,
+      20,
+      21,
+      23,
+      39,
+      59,
+      73,
+      124,
+      156,
+      213,
+      243,
+      330,
+      401,
+      459,
+      496,
+      521,
+      611,
+      665,
+      709,
+      676,
+      622,
+      606,
+      568,
+      500,
+      450,
+      387,
+      299,
+      224,
+      149,
+      114,
+      82,
+      52,
+      31,
+      25,
+      17,
+      6,
+      6,
+      1,
+      3,
+      1
+     ]
+    },
+    "bitig-large-v1.0": {
+     "diff": -1.81,
+     "ci95": [
+      -2.35,
+      -1.3
+     ],
+     "start": -2.9,
+     "width": 0.05,
+     "counts": [
+      1,
+      0,
+      2,
+      4,
+      3,
+      12,
+      24,
+      27,
+      30,
+      55,
+      106,
+      122,
+      171,
+      238,
+      294,
+      370,
+      454,
+      516,
+      602,
+      668,
+      666,
+      692,
+      752,
+      761,
+      689,
+      608,
+      551,
+      418,
+      336,
+      262,
+      176,
+      135,
+      106,
+      67,
+      31,
+      22,
+      15,
+      7,
+      1,
+      3,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  "worldspeech_tr_heldout": {
+   "utterances": 1000,
+   "blocks": "as in docs/protocol.md",
+   "n_blocks": 10,
+   "ref_words": {
+    "total": 25921,
+    "median": 25,
+    "max": 71
+   },
+   "length_hist": [
+    {
+     "lo": 1,
+     "hi": 5,
+     "n": 3
+    },
+    {
+     "lo": 6,
+     "hi": 10,
+     "n": 17
+    },
+    {
+     "lo": 11,
+     "hi": 15,
+     "n": 75
+    },
+    {
+     "lo": 16,
+     "hi": 20,
+     "n": 191
+    },
+    {
+     "lo": 21,
+     "hi": 30,
+     "n": 446
+    },
+    {
+     "lo": 31,
+     "hi": null,
+     "n": 268
+    }
+   ],
+   "block_size_hist": [
+    {
+     "lo": 1,
+     "hi": 1,
+     "n": 0
+    },
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": 0
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": 0
+    },
+    {
+     "lo": 4,
+     "hi": 5,
+     "n": 0
+    },
+    {
+     "lo": 6,
+     "hi": 10,
+     "n": 1
+    },
+    {
+     "lo": 11,
+     "hi": 50,
+     "n": 1
+    },
+    {
+     "lo": 51,
+     "hi": null,
+     "n": 8
+    }
+   ],
+   "wer_by_normalizer": {
+    "whisper-large-v3": {
+     "none": 26.07,
+     "generic": 13.22,
+     "tr-norm-v1": 9.59,
+     "tr-norm-v2": 9.49
+    },
+    "kashgari-large-v1.0": {
+     "none": 14.73,
+     "generic": 7.33,
+     "tr-norm-v1": 6.6,
+     "tr-norm-v2": 6.59
+    },
+    "bitig-large-v1.0": {
+     "none": 25.38,
+     "generic": 12.98,
+     "tr-norm-v1": 9.48,
+     "tr-norm-v2": 9.38
+    }
+   },
+   "wer_by_length": {
+    "1-5": {
+     "n": 3,
+     "ref_words": 13,
+     "whisper-large-v3": 38.46,
+     "kashgari-large-v1.0": 46.15,
+     "bitig-large-v1.0": 46.15
+    },
+    "6-10": {
+     "n": 17,
+     "ref_words": 135,
+     "whisper-large-v3": 60.74,
+     "kashgari-large-v1.0": 50.37,
+     "bitig-large-v1.0": 58.52
+    },
+    "11-15": {
+     "n": 75,
+     "ref_words": 1033,
+     "whisper-large-v3": 14.71,
+     "kashgari-large-v1.0": 12.39,
+     "bitig-large-v1.0": 14.91
+    },
+    "16-20": {
+     "n": 191,
+     "ref_words": 3514,
+     "whisper-large-v3": 10.07,
+     "kashgari-large-v1.0": 6.0,
+     "bitig-large-v1.0": 9.79
+    },
+    "21-30": {
+     "n": 446,
+     "ref_words": 11309,
+     "whisper-large-v3": 8.67,
+     "kashgari-large-v1.0": 5.94,
+     "bitig-large-v1.0": 8.62
+    },
+    "31-": {
+     "n": 268,
+     "ref_words": 9917,
+     "whisper-large-v3": 9.21,
+     "kashgari-large-v1.0": 6.31,
+     "bitig-large-v1.0": 9.07
+    }
+   },
+   "outcomes": {
+    "kashgari-large-v1.0": {
+     "fewer_errors": 465,
+     "same": 464,
+     "more_errors": 71
+    },
+    "bitig-large-v1.0": {
+     "fewer_errors": 148,
+     "same": 713,
+     "more_errors": 139
+    }
+   },
+   "bootstrap": {
+    "kashgari-large-v1.0": {
+     "diff": -2.99,
+     "ci95": [
+      -3.31,
+      -2.61
+     ],
+     "start": -3.55,
+     "width": 0.05,
+     "counts": [
+      2,
+      10,
+      37,
+      92,
+      161,
+      315,
+      489,
+      714,
+      927,
+      1052,
+      1113,
+      1105,
+      1006,
+      874,
+      586,
+      575,
+      350,
+      228,
+      141,
+      103,
+      45,
+      35,
+      16,
+      16,
+      4,
+      2,
+      1,
+      1
+     ]
+    },
+    "bitig-large-v1.0": {
+     "diff": -0.12,
+     "ci95": [
+      -0.42,
+      0.11
+     ],
+     "start": -0.7,
+     "width": 0.05,
+     "counts": [
+      1,
+      8,
+      23,
+      34,
+      86,
+      166,
+      298,
+      476,
+      683,
+      949,
+      1177,
+      1280,
+      1473,
+      1240,
+      1073,
+      672,
+      277,
+      77,
+      6,
+      1
+     ]
+    }
+   },
+   "wer_by_session": [
+    {
+     "session": 1,
+     "n": 60,
+     "whisper-large-v3": 7.34,
+     "kashgari-large-v1.0": 4.9,
+     "bitig-large-v1.0": 7.41
+    },
+    {
+     "session": 2,
+     "n": 155,
+     "whisper-large-v3": 8.06,
+     "kashgari-large-v1.0": 5.5,
+     "bitig-large-v1.0": 8.36
+    },
+    {
+     "session": 3,
+     "n": 140,
+     "whisper-large-v3": 11.14,
+     "kashgari-large-v1.0": 7.6,
+     "bitig-large-v1.0": 11.03
+    },
+    {
+     "session": 4,
+     "n": 173,
+     "whisper-large-v3": 7.91,
+     "kashgari-large-v1.0": 4.61,
+     "bitig-large-v1.0": 8.07
+    },
+    {
+     "session": 5,
+     "n": 105,
+     "whisper-large-v3": 7.96,
+     "kashgari-large-v1.0": 5.48,
+     "bitig-large-v1.0": 7.93
+    },
+    {
+     "session": 6,
+     "n": 33,
+     "whisper-large-v3": 10.41,
+     "kashgari-large-v1.0": 8.89,
+     "bitig-large-v1.0": 10.76
+    },
+    {
+     "session": 7,
+     "n": 7,
+     "whisper-large-v3": 62.33,
+     "kashgari-large-v1.0": 53.42,
+     "bitig-large-v1.0": 60.27
+    },
+    {
+     "session": 8,
+     "n": 141,
+     "whisper-large-v3": 10.18,
+     "kashgari-large-v1.0": 6.66,
+     "bitig-large-v1.0": 9.31
+    },
+    {
+     "session": 9,
+     "n": 66,
+     "whisper-large-v3": 8.94,
+     "kashgari-large-v1.0": 6.8,
+     "bitig-large-v1.0": 8.82
+    },
+    {
+     "session": 10,
+     "n": 120,
+     "whisper-large-v3": 11.96,
+     "kashgari-large-v1.0": 8.76,
+     "bitig-large-v1.0": 11.58
+    }
+   ]
+  },
+  "mediaspeech_tr": {
+   "utterances": 1000,
+   "blocks": "as in docs/protocol.md",
+   "n_blocks": 140,
+   "ref_words": {
+    "total": 29713,
+    "median": 30,
+    "max": 45
+   },
+   "length_hist": [
+    {
+     "lo": 1,
+     "hi": 5,
+     "n": 0
+    },
+    {
+     "lo": 6,
+     "hi": 10,
+     "n": 2
+    },
+    {
+     "lo": 11,
+     "hi": 15,
+     "n": 12
+    },
+    {
+     "lo": 16,
+     "hi": 20,
+     "n": 14
+    },
+    {
+     "lo": 21,
+     "hi": 30,
+     "n": 547
+    },
+    {
+     "lo": 31,
+     "hi": null,
+     "n": 425
+    }
+   ],
+   "block_size_hist": [
+    {
+     "lo": 1,
+     "hi": 1,
+     "n": 52
+    },
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": 20
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": 15
+    },
+    {
+     "lo": 4,
+     "hi": 5,
+     "n": 13
+    },
+    {
+     "lo": 6,
+     "hi": 10,
+     "n": 18
+    },
+    {
+     "lo": 11,
+     "hi": 50,
+     "n": 19
+    },
+    {
+     "lo": 51,
+     "hi": null,
+     "n": 3
+    }
+   ],
+   "wer_by_normalizer": {
+    "whisper-large-v3": {
+     "none": 42.86,
+     "generic": 16.99,
+     "tr-norm-v1": 11.21,
+     "tr-norm-v2": 11.15
+    },
+    "kashgari-large-v1.0": {
+     "none": 22.83,
+     "generic": 11.78,
+     "tr-norm-v1": 11.28,
+     "tr-norm-v2": 11.27
+    },
+    "bitig-large-v1.0": {
+     "none": 41.23,
+     "generic": 15.8,
+     "tr-norm-v1": 10.16,
+     "tr-norm-v2": 10.12
+    }
+   },
+   "wer_by_length": {
+    "1-5": {
+     "n": 0,
+     "ref_words": 0,
+     "whisper-large-v3": null,
+     "kashgari-large-v1.0": null,
+     "bitig-large-v1.0": null
+    },
+    "6-10": {
+     "n": 2,
+     "ref_words": 16,
+     "whisper-large-v3": 6.25,
+     "kashgari-large-v1.0": 0.0,
+     "bitig-large-v1.0": 6.25
+    },
+    "11-15": {
+     "n": 12,
+     "ref_words": 166,
+     "whisper-large-v3": 9.04,
+     "kashgari-large-v1.0": 9.04,
+     "bitig-large-v1.0": 6.63
+    },
+    "16-20": {
+     "n": 14,
+     "ref_words": 262,
+     "whisper-large-v3": 6.49,
+     "kashgari-large-v1.0": 5.34,
+     "bitig-large-v1.0": 5.73
+    },
+    "21-30": {
+     "n": 547,
+     "ref_words": 14853,
+     "whisper-large-v3": 10.49,
+     "kashgari-large-v1.0": 10.77,
+     "bitig-large-v1.0": 9.51
+    },
+    "31-": {
+     "n": 425,
+     "ref_words": 14416,
+     "whisper-large-v3": 12.07,
+     "kashgari-large-v1.0": 11.97,
+     "bitig-large-v1.0": 10.96
+    }
+   },
+   "outcomes": {
+    "kashgari-large-v1.0": {
+     "fewer_errors": 408,
+     "same": 279,
+     "more_errors": 313
+    },
+    "bitig-large-v1.0": {
+     "fewer_errors": 327,
+     "same": 512,
+     "more_errors": 161
+    }
+   },
+   "bootstrap": {
+    "kashgari-large-v1.0": {
+     "diff": 0.07,
+     "ci95": [
+      -0.87,
+      1.01
+     ],
+     "start": -1.75,
+     "width": 0.05,
+     "counts": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1,
+      8,
+      9,
+      11,
+      9,
+      13,
+      29,
+      33,
+      40,
+      54,
+      52,
+      52,
+      87,
+      80,
+      118,
+      119,
+      160,
+      183,
+      204,
+      241,
+      276,
+      271,
+      339,
+      380,
+      372,
+      389,
+      413,
+      391,
+      442,
+      458,
+      430,
+      458,
+      392,
+      362,
+      376,
+      316,
+      331,
+      316,
+      262,
+      227,
+      227,
+      166,
+      147,
+      151,
+      99,
+      84,
+      89,
+      66,
+      45,
+      33,
+      44,
+      36,
+      23,
+      16,
+      12,
+      8,
+      12,
+      5,
+      8,
+      4,
+      1,
+      5,
+      1,
+      3,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "bitig-large-v1.0": {
+     "diff": -1.05,
+     "ci95": [
+      -1.63,
+      -0.43
+     ],
+     "start": -2.15,
+     "width": 0.05,
+     "counts": [
+      1,
+      0,
+      6,
+      7,
+      7,
+      10,
+      22,
+      38,
+      50,
+      68,
+      109,
+      132,
+      186,
+      227,
+      313,
+      417,
+      478,
+      522,
+      551,
+      607,
+      642,
+      653,
+      681,
+      651,
+      591,
+      514,
+      544,
+      400,
+      341,
+      288,
+      221,
+      176,
+      119,
+      129,
+      90,
+      54,
+      46,
+      33,
+      26,
+      15,
+      6,
+      7,
+      6,
+      6,
+      4,
+      1,
+      1,
+      1,
+      1,
+      0,
+      2
+     ]
+    }
+   }
+  }
+ }
+}

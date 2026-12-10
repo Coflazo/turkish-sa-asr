@@ -25,6 +25,12 @@ Bisani, M. and Ney, H. (2004).
 \newblock In {\em 2004 IEEE International Conference on Acoustics, Speech, and
   Signal Processing}, volume~1, pages 409--412. IEEE.
 
+\bibitem[Cameron et~al., 2008]{cameron2008}
+Cameron, A.~C., Gelbach, J.~B., and Miller, D.~L. (2008).
+\newblock Bootstrap-based improvements for inference with clustered errors.
+\newblock {\em The Review of Economics and Statistics}, 90(3):414--427.
+\newblock \url{https://doi.org/10.1162/rest.90.3.414}.
+
 \bibitem[Conneau et~al., 2023]{conneau2023}
 Conneau, A., Ma, M., Khanuja, S., Zhang, Y., Axelrod, V., Dalmia, S., Riesa,
   J., Rivera, C., and Bapna, A. (2023).
@@ -32,6 +38,13 @@ Conneau, A., Ma, M., Khanuja, S., Zhang, Y., Axelrod, V., Dalmia, S., Riesa,
   of speech.
 \newblock In {\em 2022 IEEE Spoken Language Technology Workshop}, pages
   798--805. IEEE.
+
+\bibitem[Desplanques et~al., 2020]{desplanques2020}
+Desplanques, B., Thienpondt, J., and Demuynck, K. (2020).
+\newblock {ECAPA-TDNN}: Emphasized channel attention, propagation and
+  aggregation in {TDNN} based speaker verification.
+\newblock In {\em Proceedings of Interspeech 2020}, pages 3830--3834.
+\newblock \url{https://doi.org/10.21437/Interspeech.2020-2650}.
 
 \bibitem[Dumlu, 2026a]{dumlu2026a}
 Dumlu, D. (2026a).
@@ -94,6 +107,20 @@ Radford, A., Kim, J.~W., Xu, T., Brockman, G., McLeavey, C., and Sutskever, I.
 \newblock Robust speech recognition via large-scale weak supervision.
 \newblock In {\em Proceedings of the 40th International Conference on Machine
   Learning}, pages 28492--28518. PMLR.
+
+\bibitem[Ravanelli et~al., 2021]{ravanelli2021}
+Ravanelli, M., Parcollet, T., Plantinga, P., Rouhe, A., Cornell, S., Lugosch,
+  L., Subakan, C., Dawalatabad, N., Heba, A., Zhong, J., et~al. (2021).
+\newblock {SpeechBrain}: A general-purpose speech toolkit.
+\newblock arXiv preprint arXiv:2106.04624.
+\newblock \url{https://doi.org/10.48550/arXiv.2106.04624}.
+
+\bibitem[Rousseeuw, 1987]{rousseeuw1987}
+Rousseeuw, P.~J. (1987).
+\newblock Silhouettes: A graphical aid to the interpretation and validation of
+  cluster analysis.
+\newblock {\em Journal of Computational and Applied Mathematics}, 20:53--65.
+\newblock \url{https://doi.org/10.1016/0377-0427(87)90125-7}.
 
 \bibitem[Srivastav et~al., 2025]{srivastav2025}
 Srivastav, V., Zheng, S., Bezzam, E., Le~Bihan, E., Koluguri, N.~R.,

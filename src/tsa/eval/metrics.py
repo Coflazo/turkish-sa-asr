@@ -55,13 +55,13 @@ def utt_errors(ref: str, hyp: str) -> tuple:
     return round(jiwer.cer(ref, hyp), 4), round(jiwer.wer(ref, hyp), 4)
 
 
-def paired_bootstrap(refs, hyps_a, hyps_b, resamples=10_000, seed=0, clusters=None, version="tr-norm-v1"):
+def paired_bootstrap(refs, hyps_a, hyps_b, resamples=10_000, seed=0, clusters=None, version="tr-norm-v1", draws=False):
     """Paired bootstrap over utterances of corpus WER(b) minus WER(a) after the normalizer `version` (tr-norm-v1
     unless given): the point difference, its 95% interval and the share of resamples where a has the lower WER.
     Both systems are scored on the same resampled utterances, so the interval reflects which sentences happen to be
     in a set of this size. clusters (one key per utterance) resamples whole clusters instead: FLEURS reads most
     sentences two or three times, and treating those reads as independent makes the interval too narrow, so FLEURS
-    is resampled by sentence."""
+    is resampled by sentence. draws=True also returns the sorted resampled differences, for plotting."""
     import random
 
     def counts(ref, hyp):
@@ -88,7 +88,7 @@ def paired_bootstrap(refs, hyps_a, hyps_b, resamples=10_000, seed=0, clusters=No
         return [i for _ in units for i in units[rng.randrange(len(units))]]
 
     diffs = sorted(wer(b, idx) - wer(a, idx) for idx in (draw() for _ in range(resamples)))
-    return {
+    out = {
         "utterances": n,
         "n_clusters": len(units),
         "resamples": resamples,
@@ -98,6 +98,7 @@ def paired_bootstrap(refs, hyps_a, hyps_b, resamples=10_000, seed=0, clusters=No
         "ci95": [diffs[int(0.025 * resamples)], diffs[int(0.975 * resamples)]],
         "share_a_better": sum(d > 0 for d in diffs) / resamples,
     }
+    return {**out, "draws": diffs} if draws else out
 
 
 def join_compounds(words: list[str], other: list[str]) -> list[str]:

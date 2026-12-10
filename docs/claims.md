@@ -72,6 +72,12 @@ system add up to its WER.
 | Errors that compound spacing explains, Kashgari on MediaSpeech | 3.04 of 11.28 | same, compound |
 | Same for whisper-large-v3 and Bitig | 0.88 and 0.86 | same |
 | Kashgari against whisper-large-v3, four sets pooled: deleted, suffix and other errors | −0.87, −0.40 and −0.43 per 100 words | `results/error_analysis.json` all_sets |
+| Deleted words on MediaSpeech, Kashgari and whisper-large-v3, so about 0.84 of the pooled 0.87 | 1.90 and 4.17 per 100 words, on 29,713 of 80,237 words | same, sets.mediaspeech_tr, deleted and ref_words |
+| Kashgari against whisper-large-v3 on MediaSpeech: inserted and other errors | 3.47 against 1.87, 4.05 against 3.10 | same, sets.mediaspeech_tr |
+| Kashgari's gain on FLEURS by class: inserted, other, suffix | 0.66, 0.59 and 0.30 of 1.53 | same, sets.fleurs_tr_test |
+| Same on Common Voice: other | 1.41 of 2.51 | same, sets.cv17_tr_test |
+| Same on parliament: other, inserted, suffix | 1.47, 0.75 and 0.68 of 2.99 | same, sets.worldspeech_tr_heldout |
+| MediaSpeech references are lowercase without punctuation, and no reference in the four sets splits suffixes off words | 0 of 1,000 MediaSpeech references hold an uppercase letter or punctuation | the references fetched by `src/tsa/eval/testsets.py`, not shipped |
 
 ## Outside boards
 

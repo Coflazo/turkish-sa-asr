@@ -77,6 +77,18 @@ def test_clustered_bootstrap_resamples_whole_sentences():
     assert res["n_clusters"] == 2
 
 
+def test_bootstrap_draws_are_the_sorted_differences_behind_the_interval():
+    from tsa.eval.metrics import paired_bootstrap
+
+    refs = ["bir iki"] * 3 + ["üç dört"]
+    b = ["bir beş"] * 3 + ["üç dört"]
+    plain = paired_bootstrap(refs, refs, b, resamples=500, clusters=["x", "x", "x", "y"])
+    res = paired_bootstrap(refs, refs, b, resamples=500, clusters=["x", "x", "x", "y"], draws=True)
+    d = res.pop("draws")
+    assert res == plain and len(d) == 500 and d == sorted(d)
+    assert set(d) <= {0.0, 3 / 8, 0.5} and res["ci95"] == [d[12], d[487]]
+
+
 def test_join_compounds_merges_only_where_the_other_side_has_the_joined_word():
     from tsa.eval.metrics import join_compounds
 

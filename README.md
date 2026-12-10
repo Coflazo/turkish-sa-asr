@@ -299,14 +299,16 @@ sorts every error into one class:
 | Kashgari | 0.06 | 1.41 | 2.76 | 1.32 | 2.26 | 7.82 |
 | Bitig | 0.11 | 1.75 | 2.78 | 1.79 | 2.03 | 8.47 |
 
-Turkish letters are a small part of the problem for every system once the normalizer handles casing. Most of
-Kashgari's gain over whisper-large-v3 is fewer dropped words (0.87 points), then fewer suffix errors and fewer wrong
-words (about 0.4 points each).
+Turkish letters are a small part of the problem for every system once the normalizer handles casing. Pooled over
+the four sets, the largest difference between Kashgari and whisper-large-v3 is in dropped words (0.87 points), but
+almost all of it comes from MediaSpeech, where more insertions and more wrong words cancel it. On the three sets
+where Kashgari is ahead, most of its gain is fewer wrong words, fewer insertions and fewer suffix errors.
 
-The one place Kashgari makes more errors is insertions, and that comes from MediaSpeech. There, 614 of its 1,000
-outputs are written in lowercase without any punctuation, with suffixes split off the word: *türkiye nin*,
-*i stanbul*. None of the test sets is written that way, and neither whisper-large-v3 nor Bitig does it. Split words
-explain 3.04 of Kashgari's 11.28 points on MediaSpeech, against 0.88 for whisper-large-v3 and 0.86 for Bitig. We
+On MediaSpeech, 614 of Kashgari's 1,000 outputs are written in lowercase without any punctuation. That is how the
+MediaSpeech references are written, but neither whisper-large-v3 nor Bitig writes this way there. Many of these
+outputs also split suffixes off the word, as in *türkiye nin* and *i stanbul*, and no reference in the four sets
+does that. Split words explain 3.04 of Kashgari's 11.28 points on MediaSpeech, against 0.88 for whisper-large-v3
+and 0.86 for Bitig. We
 think broadcast audio pulls Kashgari toward the transcript style of part of its research data. It is the main reason
 Kashgari does not beat whisper-large-v3 on that set, and the first thing to fix in a next version.
 
@@ -394,7 +396,8 @@ The main points:
   parliament.
 * None of the three pre-registered claims was met, so we claim no first place. Kashgari passes 32 and Bitig 31 of
   44 comparisons after Holm's correction.
-* Most of Kashgari's gain is fewer deleted words. Its main weakness is split suffixes on broadcast audio.
+* Where Kashgari is ahead, most of its gain is fewer wrong words, fewer insertions and fewer suffix errors. Its main
+  weakness is split suffixes on broadcast audio.
 
 ## 9. Status as of 10 December 2026
 
