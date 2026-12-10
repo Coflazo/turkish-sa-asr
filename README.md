@@ -20,7 +20,7 @@ Türkçe konuşma tanıma (sesten yazıya) için iki açık model. Bitig Apache 
 | Bitig Large 1.0 | Apache 2.0 | anything, commercial products included | [turkish-sa-asr/bitig-large-v1.0](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) |
 | Kashgari Large 1.0 | research evaluation licence | research only, each access request is read by hand | [turkish-sa-asr/kashgari-large-v1.0](https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0) |
 
-Both keep the whisper-large-v3 architecture (1.55B parameters), so they run anywhere whisper-large-v3 runs and at the
+Both keep the whisper-large-v3 architecture (1.54B parameters), so they run anywhere whisper-large-v3 runs and at the
 same speed. Each Hub repo holds Transformers weights and a CTranslate2 copy in `ct2/` for faster-whisper.
 
 ## Quick start

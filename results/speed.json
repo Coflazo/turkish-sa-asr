@@ -1,5 +1,5 @@
 {
- "note": "Kashgari and Bitig keep the whisper-large-v3 architecture (1.55B parameters), so they run at its speed. RTF is decode seconds over audio seconds for the whole set, so lower is faster.",
+ "note": "Kashgari and Bitig keep the whisper-large-v3 architecture (1.54B parameters), so they run at its speed. RTF is decode seconds over audio seconds for the whole set, so lower is faster.",
  "weights": {
   "ctranslate2_float16_bytes": 3087284237
  },
