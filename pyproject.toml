@@ -1,0 +1,46 @@
+[project]
+name = "turkish-sa-asr"
+version = "1.0.0"
+description = "Turkish speech recognition: two whisper-large-v3 fine tunes, the normalizer and the evaluation behind their scores."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Çağan Oflazoğlu" }]
+keywords = ["speech-recognition", "speech-to-text", "asr", "stt", "turkish", "whisper", "faster-whisper", "ctranslate2"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Natural Language :: Turkish",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["jiwer>=3.0", "numpy>=1.26"]
+
+[project.optional-dependencies]
+transcribe = ["faster-whisper>=1.2.1", "huggingface-hub>=0.26"]
+transformers = ["transformers>=4.46", "torch>=2.2", "soundfile>=0.12"]
+eval = ["datasets>=3.0", "soundfile>=0.12"]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.urls]
+Repository = "https://github.com/Coflazo/turkish-sa-asr"
+Kashgari = "https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0"
+Bitig = "https://huggingface.co/turkish-sa-asr/bitig-large-v1.0"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tsa"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,8 @@
+# Versions the card's commands were checked with. CUDA builds of ctranslate2 4.x need CUDA 12 and cuDNN 9.
+faster-whisper==1.2.1
+av==18.1.0  # PyAV 19 removed av.open(metadata_errors=...), which faster-whisper 1.2.1 still passes
+ctranslate2==4.8.3
+transformers==5.19.0
+torch>=2.6
+jiwer==4.0.0
+huggingface-hub==2.2.0
