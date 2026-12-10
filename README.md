@@ -110,23 +110,24 @@ systems in Section 4. This is why tr-norm-v1 was written and committed before an
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/approach-dark.svg">
-  <img alt="Bitig is fine-tuned from whisper-large-v3 on speech whose licences allow commercial use. Kashgari is fine-tuned on that speech and on speech licensed for research only. Both are scored with the tr-norm-v1 normalizer on four sealed test sets, with paired block bootstrap intervals and a protocol fixed in advance." src="docs/figures/approach-light.svg" width="760">
+  <img alt="Bitig is fine-tuned from whisper-large-v3 on speech whose licences allow commercial use. Kashgari is fine-tuned on part of that speech and on public speech not cleared for commercial use. Both are scored with the tr-norm-v1 normalizer on four sealed test sets, with paired block bootstrap intervals and a protocol fixed in advance." src="docs/figures/approach-light.svg" width="760">
 </picture>
 
-**Figure 1.** The two model lines. Both start from whisper-large-v3 and are scored the same way. They differ only in
-what data they may learn from.
+**Figure 1.** The two model lines. Both start from whisper-large-v3 and are scored the same way. The licence of their
+training speech decides which line a model belongs to.
 
-Both models start from whisper-large-v3 (Radford et al., 2023) and are fine-tuned on Turkish speech. The licence of
-the training speech decides which line a model belongs to:
+Both models start from whisper-large-v3 (Radford et al., 2023) and are fine-tuned on Turkish speech. All of their
+training speech is public, and its licence decides which line a model belongs to:
 
-* **Bitig** learns only from speech whose licence allows commercial use. It never sees Kashgari, its outputs or the
-  research data, which is what lets it ship under Apache 2.0.
-* **Kashgari** learns from the same speech plus speech that is licensed for research only, Turkish parliament
-  recordings included. That makes it more accurate on read speech and parliament, and it is why its weights are for
-  research only.
+* **Bitig** learns only from speech whose licence allows commercial use. It never sees Kashgari, its outputs or any
+  speech that is not cleared for commercial use, which is what lets it ship under Apache 2.0.
+* **Kashgari** learns from part of the same speech and from public speech that is not cleared for commercial use:
+  speech under a non-commercial licence, audiobooks with no declared licence, and parliament recordings in Turkish.
+  That is why its weights are for research only.
 
-All training ran on Kaggle's free notebooks. The data mix, filtering and training settings are not part of this
-release. The model cards list the public training sets.
+The two lines also differ in some of their sources and in their training schedules, so comparing them shows how far
+each line gets, not the effect of one source. All training ran on Kaggle's free notebooks. The data mix, filtering
+and training settings are not part of this release. The model cards list every source and its licence.
 
 ## 3. How we scored the models
 

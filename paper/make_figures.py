@@ -403,6 +403,53 @@ def anatomy():
     save(fig, "anatomy")
 
 
+def scarcity():
+    """Published hours of Turkish speech next to English and German, on a log scale."""
+    rows = json.loads((ROOT / "results/public_data.json").read_text(encoding="utf-8"))["rows"]
+    fig, ax = plt.subplots(figsize=(WIDE, 2.1))
+    for y, r in enumerate(rows):
+        ax.barh(y, r["hours"], height=0.62, color=INK if r["turkish"] else TINT, linewidth=0)
+        ax.text(r["hours"] * 1.15, y, f"{r['hours']:,.0f}", va="center", fontsize=6.5, color=INK)
+    ax.set_yticks(range(len(rows)), [r["label"] for r in rows])
+    ax.invert_yaxis()
+    ax.set_xscale("log")
+    ax.set_xlim(5, 2e6)
+    ax.set_xlabel("hours of transcribed speech (log scale)")
+    ax.grid(axis="y", visible=False)
+    for tick, r in zip(ax.get_yticklabels(), rows, strict=True):
+        tick.set_fontweight("bold" if r["turkish"] else "normal")
+    fig.tight_layout()
+    save(fig, "scarcity")
+
+
+def lines():
+    """Kashgari minus Bitig on each sealed set, with the block interval under both normalizers."""
+    fig, ax = plt.subplots(figsize=(NARROW, 1.9))
+    names = list(SETS)
+    for y, name in enumerate(names):
+        kb = SEALED["sets"][name]["kashgari_minus_bitig"]
+        for how, dy, face in (("tr-norm-v1", -0.12, INK), ("tr-norm-v2", 0.12, "white")):
+            b = kb[how]["block"]
+            ax.plot(b["ci95"], [y + dy] * 2, color=INK, linewidth=1.2, solid_capstyle="round")
+            ax.plot(b["diff"], y + dy, "o", markersize=4.2, mfc=face, mec=INK, mew=1)
+    ax.axvline(0, color=MUTED, linewidth=0.8, linestyle=(0, (3, 2)))
+    ax.set_yticks(range(len(names)), [SETS[n] for n in names])
+    ax.set_ylim(len(names) - 0.5, -1.1)
+    ax.set_xlabel("Kashgari minus Bitig, WER points (95% block interval)")
+    ax.grid(axis="y", visible=False)
+    lo, hi = ax.get_xlim()
+    ax.text(lo, -0.75, "Kashgari lower", ha="left", va="center", fontsize=6.5, color=MUTED)
+    ax.text(hi, -0.75, "Bitig lower", ha="right", va="center", fontsize=6.5, color=MUTED)
+    handles = [
+        Line2D([], [], color=INK, marker="o", markerfacecolor=f, markeredgecolor=INK, linewidth=1.2, label=h)
+        for h, f in (("tr-norm-v1", INK), ("tr-norm-v2", "white"))
+    ]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=2.2)
+    fig.tight_layout()
+    save(fig, "lines")
+
+
 if __name__ == "__main__":
-    for draw in (sets_wer, forest, bootstrap, blocks, normalizers, outcomes, length, sessions, errors, anatomy):
+    figures = (sets_wer, forest, bootstrap, blocks, normalizers, outcomes, length, sessions, errors, anatomy)
+    for draw in (*figures, scarcity, lines):
         draw()

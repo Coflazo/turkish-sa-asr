@@ -22,7 +22,7 @@
 
 \definecolor{linkblue}{HTML}{1f4e9c}
 \hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
-  pdftitle={Kashgari and Bitig: Two Open Turkish Speech Recognizers and How to Score Them},pdfauthor={Çağan Oflazoğlu}}
+  pdftitle={Kashgari and Bitig: Open Turkish Speech Recognition from Scarce Public Data},pdfauthor={Çağan Oflazoğlu}}
 
 \titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
@@ -33,7 +33,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Kashgari and Bitig: two open Turkish speech recognizers}
+\fancyhead[L]{\small\itshape Kashgari and Bitig: open Turkish speech recognition from scarce public data}
 \fancyhead[R]{\small\itshape Preprint}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -49,7 +49,7 @@
 \thispagestyle{plain}
 \begin{center}
 \rule{\linewidth}{1.2pt}\\[0.7em]
-{\LARGE\bfseries Kashgari and Bitig: Two Open Turkish\\ Speech Recognizers and How to Score Them}\\[0.5em]
+{\LARGE\bfseries Kashgari and Bitig: Open Turkish Speech\\ Recognition from Scarce Public Data}\\[0.5em]
 \rule{\linewidth}{0.4pt}\\[1.3em]
 {\large Çağan Oflazoğlu}\\[0.3em]
 University of Amsterdam, Amsterdam, the Netherlands\\[0.2em]
@@ -61,54 +61,94 @@ University of Amsterdam, Amsterdam, the Netherlands\\[0.2em]
 \begin{center}\textbf{\large Abstract}\end{center}
 \vspace{-0.4em}
 \begin{quote}
-We release two open speech recognition models for Turkish, Kashgari and Bitig, both fine-tuned from
-whisper-large-v3, together with the protocol used to score them. Turkish words carry long chains of suffixes, the
-alphabet has a dotted and a dotless i, proper nouns take their suffixes after an apostrophe, and numbers may be
-written as digits or as words, so a correct transcript can be scored as wrong. We define a Turkish text normalizer,
-tr-norm-v1, and show that it lowers the word error rate (WER) of whisper-large-v3 by a further 0.43 to 5.78 points
-on four test sets after a generic normalizer has run, and that it reverses the order of our two models on Common
-Voice. On four sealed test sets, each scored once per frozen model, we estimate every difference with a paired block
-bootstrap that resamples whole sentences, speakers, sessions or speaker clusters. Kashgari reaches 4.53\% WER on the
-FLEURS Turkish test set against 6.05\% for whisper-large-v3 decoded the same way, a difference of $-1.53$ points
-(95\% interval $-1.98$ to $-1.09$). Of 44 comparisons per model with open models, two commercial APIs and the base
-model, Kashgari passes 32 and Bitig 31 after Holm's correction. None of our three pre-registered claims was met, and
-we report each of them. On read speech most utterances keep the same number of errors, and on the three sets where
-Kashgari is ahead its lower WER holds across utterance lengths and in all ten held-out parliament sessions. Its gain there
-comes from fewer substituted words, fewer suffix errors and fewer insertions. Its main failure is on broadcast
-audio, where it splits suffixes off the word. Bitig is released under Apache 2.0 and Kashgari under a research
-licence, with the normalizer, the scoring code and every model output.
+Transcribed Turkish speech is scarce, and the part that is free to train on is scarcer. Whisper was trained on about
+1\% as many hours of Turkish as of English, and Common Voice holds 117 validated hours of Turkish against 2,615 of
+English. We ask whether public data this scarce is still enough for open Turkish speech recognition that holds up
+against commercial systems, and where it falls short. We fine-tune whisper-large-v3 on public speech only, on free
+Kaggle notebooks, into two models. Bitig learns only from speech cleared for commercial use and is released under
+Apache 2.0. Kashgari also learns from public speech that is not cleared for commercial use and is shared for
+research. To score them fairly we define a Turkish text normalizer, which lowers the word error rate (WER) of
+whisper-large-v3 by a further 0.43 to 5.78 points after a generic normalizer, and we test every difference with a
+paired block bootstrap on four sealed test sets. Against whisper-large-v3 decoded the same way, Kashgari's WER is 25
+to 32\% lower on read and parliament speech, 4.53\% against 6.05\% on FLEURS, and Bitig's is 9 to 23\% lower on read
+speech and broadcast media. Of 44 comparisons per model, Kashgari passes 32 and Bitig 31 after Holm's correction,
+and neither commercial API we measured is significantly better than either model on read speech. None of our three
+pre-registered claims was met. The errors that remain lie in broadcast and telephone audio, and the commercial model
+trails the research model by 2.88 points on parliament speech. Scarce public data is enough for strong open Turkish
+models, but closing these gaps, for research and for the Turkish speech community, needs more Turkish speech
+released under open licences.
 \end{quote}
 
 \section{Introduction}
 \label{sec:intro}
 
-How many words did a speech recognizer get wrong? For English the answer is nearly settled before the question is
-asked. For Turkish it is not. Turkish builds words by adding suffixes: \textit{evlerinizden} (``from your houses'')
-is \textit{ev} (house) followed by a plural, a possessive and an ablative suffix, and one wrong suffix makes the
-whole word an error. The alphabet has a dotted and a dotless i in both cases, and lowercasing with the default
-Unicode rules turns I into i instead of ı. Proper nouns take their suffixes after an apostrophe \citep{tdk-kesme},
-and the Turkish spelling guide allows numbers as digits or as words in many places \citep{tdk-sayi}. A model can
-write the right words in a different but valid form and still be marked wrong.
+A speech recognizer learns from transcribed speech, and little Turkish speech has been transcribed and released for
+anyone to train on. Whisper \citep{radford2023} was trained on 438,218 hours of English speech recognition data and
+on 4,333 hours of Turkish, about 1\% as much, and those hours were never released. The open Turkish corpora are
+smaller again (Figure~\ref{fig:scarcity}). The ISSAI Turkish Speech Corpus, the largest open Turkish corpus when it
+appeared, holds 218.2 hours \citep{mussakhojayeva2023}. Common Voice 17 holds 117 validated hours of Turkish from
+1,588 speakers, against 2,615 hours of English \citep{ardila2020,mozilla2024}, and FLEURS has about 12 hours per
+language \citep{conneau2023}. Public Turkish audio without a careful transcript is easier to find. Audiobooks, news
+programmes and parliament proceedings are online, but much of that audio is not cleared for training a model that
+others may use commercially.
 
-Large multilingual models such as Whisper \citep{radford2023} already transcribe Turkish reasonably well. The open
-question is how much a Turkish fine-tune adds and how sure we can be of the gain. Answering it needs three things: a
-normalizer written for Turkish, test sets that the models never trained on, and intervals that respect the
-structure of those test sets. This paper describes all three, the two models we scored with them, and an analysis
-of where the differences come from.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/scarcity.pdf}
+\caption{\textbf{How scarce Turkish speech is.} Published hours of transcribed speech, Turkish in black. Whisper's
+training data was never released. Sources: \citet{radford2023}, \citet{mozilla2024}, \citet{mussakhojayeva2023} and
+\citet{conneau2023}. These are the sizes of the sources, not the amount of speech our models learned from.}
+\label{fig:scarcity}
+\end{figure}
+
+This paper asks whether data this scarce is still enough. Our thesis has two parts. First, open Turkish speech
+recognition built from public data alone, on free compute, can cut the errors of its base model on read speech by a
+fifth to a third and hold its own there against commercial systems. Second, the gaps that remain sit where public Turkish speech
+is thin or not cleared for open use, so further progress, for research and for the Turkish speech community,
+depends on more Turkish speech being released under open licences.
+
+To test the thesis we fine-tune whisper-large-v3 into two models on Kaggle's free notebooks, using only speech that
+anyone can download. Bitig learns only from speech whose licence allows commercial use and is released under Apache
+2.0. Kashgari also learns from public speech that is not cleared for commercial use, such as audiobooks and
+parliament recordings, and is shared for research. Part of the training audio has no human transcript, and its text
+was written by whisper-large-v3 itself, a form of pseudo-labelling \citep{gandhi2023}. The model cards list every
+source and its licence.
+
+The test needs a score that can be trusted, and for Turkish that is harder than it looks. Turkish builds words by
+adding suffixes: \textit{evlerinizden} (``from your houses'') is \textit{ev} (house) followed by a plural, a
+possessive and an ablative suffix, and one wrong suffix makes the whole word an error. The alphabet has a dotted and
+a dotless i in both cases, and lowercasing with the default Unicode rules turns I into i instead of ı. Proper nouns
+take their suffixes after an apostrophe \citep{tdk-kesme}, and the Turkish spelling guide allows numbers as digits
+or as words in many places \citep{tdk-sayi}. A model can write the right words in a different but valid form and
+still be marked wrong. The test sets are also grouped by speaker, session or source, so intervals that treat every
+sentence as independent come out too narrow.
+
+We therefore ask four research questions.
+\begin{description}
+  \item[RQ1] How far does fine-tuning whisper-large-v3 on public Turkish speech alone, on free compute, lower its
+    errors, and how do the results compare with open models and commercial APIs?
+  \item[RQ2] How much further does a model get when it may also learn from public speech that is not cleared for
+    commercial use?
+  \item[RQ3] How should Turkish transcripts be normalized, and differences between models tested, for the answers
+    to RQ1 and RQ2 to be trusted?
+  \item[RQ4] Where do the remaining errors lie, and do they fall where public Turkish speech is thin?
+\end{description}
 
 Our contributions are the following:
 \begin{itemize}
-  \item Two open models fine-tuned from whisper-large-v3. Bitig learns only from speech whose licence allows
-    commercial use and is released under Apache 2.0. Kashgari also learns from speech licensed for research only and
-    is shared for research.
+  \item Two open models fine-tuned from whisper-large-v3 on public data only, Bitig under Apache 2.0 and Kashgari
+    for research, scored against open models, two commercial APIs and their base model (RQ1 and RQ2,
+    Sections~\ref{sec:models} and~\ref{sec:results}).
   \item tr-norm-v1, a Turkish normalizer for WER, a second version that reads ordinals and dotted dates the way the
     spelling guide writes them, and a sensitivity analysis of how far normalization moves Turkish scores and
-    rankings (Section~\ref{sec:norm}).
+    rankings (RQ3, Section~\ref{sec:norm}).
   \item A pre-registered evaluation on four sealed test sets with paired block bootstrap intervals and Holm's
-    correction, with the three pre-registered claims reported whether or not they were met (Sections
-    \ref{sec:protocol} and~\ref{sec:results}).
+    correction, with the three pre-registered claims reported whether or not they were met (RQ3,
+    Sections~\ref{sec:protocol} and~\ref{sec:results}).
   \item An analysis of the differences per utterance, by utterance length, by parliament session and by error type,
-    which shows where the gains come from and where the models still fail (Section~\ref{sec:analysis}).
+    which shows where the gains come from and where the models still fail (RQ4, Section~\ref{sec:analysis}).
+  \item An account of what public data achieved and what it could not, and of the kinds of Turkish speech whose
+    open release would close the remaining gaps (Section~\ref{sec:discussion}).
 \end{itemize}
 
 \section{Background and related work}
@@ -144,28 +184,35 @@ Holm's procedure \citep{holm1979}.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/approach.pdf}
-\caption{\textbf{The two model lines.} Both start from whisper-large-v3 and are scored the same way. They differ
-only in what data they may learn from.}
+\caption{\textbf{The two model lines.} Both start from whisper-large-v3 and are scored the same way. The licence of
+their training speech decides which line a model belongs to.}
 \label{fig:approach}
 \end{figure}
 
 Both models start from whisper-large-v3 \citep{radford2023}, an encoder-decoder transformer with 1.54B parameters,
-keep its architecture, and are fine-tuned on Turkish speech (Figure~\ref{fig:approach}). The licence of the training
-speech decides which line a model belongs to. \textbf{Bitig} learns only from speech whose licence allows commercial
-use. It never sees Kashgari, its outputs or the research data, which is what lets it ship under Apache 2.0.
-\textbf{Kashgari} learns from the same speech plus speech licensed for research only, Turkish parliament recordings
-included. That makes it more accurate on read speech and parliament, and it is why its weights are for research
-only.
+keep its architecture, and are fine-tuned on Turkish speech (Figure~\ref{fig:approach}). All of their training
+speech is public, so anyone can download it at no cost, and its licence decides which line a model belongs to.
+\textbf{Bitig} learns only from speech whose licence allows commercial use. It never sees Kashgari, its outputs or
+any speech that is not cleared for commercial use, which is what lets it ship under Apache 2.0. \textbf{Kashgari}
+learns from part of the same speech and from public speech that is not cleared for commercial use: speech under a
+non-commercial licence, audiobooks with no declared licence, and parliament recordings in Turkish. That is why its
+weights are for research only.
 
-All training ran on Kaggle's free notebooks. The data mix, filtering and training settings are not part of this
-release, and the model cards list the public training sets. Because the architecture is unchanged, both models run
-anywhere whisper-large-v3 runs and at the same speed (Section~\ref{sec:speed}).
+The two lines differ in more than the licence of their data. Each also uses some sources the other does not, and
+they were trained on different schedules. Comparing them shows how far each line gets, not the effect of any single
+source (Section~\ref{sec:lines}).
+
+All training ran on Kaggle's free notebooks. Part of the training audio has no human transcript, and
+whisper-large-v3 wrote its text. The data mix, filtering and training settings are not part of this release, and the
+model cards list every source and its licence. Because the architecture is unchanged, both models run anywhere
+whisper-large-v3 runs and at the same speed (Section~\ref{sec:speed}).
 
 \section{Scoring Turkish}
 \label{sec:norm}
 
-Before any model can be compared, we have to decide when two transcripts say the same thing. This section defines
-the metric, the normalizer that comes before it, the test sets, and how much the normalizer changes the result.
+Before any model can be compared, we have to decide when two transcripts say the same thing. This section answers
+the first half of RQ3. It defines the metric, the normalizer that comes before it, the test sets, and how much the
+normalizer changes the result.
 
 \subsection{Word error rate}
 
@@ -376,7 +423,8 @@ are the ones this paper adds to a standard WER evaluation.}
 The rules came first. We wrote them down and committed them before any score existed, froze both models on 7
 December 2026, and scored each test set once per frozen model. The protocol in the repository fixes the content of
 every pre-registration file with a SHA256 hash together with its commit time. Figure~\ref{fig:pipeline} shows the
-pipeline that every comparison passes through.
+pipeline that every comparison passes through, and this section answers the second half of RQ3: how a difference
+between two models is tested.
 
 \subsection{Decoding}
 Kashgari, Bitig and whisper-large-v3 were decoded the same way: CTranslate2 \citep{opennmt} through faster-whisper
@@ -470,8 +518,8 @@ Section~\ref{sec:sessions} checks it session by session.
 \section{Results}
 \label{sec:results}
 
-We now turn to the scores, first on the four sealed sets, then against every other system, then on two boards run by
-other people.
+We now turn to the scores, which answer RQ1 and RQ2: first on the four sealed sets, then against every other system,
+then between our two lines, and last on two boards run by other people.
 
 \subsection{Four sealed sets}
 
@@ -503,9 +551,7 @@ MediaSpeech & 11.21 & 11.28 & \textbf{10.16} & $0.07$ [$-0.87$, $1.01$] & $-1.05
 
 Kashgari is ahead of whisper-large-v3 on read speech and parliament (Table~\ref{tab:main},
 Figure~\ref{fig:sets}). Bitig is ahead on read speech and on broadcast media, and level on parliament, which it
-never trained on. Between the two, Kashgari leads on Common Voice ($-0.70$ [$-1.09$, $-0.32$]) and parliament
-($-2.88$ [$-3.17$, $-2.55$]), Bitig leads on MediaSpeech by 1.12 points [0.27, 1.99], and FLEURS is a tie ($-0.16$
-[$-0.48$, $0.17$]).
+never trained on. Section~\ref{sec:lines} compares the two lines directly.
 
 \begin{figure}[t]
 \centering
@@ -546,6 +592,26 @@ baseline is decoded exactly like our models.
 
 Over all four sets, Kashgari passes 32 of its 44 comparisons and Bitig 31 of 44, after Holm's correction.
 
+\subsection{The research line against the commercial line}
+\label{sec:lines}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/lines.pdf}
+\caption{\textbf{What the research line adds.} Kashgari minus Bitig on each sealed set, with the 95\% block
+interval under both normalizers. Left of zero, Kashgari makes fewer errors.}
+\label{fig:lines}
+\end{figure}
+
+Kashgari and Bitig are scored on the same utterances, so their difference has a paired interval of its own
+(Figure~\ref{fig:lines}). These four differences are not part of the 44 comparisons, so we report them without
+Holm's correction. On FLEURS the two lines tie, at $-0.16$ points ($-0.48$ to $0.17$). Kashgari is ahead on Common
+Voice by 0.70 points ($-1.09$ to $-0.32$) and on parliament by 2.88 ($-3.17$ to $-2.55$), and Bitig is ahead on
+MediaSpeech by 1.12 ($0.27$ to $1.99$). Both normalizers give the same picture. Kashgari's parliament lead is in
+domain, because its training speech includes parliament recordings from other sessions. Bitig's lead on MediaSpeech
+goes with the news speech that only Bitig learns from. The speech that Kashgari may use and Bitig may not pays off
+most where it matches the test audio, and it does not stand in for news speech.
+
 \subsection{What the pre-registration asked, and what happened}
 The protocol named three claims before any sealed score existed. None of them was met.
 \begin{enumerate}
@@ -585,8 +651,8 @@ COSMOS \citep{cosmos2026} & unpublished recordings of real calls & 22.25 & 24.43
 \label{sec:analysis}
 
 A difference in pooled WER can come from many small changes or from a few large ones, from short utterances or from
-long ones, from one session or from all of them. This section takes the stored outputs apart along each of these
-lines, always against whisper-large-v3 decoded the same way.
+long ones, from one session or from all of them. This section answers RQ4. It takes the stored outputs apart along
+each of these lines, always against whisper-large-v3 decoded the same way.
 
 \subsection{Per utterance}
 
@@ -726,6 +792,47 @@ laptop RTX 4050, 6 GB & 40 (501 s) & int8\_float16, VAD & Kashgari & 0.081 \\
 \end{tabular}
 \end{table}
 
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{RQ1: public data alone} Fine-tuned on public speech only and trained on free notebooks, both models make
+fewer errors than whisper-large-v3 decoded the same way on three of the four sealed sets. Kashgari's WER is 25 to
+32\% lower on FLEURS, Common Voice and parliament, and Bitig's is 9 to 23\% lower on FLEURS, Common Voice and
+MediaSpeech. Kashgari passes 32 of its 44 comparisons after Holm's correction and Bitig 31. On the two read speech
+sets, the only ones where we ran them, neither commercial API is significantly better than either model. Gemini 3.5
+Transcribe ties both models on FLEURS and on Common Voice, and the Speechmatics API trails both on FLEURS and ties
+them on Common Voice. Scarce public data was enough for that. It was not enough to come first everywhere: none of the
+three pre-registered claims was met, and five open models make fewer errors than Kashgari on MediaSpeech.
+
+\paragraph{RQ2: speech not cleared for commercial use} The research line is ahead of the commercial line by 0.70
+points on Common Voice and by 2.88 on parliament, ties it on FLEURS, and trails it by 1.12 on MediaSpeech
+(Section~\ref{sec:lines}). Because the two lines also differ in other sources and in their training schedules, these
+numbers describe how far each line gets rather than measure the worth of one kind of speech. The practical reading
+is simple. A model that anyone may use commercially, trained on what is cleared today, makes 2.88 points more
+errors on parliament speech than one that may also learn from parliament recordings, and those recordings are
+already online.
+
+\paragraph{RQ3: scoring} Both scoring choices change the answers above. Without the Turkish normalizer the order of
+the two lines on Common Voice reverses (Section~\ref{sec:sensitivity}). Without blocks, the intervals on FLEURS and
+MediaSpeech would be narrower than the structure of those sets allows, by a median factor of up to 1.38
+(Section~\ref{sec:blocks}). The normalizer and the block bootstrap are therefore part of the answer to RQ1 and RQ2,
+not a detail of it.
+
+\paragraph{RQ4: where the errors remain} The errors that remain gather in two kinds of audio. On broadcast media
+both models stay above 10\% WER, at 11.28\% for Kashgari and 10.16\% for Bitig, and Kashgari splits suffixes off the
+word there (Section~\ref{sec:errors}). On real phone calls the COSMOS board measures 22.25\% for Kashgari and 24.43\%
+for Bitig, against 4.53\% and 4.69\% on FLEURS. Both kinds of audio are where public Turkish speech is thin. The open
+corpora are read speech, the larger public sources are audiobooks, news and parliament debates, and none of them is
+conversational telephone speech.
+
+\paragraph{What more data would change} The comparison of the two lines points to the cheapest gain. Parliament
+recordings and audiobooks in Turkish are already online, and Kashgari's lead on parliament speech suggests what they
+are worth, but they are not cleared for commercial use, so the Apache 2.0 model cannot learn from them. Releasing
+such recordings and their transcripts under an open licence would let every open model use them. The other gaps need
+new data: transcribed broadcast speech and conversational telephone speech under open licences, and more speakers in
+Common Voice, which anyone who speaks Turkish can add to. Each of these would also give the field test sets in the
+kinds of audio where the models fail today.
+
 \section{Threats to validity}
 \label{sec:limits}
 
@@ -755,6 +862,11 @@ rules, which is part of why their numbers differ from ours.
 comparison, and the APIs were not run on parliament or MediaSpeech. The other open models ran through their own
 inference code, and Section~\ref{sec:results} shows that the pipeline alone can move a score.
 
+\paragraph{Two lines, more than one difference} Kashgari and Bitig differ in their sources and their training
+schedules as well as in the licence of their data, so their difference is not the causal effect of speech that is not
+cleared for commercial use (Section~\ref{sec:lines}). Measuring that effect would take two models trained on one
+schedule, with and without that speech.
+
 \paragraph{One version per model} Each test set was scored once per frozen model, so no tuning touched the test
 sets, but the numbers describe exactly one version of each model. We have no estimate of how much a second training
 run with another seed would differ.
@@ -778,14 +890,20 @@ neither should be used to transcribe people who have not agreed to it.
 
 \section{Conclusion}
 \label{sec:conclusion}
-This paper has introduced two open speech recognition models for Turkish and the protocol we used to score them.
-Turkish needs its own normalizer before WER means anything: on our sets it changes scores by several points and can
-reverse the order of two models, while our two versions of it agree within 0.10 points. Kashgari reaches 4.53\% WER
-on FLEURS, 1.53 points fewer errors than whisper-large-v3, and is also ahead on Common Voice and parliament, across
-utterance lengths and in every parliament session. Bitig, the Apache 2.0 model, is ahead on FLEURS, Common Voice and
-broadcast media. None of the three pre-registered claims was met, so we claim no first place. The gains come from
-fewer substituted words, suffix errors and insertions, and Kashgari's main weakness, split suffixes on broadcast
-audio, is where a next version should start.
+We asked whether scarce public Turkish speech is enough to build open speech recognition that holds up, and where it
+falls short. For read speech the answer is yes. Fine-tuned from whisper-large-v3 on public data only, on free
+notebooks, Kashgari reaches 4.53\% WER on FLEURS, 1.53 points below its base model, and is also ahead on Common Voice
+and parliament, across utterance lengths and in every parliament session. Bitig, the Apache 2.0 model, is ahead on
+FLEURS, Common Voice and broadcast media, and neither commercial API we measured is significantly better than either
+model on read speech. These answers hold because Turkish was scored with its own normalizer, which changes scores by
+several points and can reverse the order of two models, and because the intervals respect the structure of each
+test set. None of the three pre-registered claims was met, so we claim no first place.
+
+What public data could not do is just as clear. Broadcast audio and phone calls remain hard, Kashgari splits
+suffixes off words on broadcast audio, and the commercial model trails the research model by 2.88 points on
+parliament speech. The speech that would close these gaps is either not public or not cleared for open use. Turkish
+speech recognition can be built from the scarce data that exists today, but its next steps, for research and for
+the Turkish speech community, depend on more Turkish speech being released under open licences.
 
 \section*{Acknowledgments}
 Kaggle's free GPU and TPU notebooks carried all training and evaluation. Thanks to Doruk Dumlu for measuring how the
