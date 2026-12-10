@@ -198,7 +198,7 @@ def approach(t):
     for x, title in ((20, "Training data"), (275, "Fine tuning"), (530, "Evaluation")):
         body.append(text(x, 26, title, t["ink"], 14, "start", 600))
     body += box(20, 50, 210, 64, "tint_base", ["Speech with licences", "that allow commercial use"], t)
-    body += box(20, 150, 210, 64, "tint_base", ["Speech licensed", "for research only"], t)
+    body += box(20, 150, 210, 64, "tint_base", ["Speech not cleared", "for commercial use"], t)
     body += box(275, 100, 210, 44, "tint_base", ["openai/whisper-large-v3"], t)
     body += box(275, 30, 210, 50, "tint_bitig", ["Bitig Large 1.0", "Apache 2.0"], t, bold_first=True)
     body += box(275, 164, 210, 50, "tint_kashgari", ["Kashgari Large 1.0", "research licence"], t, bold_first=True)
@@ -215,8 +215,9 @@ def approach(t):
         body.append(line(635, y, 635, y + 20, t["muted"], 1.5))
     desc = (
         "Bitig is fine tuned from whisper-large-v3 on speech whose licences allow commercial use. Kashgari is fine "
-        "tuned on that speech and on speech licensed for research only. Both are scored with the tr-norm-v1 "
-        "normalizer on four sealed test sets, with paired block bootstrap intervals and a protocol fixed in advance."
+        "tuned on part of that speech and on public speech not cleared for commercial use. Both are scored with the "
+        "tr-norm-v1 normalizer on four sealed test sets, with paired block bootstrap intervals and a protocol fixed in "
+        "advance."
     )
     return svg(760, 236, "How Kashgari and Bitig were made and scored", desc, body)
 

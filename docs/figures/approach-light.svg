@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="236" viewBox="0 0 760 236" role="img" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif">
 <title>How Kashgari and Bitig were made and scored</title>
-<desc>Bitig is fine tuned from whisper-large-v3 on speech whose licences allow commercial use. Kashgari is fine tuned on that speech and on speech licensed for research only. Both are scored with the tr-norm-v1 normalizer on four sealed test sets, with paired block bootstrap intervals and a protocol fixed in advance.</desc>
+<desc>Bitig is fine tuned from whisper-large-v3 on speech whose licences allow commercial use. Kashgari is fine tuned on part of that speech and on public speech not cleared for commercial use. Both are scored with the tr-norm-v1 normalizer on four sealed test sets, with paired block bootstrap intervals and a protocol fixed in advance.</desc>
 <text x="20.0" y="26.0" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">Training data</text>
 <text x="275.0" y="26.0" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">Fine tuning</text>
 <text x="530.0" y="26.0" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">Evaluation</text>
@@ -8,8 +8,8 @@
 <text x="125.0" y="78.2" font-size="12" fill="#1f2328" text-anchor="middle">Speech with licences</text>
 <text x="125.0" y="94.2" font-size="12" fill="#59636e" text-anchor="middle">that allow commercial use</text>
 <rect x="20" y="150" width="210" height="64" rx="8" fill="#eff1f3" stroke="#c2c2c2"/>
-<text x="125.0" y="178.2" font-size="12" fill="#1f2328" text-anchor="middle">Speech licensed</text>
-<text x="125.0" y="194.2" font-size="12" fill="#59636e" text-anchor="middle">for research only</text>
+<text x="125.0" y="178.2" font-size="12" fill="#1f2328" text-anchor="middle">Speech not cleared</text>
+<text x="125.0" y="194.2" font-size="12" fill="#59636e" text-anchor="middle">for commercial use</text>
 <rect x="275" y="100" width="210" height="44" rx="8" fill="#eff1f3" stroke="#c2c2c2"/>
 <text x="380.0" y="126.2" font-size="12" fill="#1f2328" text-anchor="middle">openai/whisper-large-v3</text>
 <rect x="275" y="30" width="210" height="50" rx="8" fill="#fdeadf" stroke="#c2c2c2"/>

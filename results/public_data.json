@@ -1,0 +1,48 @@
+{
+ "what": "Published sizes of speech data, for the paper's scarcity figure. These are figures from each source, not measurements of ours, and they say nothing about which data or how much of it trained our models.",
+ "unit": "hours",
+ "rows": [
+  {
+   "label": "Whisper training, English",
+   "hours": 438218,
+   "turkish": false,
+   "source": "Radford et al. (2023), Figure 3: English speech recognition"
+  },
+  {
+   "label": "Whisper training, Turkish",
+   "hours": 4333,
+   "turkish": true,
+   "source": "Radford et al. (2023), Figure 3: Turkish speech recognition"
+  },
+  {
+   "label": "Common Voice 17, English",
+   "hours": 2614.76,
+   "turkish": false,
+   "source": "Mozilla, cv-dataset, datasets/scripted-speech/cv-corpus-17.0-2024-03-15.json, locales.en.validHrs"
+  },
+  {
+   "label": "Common Voice 17, German",
+   "hours": 1333.93,
+   "turkish": false,
+   "source": "same file, locales.de.validHrs"
+  },
+  {
+   "label": "ISSAI Turkish Speech Corpus",
+   "hours": 218.2,
+   "turkish": true,
+   "source": "Mussakhojayeva et al. (2023): 218.2 h, 186,171 utterances, the largest open Turkish speech corpus at publication"
+  },
+  {
+   "label": "Common Voice 17, Turkish",
+   "hours": 117.28,
+   "turkish": true,
+   "source": "same file, locales.tr.validHrs (1,588 speakers)"
+  },
+  {
+   "label": "FLEURS, Turkish",
+   "hours": 12,
+   "turkish": true,
+   "source": "Conneau et al. (2023): approximately 12 hours of speech supervision per language"
+  }
+ ]
+}

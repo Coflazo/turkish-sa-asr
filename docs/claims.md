@@ -108,3 +108,22 @@ These come from the audio fingerprint check described on the model cards, which 
 | T4 throughput, whisper-large-v3 architecture, float16 | RTF 0.045 | kaggle_t4 |
 | Cost of int8_float16 on an earlier fine tune of the same architecture | 0.29 [−0.06, 0.73] points | kaggle_t4.int8_cost |
 | RTX 4050 laptop, int8_float16, Kashgari and whisper-large-v3 | RTF 0.081 and 0.081 | laptop_rtx_4050 |
+
+## Paper: scarcity, the two lines and relative change
+
+The paper states these on top of the rows above. Published sizes are other people's figures, kept in
+`results/public_data.json` with the exact place each comes from.
+
+| Claim | Value | File |
+|---|---|---|
+| Whisper training hours, English and Turkish speech recognition | 438,218 and 4,333, Turkish about 1% (4,333 / 438,218 = 0.99%) | `results/public_data.json` (Radford et al., 2023, Figure 3) |
+| Common Voice 17 validated hours, Turkish and English | 117.28 (1,588 speakers) and 2,614.76 | same (Mozilla cv-dataset stats file) |
+| ISSAI Turkish Speech Corpus | 218.2 h | same (Mussakhojayeva et al., 2023) |
+| FLEURS per language | about 12 h | same (Conneau et al., 2023) |
+| Kashgari WER lower than whisper-large-v3 decoded the same way | 25.1%, 31.8% and 31.2% on FLEURS, Common Voice and parliament (6.05 to 4.53, 7.90 to 5.39, 9.59 to 6.60) | `results/paper_analysis.json` wer_by_normalizer |
+| Bitig WER lower than whisper-large-v3 decoded the same way | 22.5%, 22.9% and 9.4% on FLEURS, Common Voice and MediaSpeech (6.05 to 4.69, 7.90 to 6.09, 11.21 to 10.16) | same |
+| Kashgari minus Bitig, FLEURS | −0.16 [−0.48, 0.17] | `results/sealed_v4.json` sets.fleurs_tr_test.kashgari_minus_bitig |
+| Kashgari minus Bitig, Common Voice 17 | −0.70 [−1.09, −0.32] | same, cv17_tr_test |
+| Kashgari minus Bitig, parliament | −2.88 [−3.17, −2.55] | same, worldspeech_tr_heldout |
+| Kashgari minus Bitig, MediaSpeech | 1.12 [0.27, 1.99] | same, mediaspeech_tr |
+| APIs on read speech: no API significantly better than either model | Gemini ties both on FLEURS and Common Voice, Speechmatics trails both on FLEURS and ties both on Common Voice | `paper/tables/comparisons.tex` from `results/sealed_v4.json` |
