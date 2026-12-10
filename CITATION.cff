@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: If you use these models or this evaluation, please cite the report.
+title: "Kashgari and Bitig: Open Speech Recognition for Turkish"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: https://github.com/Coflazo/turkish-sa-asr
+authors:
+  - family-names: Oflazoğlu
+    given-names: Çağan
+keywords:
+  - speech recognition
+  - speech to text
+  - Turkish
+  - Whisper
+  - evaluation
+abstract: >-
+  Two Turkish speech to text models fine tuned from whisper-large-v3, with the
+  normalizer, the scoring code and the model outputs behind their scores. On
+  the FLEURS Turkish test set, Kashgari gets 4.53% of words wrong and Bitig
+  4.69%, against 6.05% for whisper-large-v3 decoded the same way.
+preferred-citation:
+  type: report
+  title: "Kashgari and Bitig: Open Speech Recognition for Turkish"
+  authors:
+    - family-names: Oflazoğlu
+      given-names: Çağan
+  year: 2026
+  institution:
+    name: GitHub
+  url: https://github.com/Coflazo/turkish-sa-asr

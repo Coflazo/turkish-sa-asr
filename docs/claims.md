@@ -1,0 +1,77 @@
+# Claims and where each number comes from
+
+Every number in the README is listed here with the file that holds it and the command that rebuilds it. WER is
+in percent after tr-norm-v1 unless a row says otherwise. Intervals are 95% paired block bootstrap intervals on
+the difference in WER points, ours minus theirs.
+
+## Sealed test sets
+
+Rebuild with `python scripts/fetch_refs.py` and then `python scripts/score_sealed.py --refs refs --speakers
+<file> --check`, which exits 1 if any number below differs from `results/sealed_v4.json`. The whisper-large-v3
+WER per set comes from `python scripts/error_analysis.py`.
+
+| Claim | Value | File and field |
+|---|---|---|
+| FLEURS WER, Kashgari, Bitig, whisper-large-v3 | 4.53, 4.69, 6.05 | `results/sealed_v4.json` sets.fleurs_tr_test.wer, `results/error_analysis.json` |
+| Common Voice WER | 5.39, 6.09, 7.90 | same, cv17_tr_test |
+| Parliament WER | 6.60, 9.48, 9.59 | same, worldspeech_tr_heldout |
+| MediaSpeech WER | 11.28, 10.16, 11.21 | same, mediaspeech_tr |
+| Kashgari against whisper-large-v3, FLEURS | −1.53 [−1.98, −1.09] | comparisons."Kashgari Large 1.0"."whisper-large-v3 (sealed run)" |
+| Bitig against whisper-large-v3, FLEURS | −1.37 [−1.85, −0.91] | same, Bitig |
+| Kashgari against whisper-large-v3, Common Voice | −2.51 [−3.10, −1.96] | same, cv17_tr_test |
+| Bitig against whisper-large-v3, Common Voice | −1.81 [−2.35, −1.30] | same |
+| Kashgari against whisper-large-v3, Parliament | −2.99 [−3.31, −2.61] | same, worldspeech_tr_heldout |
+| Bitig against whisper-large-v3, Parliament, a tie | −0.12 [−0.42, 0.11] | same |
+| Kashgari against whisper-large-v3, MediaSpeech, a tie | 0.07 [−0.87, 1.01] | same, mediaspeech_tr |
+| Bitig against whisper-large-v3, MediaSpeech | −1.05 [−1.63, −0.43] | same |
+| Kashgari minus Bitig, FLEURS, a tie | −0.16 [−0.48, 0.17] | sets.fleurs_tr_test.kashgari_minus_bitig |
+| Kashgari minus Bitig, Common Voice | −0.70 [−1.09, −0.32] | sets.cv17_tr_test.kashgari_minus_bitig |
+| Kashgari minus Bitig, Parliament | −2.88 [−3.17, −2.55] | sets.worldspeech_tr_heldout.kashgari_minus_bitig |
+| Kashgari minus Bitig, MediaSpeech | 1.12 [0.27, 1.99] | sets.mediaspeech_tr.kashgari_minus_bitig |
+| Comparisons that pass after Holm, Kashgari | 32 of 44 | verdicts."Kashgari Large 1.0".passed_after_holm |
+| Comparisons that pass after Holm, Bitig | 31 of 44 | verdicts."Bitig Large 1.0".passed_after_holm |
+| Kashgari against Gemini 3.5 Transcribe, FLEURS, a tie | 0.22 [−0.29, 0.71] | comparisons, FLEURS, Gemini row |
+| Kashgari against the systems it ties on Common Voice | Speechmatics −0.13 [−0.71, 0.44], balbal-v2-manas 0.22 [−0.28, 0.73], Gemini −0.50 [−1.15, 0.16] | comparisons, cv17_tr_test |
+| No pre registered claim was met | T1, T2 and T3 all false | verdicts, and `docs/protocol.md` |
+
+## Errors by type
+
+Rebuild with `python scripts/error_analysis.py`. Values are errors per 100 reference words, so the classes of one
+system add up to its WER.
+
+| Claim | Value | File and field |
+|---|---|---|
+| Kashgari outputs written lowercase without punctuation on MediaSpeech | 614 of 1,000 | `results/error_analysis.json` sets.mediaspeech_tr."kashgari-large-v1.0".lowercase_outputs |
+| Errors that compound spacing explains, Kashgari on MediaSpeech | 3.04 of 11.28 | same, compound |
+| Same for whisper-large-v3 and Bitig | 0.88 and 0.86 | same |
+| Kashgari against whisper-large-v3, four sets pooled: deleted, suffix and other errors | −0.87, −0.40 and −0.43 per 100 words | `results/error_analysis.json` all_sets |
+
+## Outside boards
+
+These are published figures, measured by the boards' maintainers, not by us.
+
+| Claim | Value | File |
+|---|---|---|
+| TurkASR-Bench, num setting, 33 models, 5,200 utterances: Bitig 1st, Kashgari 3rd | 12.04 and 12.37 | `results/boards/turkasr_bench_2026-11-24.json` |
+| The board's own bootstrap does not separate ranks 1 to 4 | adjacent pairs not significant | same, adjacent_pairs_top5 |
+| COSMOS, real calls, 19 systems: Kashgari 8th and first among open models | 22.25, next open model 22.34 | `results/boards/cosmos_2026-12-09.json` |
+| COSMOS, Bitig | 24.43, 12th | same |
+| The seven systems ahead of Kashgari on COSMOS are closed | six APIs and one system the board lists as its own | same, type |
+
+## Overlap with training audio
+
+These come from the audio fingerprint check described on the model cards, which this repo does not ship.
+
+| Claim | Value | Source |
+|---|---|---|
+| MediaSpeech test clips found in training audio | 1 for Kashgari, 4 for Bitig | the Results section of each model card |
+| MediaSpeech WER without those clips | Kashgari 11.27 against 11.21, Bitig 10.18 against 11.23 | same |
+
+## Speed
+
+| Claim | Value | File |
+|---|---|---|
+| CTranslate2 float16 weights | 3.09 GB | `results/speed.json` weights |
+| T4 throughput, whisper-large-v3 architecture, float16 | RTF 0.045 | kaggle_t4 |
+| Cost of int8_float16 on an earlier fine tune of the same architecture | 0.29 [−0.06, 0.73] points | kaggle_t4.int8_cost |
+| RTX 4050 laptop, int8_float16, Kashgari and whisper-large-v3 | RTF 0.081 and 0.081 | laptop_rtx_4050 |
