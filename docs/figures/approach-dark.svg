@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="236" viewBox="0 0 760 236" role="img" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif">
+<title>How Kashgari and Bitig were made and scored</title>
+<desc>Bitig is fine tuned from whisper-large-v3 on speech whose licences allow commercial use. Kashgari is fine tuned on that speech and on speech licensed for research only. Both are scored with the tr-norm-v1 normalizer on four sealed test sets, with paired block bootstrap intervals and a protocol fixed in advance.</desc>
+<text x="20.0" y="26.0" font-size="14" fill="#f0f6fc" text-anchor="start" font-weight="600">Training data</text>
+<text x="275.0" y="26.0" font-size="14" fill="#f0f6fc" text-anchor="start" font-weight="600">Fine tuning</text>
+<text x="530.0" y="26.0" font-size="14" fill="#f0f6fc" text-anchor="start" font-weight="600">Evaluation</text>
+<rect x="20" y="50" width="210" height="64" rx="8" fill="#1c2128" stroke="#3d444d"/>
+<text x="125.0" y="78.2" font-size="12" fill="#f0f6fc" text-anchor="middle">Speech with licences</text>
+<text x="125.0" y="94.2" font-size="12" fill="#9198a1" text-anchor="middle">that allow commercial use</text>
+<rect x="20" y="150" width="210" height="64" rx="8" fill="#1c2128" stroke="#3d444d"/>
+<text x="125.0" y="178.2" font-size="12" fill="#f0f6fc" text-anchor="middle">Speech licensed</text>
+<text x="125.0" y="194.2" font-size="12" fill="#9198a1" text-anchor="middle">for research only</text>
+<rect x="275" y="100" width="210" height="44" rx="8" fill="#1c2128" stroke="#3d444d"/>
+<text x="380.0" y="126.2" font-size="12" fill="#f0f6fc" text-anchor="middle">openai/whisper-large-v3</text>
+<rect x="275" y="30" width="210" height="50" rx="8" fill="#33200f" stroke="#3d444d"/>
+<text x="380.0" y="51.2" font-size="12" fill="#f0f6fc" text-anchor="middle" font-weight="600">Bitig Large 1.0</text>
+<text x="380.0" y="67.2" font-size="12" fill="#9198a1" text-anchor="middle">Apache 2.0</text>
+<rect x="275" y="164" width="210" height="50" rx="8" fill="#13253d" stroke="#3d444d"/>
+<text x="380.0" y="185.2" font-size="12" fill="#f0f6fc" text-anchor="middle" font-weight="600">Kashgari Large 1.0</text>
+<text x="380.0" y="201.2" font-size="12" fill="#9198a1" text-anchor="middle">research licence</text>
+<rect x="530" y="30" width="210" height="50" rx="8" fill="#1c2128" stroke="#3d444d"/>
+<text x="635.0" y="51.2" font-size="12" fill="#f0f6fc" text-anchor="middle">tr-norm-v1 normalizer</text>
+<text x="635.0" y="67.2" font-size="12" fill="#9198a1" text-anchor="middle">same text rules for every system</text>
+<rect x="530" y="100" width="210" height="50" rx="8" fill="#1c2128" stroke="#3d444d"/>
+<text x="635.0" y="121.2" font-size="12" fill="#f0f6fc" text-anchor="middle">4 sealed test sets</text>
+<text x="635.0" y="137.2" font-size="12" fill="#9198a1" text-anchor="middle">scored once per frozen model</text>
+<rect x="530" y="170" width="210" height="50" rx="8" fill="#1c2128" stroke="#3d444d"/>
+<text x="635.0" y="191.2" font-size="12" fill="#f0f6fc" text-anchor="middle">Paired block bootstrap</text>
+<text x="635.0" y="207.2" font-size="12" fill="#9198a1" text-anchor="middle">95% intervals, protocol fixed first</text>
+<path d="M230,82 C252.5,82 252.5,55 269,55" fill="none" stroke="#9198a1" stroke-width="1.5"/><path d="M268,51 L275,55 L268,59 z" fill="#9198a1"/>
+<path d="M230,82 C252.5,82 252.5,189 269,189" fill="none" stroke="#9198a1" stroke-width="1.5"/><path d="M268,185 L275,189 L268,193 z" fill="#9198a1"/>
+<path d="M230,182 C252.5,182 252.5,189 269,189" fill="none" stroke="#9198a1" stroke-width="1.5"/><path d="M268,185 L275,189 L268,193 z" fill="#9198a1"/>
+<line x1="380.0" y1="100.0" x2="380.0" y2="80.0" stroke="#9198a1" stroke-width="1.5"/>
+<line x1="380.0" y1="144.0" x2="380.0" y2="164.0" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M485,122 C507.5,122 507.5,125 524,125" fill="none" stroke="#9198a1" stroke-width="1.5"/><path d="M523,121 L530,125 L523,129 z" fill="#9198a1"/>
+<line x1="635.0" y1="80.0" x2="635.0" y2="100.0" stroke="#9198a1" stroke-width="1.5"/>
+<line x1="635.0" y1="150.0" x2="635.0" y2="170.0" stroke="#9198a1" stroke-width="1.5"/>
+</svg>

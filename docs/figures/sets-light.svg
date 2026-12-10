@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif">
+<title>WER on the four test sets</title>
+<desc>FLEURS: whisper-large-v3 6.05, kashgari-large-v1.0 4.53, bitig-large-v1.0 4.69; Common Voice: whisper-large-v3 7.90, kashgari-large-v1.0 5.39, bitig-large-v1.0 6.09; Parliament: whisper-large-v3 9.59, kashgari-large-v1.0 6.60, bitig-large-v1.0 9.48; MediaSpeech: whisper-large-v3 11.21, kashgari-large-v1.0 11.28, bitig-large-v1.0 10.16</desc>
+<circle cx="125.0" cy="16.0" r="5" fill="#6e7781"/>
+<text x="135.0" y="20.0" font-size="12" fill="#59636e" text-anchor="start">whisper-large-v3</text>
+<circle cx="267.6" cy="16.0" r="5" fill="#257de0"/>
+<text x="277.6" y="20.0" font-size="12" fill="#59636e" text-anchor="start">Kashgari</text>
+<circle cx="357.4" cy="16.0" r="5" fill="#f47230"/>
+<text x="367.4" y="20.0" font-size="12" fill="#59636e" text-anchor="start">Bitig</text>
+<line x1="120.0" y1="40.0" x2="120.0" y2="320.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="120.0" y="338.0" font-size="11" fill="#59636e" text-anchor="middle">0%</text>
+<line x1="216.7" y1="40.0" x2="216.7" y2="320.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="216.7" y="338.0" font-size="11" fill="#59636e" text-anchor="middle">2%</text>
+<line x1="313.3" y1="40.0" x2="313.3" y2="320.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="313.3" y="338.0" font-size="11" fill="#59636e" text-anchor="middle">4%</text>
+<line x1="410.0" y1="40.0" x2="410.0" y2="320.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="410.0" y="338.0" font-size="11" fill="#59636e" text-anchor="middle">6%</text>
+<line x1="506.7" y1="40.0" x2="506.7" y2="320.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="506.7" y="338.0" font-size="11" fill="#59636e" text-anchor="middle">8%</text>
+<line x1="603.3" y1="40.0" x2="603.3" y2="320.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="603.3" y="338.0" font-size="11" fill="#59636e" text-anchor="middle">10%</text>
+<line x1="700.0" y1="40.0" x2="700.0" y2="320.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="700.0" y="338.0" font-size="11" fill="#59636e" text-anchor="middle">12%</text>
+<text x="108.0" y="76.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="600">FLEURS</text>
+<path d="M120.0,46.0 h288.4 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-288.4 z" fill="#6e7781"/>
+<text x="418.4" y="58.0" font-size="11" fill="#1f2328" text-anchor="start">6.05</text>
+<path d="M120.0,64.0 h214.9 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-214.9 z" fill="#257de0"/>
+<text x="344.9" y="76.0" font-size="11" fill="#1f2328" text-anchor="start">4.53</text>
+<path d="M120.0,82.0 h222.7 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-222.7 z" fill="#f47230"/>
+<text x="352.7" y="94.0" font-size="11" fill="#1f2328" text-anchor="start">4.69</text>
+<text x="108.0" y="150.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="600">Common Voice</text>
+<path d="M120.0,120.0 h377.8 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-377.8 z" fill="#6e7781"/>
+<text x="507.8" y="132.0" font-size="11" fill="#1f2328" text-anchor="start">7.90</text>
+<path d="M120.0,138.0 h256.5 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-256.5 z" fill="#257de0"/>
+<text x="386.5" y="150.0" font-size="11" fill="#1f2328" text-anchor="start">5.39</text>
+<path d="M120.0,156.0 h290.3 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-290.3 z" fill="#f47230"/>
+<text x="420.3" y="168.0" font-size="11" fill="#1f2328" text-anchor="start">6.09</text>
+<text x="108.0" y="224.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="600">Parliament</text>
+<path d="M120.0,194.0 h459.5 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-459.5 z" fill="#6e7781"/>
+<text x="589.5" y="206.0" font-size="11" fill="#1f2328" text-anchor="start">9.59</text>
+<path d="M120.0,212.0 h315.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-315.0 z" fill="#257de0"/>
+<text x="445.0" y="224.0" font-size="11" fill="#1f2328" text-anchor="start">6.60</text>
+<path d="M120.0,230.0 h454.2 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-454.2 z" fill="#f47230"/>
+<text x="584.2" y="242.0" font-size="11" fill="#1f2328" text-anchor="start">9.48</text>
+<text x="108.0" y="298.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="600">MediaSpeech</text>
+<path d="M120.0,268.0 h537.8 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-537.8 z" fill="#6e7781"/>
+<text x="667.8" y="280.0" font-size="11" fill="#1f2328" text-anchor="start">11.21</text>
+<path d="M120.0,286.0 h541.2 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-541.2 z" fill="#257de0"/>
+<text x="671.2" y="298.0" font-size="11" fill="#1f2328" text-anchor="start">11.28</text>
+<path d="M120.0,304.0 h487.1 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-487.1 z" fill="#f47230"/>
+<text x="617.1" y="316.0" font-size="11" fill="#1f2328" text-anchor="start">10.16</text>
+<line x1="120.0" y1="40.0" x2="120.0" y2="320.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="410.0" y="354.0" font-size="11" fill="#59636e" text-anchor="middle">Word error rate after tr-norm-v1. Lower is better.</text>
+</svg>
