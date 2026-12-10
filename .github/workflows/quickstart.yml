@@ -3,6 +3,9 @@ name: quickstart
 # runs the README's faster-whisper quick start, as written, on a CPU runner
 on: workflow_dispatch
 
+permissions:
+  contents: read
+
 jobs:
   cpu:
     runs-on: ubuntu-latest
