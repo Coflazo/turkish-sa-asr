@@ -16,7 +16,7 @@ them.
 [Bitig on Hugging Face](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) ·
 [Kashgari on Hugging Face](https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0) ·
 [Paper (PDF)](paper/main.pdf) · [Protocol](docs/protocol.md) · [Every number and its source](docs/claims.md) ·
-[Cite](#citation)
+[Cite](#citation) · [DOI 10.5281/zenodo.25075447](https://doi.org/10.5281/zenodo.25075447)
 
 Türkçe konuşma tanıma (sesten yazıya) için iki açık model. Bitig Apache 2.0 lisanslıdır ve ticari kullanım için
 ücretsizdir, Kashgari yalnızca araştırma içindir.
@@ -419,6 +419,7 @@ open and wait for review by the maintainers.
   author      = {Oflazo{\u{g}}lu, {\c{C}}a{\u{g}}an},
   year        = {2026},
   institution = {GitHub},
+  doi         = {10.5281/zenodo.25075447},
   url         = {https://github.com/Coflazo/turkish-sa-asr}
 }
 ```
