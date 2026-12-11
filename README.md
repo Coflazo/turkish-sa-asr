@@ -4,10 +4,10 @@
   <a href="https://github.com/Coflazo/turkish-sa-asr/releases/download/v1.0/kashgari-bitig-film.mp4"><img src="docs/figures/film.webp" width="720" alt="A 25 second silent film. Two open Turkish speech models, Kashgari and Bitig. On the FLEURS test set, whisper-large-v3 has a word error rate of 6.05%, Kashgari 4.53% and Bitig 4.69%. On TurkASR-Bench, Bitig is first and Kashgari third of 33 models, and the top four are within 0.35 points. Kashgari is for research. Bitig is Apache 2.0 and free for commercial use."></a>
 </p>
 
-Kashgari and Bitig are speech-to-text models for Turkish that we fine-tuned from whisper-large-v3 (Radford et al.,
-2023). On the FLEURS Turkish test set, Kashgari gets 4.53% of words wrong and Bitig 4.69%, against 6.05% for
-whisper-large-v3 decoded the same way. For Kashgari that is 1.53 points fewer errors, with a 95% interval of 1.09 to
-1.98. Anyone can use Bitig under Apache 2.0, in commercial products too, while Kashgari is shared for research only.
+Off the shelf, whisper-large-v3 (Radford et al., 2023) gets 6.05% of the words in the FLEURS Turkish test set wrong.
+We fine-tuned it on Turkish speech into two models, Kashgari and Bitig, and decoded all three the same way:
+Kashgari gets 4.53% wrong and Bitig 4.69%. For Kashgari that is 1.53 points fewer errors, with a 95% interval of
+1.09 to 1.98. Anyone can use Bitig under Apache 2.0, in commercial products too, while Kashgari is shared for research only.
 
 Below is the technical report for both models, and one command rebuilds every number in it.
 
@@ -25,7 +25,7 @@ Türkçe konuşma tanıma (sesten yazıya) için iki açık model. Bitig Apache 
 | Kashgari Large 1.0 | research evaluation licence | research only, each access request is read by hand | [turkish-sa-asr/kashgari-large-v1.0](https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0) |
 
 Both keep the whisper-large-v3 architecture (1.54B parameters), so they run anywhere whisper-large-v3 runs and at the
-same speed. Each Hub repo holds Transformers weights and a CTranslate2 copy in `ct2/` for faster-whisper.
+same speed. Each Hub repo has the Transformers weights, and a CTranslate2 copy for faster-whisper sits next to them in `ct2/`.
 
 ## Listen
 
@@ -421,13 +421,13 @@ The main points:
 ## 9. Status as of 10 December 2026
 
 On 8 November 2026 we opened [issue #279](https://github.com/huggingface/open_asr_leaderboard/issues/279) to add
-Turkish to the Open ASR Leaderboard (Srivastav et al., 2025), which does not list it yet. Eric Bezzam of Hugging Face,
-one of the authors of the board's paper, welcomed the addition on 20 November. Doruk Dumlu works on
+Turkish to the Open ASR Leaderboard (Srivastav et al., 2025), which does not list it yet. Eric Bezzam of Hugging Face
+(one of the authors of the board's paper) welcomed the addition on 20 November. Doruk Dumlu works on
 this route with us. The fixes we proposed in
 [pull request #317](https://github.com/huggingface/open_asr_leaderboard/pull/317) on 3 December came out of his
 measurements of how the board scores Turkish (Section 1), and on 4 December he reran it and found one bug in the
 ordinal rule, then checked the fix. A second one, [pull request #322](https://github.com/huggingface/open_asr_leaderboard/pull/322)
-from 7 December, adds the Turkish FLEURS test set to the board's multilingual benchmark. Both pull requests are
+from 7 December, adds the Turkish FLEURS test set to the board's multilingual benchmark, and like #317 it is
 still open.
 
 ## Citation
