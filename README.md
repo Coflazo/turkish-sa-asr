@@ -29,6 +29,23 @@ Türkçe konuşma tanıma (sesten yazıya) için iki açık model. Bitig Apache 
 Both keep the whisper-large-v3 architecture (1.54B parameters), so they run anywhere whisper-large-v3 runs and at the
 same speed. Each Hub repo holds Transformers weights and a CTranslate2 copy in `ct2/` for faster-whisper.
 
+## Listen
+
+Each card plays one clip from the FLEURS Turkish test set and writes the model's words at the times the model gives
+for them. The number on the right is the running word accuracy against the reference after tr-norm-v1, and its last
+value is one minus the clip's WER. A rule fixed before decoding picked the clips
+([`results/demo/cards.json`](results/demo/cards.json)). FLEURS Turkish has only male speakers in test and dev, so the
+rule takes two voices that differ in pitch. Each model gets one word wrong: Bitig writes "Pichte" for "Fichte", and
+Kashgari writes "Şiir" for "Şehir".
+
+Bitig Large 1.0
+
+https://github.com/user-attachments/assets/b8445fab-5c0e-416b-9304-7bd7b3077675
+
+Kashgari Large 1.0
+
+https://github.com/user-attachments/assets/ef18979e-8df2-4a5c-a290-53f8b0d40f76
+
 ## Quick start
 
 With faster-whisper (`pip install faster-whisper "av<19"`), which is how every score below was made:
