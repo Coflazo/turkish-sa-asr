@@ -9,7 +9,7 @@ We fine-tuned it on Turkish speech into two models, Kashgari and Bitig, and deco
 Kashgari gets 4.53% wrong and Bitig 4.69%. For Kashgari that is 1.53 points fewer errors, with a 95% interval of
 1.09 to 1.98. Anyone can use Bitig under Apache 2.0, in commercial products too, while Kashgari is shared for research only.
 
-Below is the technical report for both models, and one command rebuilds every number in it.
+The rest of this page is our technical report on both, and every number in it can be rebuilt with one command.
 
 [Bitig on Hugging Face](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) ·
 [Kashgari on Hugging Face](https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0) ·
@@ -24,8 +24,9 @@ Türkçe konuşma tanıma (sesten yazıya) için iki açık model. Bitig Apache 
 | Bitig Large 1.0 | Apache 2.0 | anything, commercial products included | [turkish-sa-asr/bitig-large-v1.0](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) |
 | Kashgari Large 1.0 | research evaluation licence | research only, each access request is read by hand | [turkish-sa-asr/kashgari-large-v1.0](https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0) |
 
-Both keep the whisper-large-v3 architecture (1.54B parameters), so they run anywhere whisper-large-v3 runs and at the
-same speed. Each Hub repo has the Transformers weights, and a CTranslate2 copy for faster-whisper sits next to them in `ct2/`.
+Neither model changes the whisper-large-v3 architecture (1.54B parameters), so both run wherever whisper-large-v3
+runs, just as fast. On the Hub, each repo has the Transformers weights and, in `ct2/`, a CTranslate2 copy for
+faster-whisper.
 
 ## Listen
 
@@ -128,27 +129,26 @@ systems in Section 4. This is why tr-norm-v1 was written and committed before an
   <img alt="Bitig is fine-tuned from whisper-large-v3 on speech whose licences allow commercial use. Kashgari is fine-tuned on part of that speech and on public speech not cleared for commercial use. Both are scored with the tr-norm-v1 normalizer on four sealed test sets, with paired block bootstrap intervals and a protocol fixed in advance." src="docs/figures/approach-light.svg" width="760">
 </picture>
 
-**Figure 1.** The two model lines. Both start from whisper-large-v3 and are scored the same way. The licence of their
-training speech decides which line a model belongs to.
+**Figure 1.** How the two lines are built and scored.
 
-Both models start from whisper-large-v3 (Radford et al., 2023) and are fine-tuned on Turkish speech. All of their
-training speech is public, and its licence decides which line a model belongs to:
+Each model is whisper-large-v3 (Radford et al., 2023) fine-tuned on public Turkish speech, and the licence of that
+speech decides its line:
 
-* **Bitig** learns only from speech whose licence allows commercial use. It never sees Kashgari, its outputs or any
-  speech that is not cleared for commercial use, which is what lets it ship under Apache 2.0.
-* **Kashgari** learns from part of the same speech and from public speech that is not cleared for commercial use:
-  speech under a non-commercial licence, audiobooks with no declared licence, and parliament recordings in Turkish.
-  That is why its weights are for research only.
+* **Bitig** hears only speech whose licence allows commercial use. Kashgari, its outputs and any speech without that
+  clearance never reach it, and this is what lets Bitig ship under Apache 2.0.
+* **Kashgari** hears part of the same speech plus public speech that is not cleared for commercial use (speech under a
+  non-commercial licence, audiobooks with no declared licence, and parliament recordings in Turkish). Its weights are
+  therefore for research only.
 
-The two lines also differ in some of their sources and in their training schedules, so comparing them shows how far
-each line gets, not the effect of one source. All training ran on Kaggle's free notebooks. The data mix, filtering
-and training settings are not part of this release. The model cards list every source and its licence.
+Since the lines also differ in some sources and in their training schedules, a comparison between them shows how far
+each line gets and says nothing about the effect of any one source. All of the training ran on Kaggle's free notebooks. We keep the data
+mix, the filtering and the training settings to ourselves, but the model cards list every source with its licence.
 
 ## 3. How we scored the models
 
 A test set that is scored again and again slowly turns into a dev set, because each look at it can steer the next
-change. So we wrote the scoring rules down and committed them before any score existed. We froze both models on 7
-December 2026 and from then on scored each test set once per frozen model. The table of SHA256 hashes in
+change. So we wrote the scoring rules down and committed them before any score existed. On 7 December 2026 we froze
+both models, and from that day each test set got exactly one scoring run per frozen model. The table of SHA256 hashes in
 `docs/protocol.md` fixes what every pre-registration file said and when it was committed.
 
 ### Word error rate
@@ -191,10 +191,10 @@ source URL, and neither model trained on them.
 
 ### Decoding
 
-Kashgari, Bitig and whisper-large-v3 were decoded the same way: CTranslate2 (OpenNMT, n.d.) through faster-whisper
-(SYSTRAN, n.d.), float16 on a GPU, language tr, beam 5, no timestamp tokens and no conditioning on the previous text.
-The other open models in the comparison ran through their authors' own inference code (Transformers, NeMo or the
-model's own package), decoded the way their cards describe. The two APIs ran through their public endpoints.
+We decoded Kashgari, Bitig and whisper-large-v3 identically, with CTranslate2 (OpenNMT, n.d.) through faster-whisper
+(SYSTRAN, n.d.): float16 on a GPU, language tr, beam 5, no timestamp tokens, and no conditioning on the previous
+text. For the other open models we used their authors' own inference code (Transformers, NeMo or the model's own
+package) and decoded them as their cards describe, and the two APIs were called through their public endpoints.
 
 ### Statistics
 
@@ -302,12 +302,12 @@ and the seven systems ahead of it are closed. Snapshots of both boards are in `r
 
 ### Errors by type
 
-Where do the gains come from? `scripts/error_analysis.py` aligns each output with its reference after tr-norm-v1 and
-sorts every error into one class:
+Where do the gains come from? To find out, `scripts/error_analysis.py` lines each output up with its reference after
+tr-norm-v1 and puts every error in exactly one class:
 
-* **letters:** the words match once ç, ğ, ı, ö, ş and ü are folded to plain letters, so the error is a Turkish letter.
-* **suffix:** the words share a stem of at least 4 letters and differ in the ending, as *oluşur* and *oluşuyor* do.
-* **other:** any other substituted word.
+* **letters:** fold ç, ğ, ı, ö, ş and ü to plain letters and the two words match, so only a Turkish letter was wrong.
+* **suffix:** same stem of at least 4 letters, different ending (*oluşur* against *oluşuyor*).
+* **other:** every other substituted word.
 * **deleted** and **inserted** words.
 
 | Errors per 100 words, four sets pooled | letters | suffix | other | deleted | inserted | WER |
@@ -331,8 +331,8 @@ Kashgari does not beat whisper-large-v3 on that set, and the first thing to fix 
 
 ### Speed and memory
 
-Both models have the whisper-large-v3 architecture, so they cost the same to run. We report the **real-time
-factor** (RTF): decoding time divided by audio duration, so lower is faster.
+Running either model costs the same as running whisper-large-v3, because neither changes its architecture. The table
+reports the **real-time factor** (RTF), the decoding time divided by the audio duration, where lower is faster.
 
 | Setting | Measured | RTF |
 |---|---|---:|
@@ -340,21 +340,21 @@ factor** (RTF): decoding time divided by audio duration, so lower is faster.
 | Laptop RTX 4050 (6 GB), int8_float16, with voice activity detection | Kashgari on 40 FLEURS dev clips | 0.081 |
 | Same laptop and settings | whisper-large-v3 on the same clips | 0.081 |
 
-The CTranslate2 float16 weights take 3.09 GB, and int8_float16 fits a 6 GB laptop GPU. On an earlier fine-tune of
+In CTranslate2 the float16 weights take 3.09 GB, while int8_float16 fits on a 6 GB laptop GPU (the RTX 4050 above). On an earlier fine-tune of
 the same architecture, int8_float16 cost 0.29 [−0.06, 0.73] WER points against float16, which is within noise, but
-every claim here uses float16. On CPU, both models pass a smoke test in int8 on 20 FLEURS clips. The details are in
-`results/speed.json`.
+every claim here uses float16. On CPU, both models pass a smoke test in int8 on 20 FLEURS clips, and `results/speed.json` has the details.
 
 ## 5. Limitations
 
-* Broadcast media is the weak spot. Kashgari ties whisper-large-v3 on MediaSpeech, for the reason shown above.
-  Bitig is better there, but 10.16% is still more than twice its FLEURS error rate.
-* Parliament favours Kashgari. Its research data includes Turkish parliament speech from other sessions, so the
-  parliament test set is in domain for Kashgari and not for Bitig.
-* No sealed set covers telephone audio. The COSMOS real call scores (22.25 and 24.43) show how much harder it is.
-* Some test audio may also be in the training audio. An audio fingerprint check found 1 of the 1,000 MediaSpeech
-  test clips in Kashgari's training audio and 4 in Bitig's. Without them the scores change by 0.01 and 0.02 points.
-  The check finds about 6 in 10 degraded copies, so it can miss some.
+* Broadcast speech is the weak spot. On MediaSpeech Kashgari only ties whisper-large-v3, for the reason shown above,
+  and Bitig, though better, still gets 10.16% wrong, more than twice its FLEURS rate.
+* Parliament favours Kashgari, whose research data includes Turkish parliament speech from other sessions. For
+  Kashgari the parliament test set is in domain, and for Bitig it is not.
+* None of the sealed sets has telephone audio, and the COSMOS scores on real calls (22.25 and 24.43) show how much
+  harder it is.
+* A few test clips may also be in the training audio. Our audio fingerprint check found 1 of the 1,000 MediaSpeech
+  test clips in Kashgari's training audio and 4 in Bitig's, and dropping them moves the scores by 0.01 and 0.02
+  points. Since the check catches only about 6 in 10 degraded copies, it can miss some.
 * Not every rival is measured. Nemotron-3.5-Transcribe-30B-A4B is not in the comparison, and the APIs were not run
   on parliament or MediaSpeech.
 * Some valid spellings still count as errors. The TDK guide allows *ile* ("with") to be written apart or joined to
@@ -362,11 +362,10 @@ every claim here uses float16. On CPU, both models pass a smoke test in int8 on 
   whisper-large-v3 writes *tüfeği ile* where the reference has *tüfeğiyle*, and the score counts two errors for a
   correct transcript. The next normalizer version should join *ile*, but we left tr-norm-v1 alone once the first
   scores were in.
-* Scores depend on the normalizer. Every claim here holds under two normalizer versions, which helps, but a third
-  normalizer could still move a number. Other boards normalize in their own way, and that is part of why their
-  numbers differ from ours.
-* We scored each test set once per model and tuned nothing on them, so the numbers hold for exactly one version of
-  each model.
+* Scores depend on the normalizer. We checked every claim under two versions of ours, yet a third could still move a
+  number, and other boards use rules of their own (part of why their numbers differ from ours).
+* Nothing was tuned on the test sets, each of which we scored once per model. The numbers therefore describe one
+  version of each model and no other.
 
 ## 6. Data, licences and responsible use
 
@@ -386,7 +385,7 @@ Do not use them to transcribe people who have not agreed to it.
 
 ## 7. Reproduce
 
-Every number on this page is listed in `docs/claims.md` with its file. To rebuild them:
+`docs/claims.md` lists every number on this page next to the file it comes from, and these commands rebuild them all:
 
 ```bash
 pip install -e ".[eval,dev]"
@@ -398,9 +397,9 @@ python scripts/figures.py --check
 pytest
 ```
 
-`score_sealed.py --check` recomputes every WER and interval against whisper-large-v3, and Kashgari against Bitig,
-then exits with an error if any number differs from `results/sealed_v4.json`. To decode from scratch instead of
-using the stored outputs, run `python -m tsa.transcribe` on each test set.
+`score_sealed.py --check` recomputes every WER and every interval, for each model against whisper-large-v3 and for
+Kashgari against Bitig, and exits with an error if any number differs from `results/sealed_v4.json`. To decode the
+test sets yourself, run `python -m tsa.transcribe` on each one.
 
 ## 8. Summary
 
