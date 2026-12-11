@@ -1,7 +1,7 @@
 # Kashgari and Bitig: open speech recognition for Turkish
 
 <p align="center">
-  <img src="docs/figures/film.webp" width="720" alt="A 25 second silent film. Two open Turkish speech models, Kashgari and Bitig. On the FLEURS test set, whisper-large-v3 has a word error rate of 6.05%, Kashgari 4.53% and Bitig 4.69%. On TurkASR-Bench, Bitig is first and Kashgari third of 33 models, and the top four are within 0.35 points. Kashgari is for research. Bitig is Apache 2.0 and free for commercial use.">
+  <a href="https://github.com/Coflazo/turkish-sa-asr/releases/download/v1.0/kashgari-bitig-film.mp4"><img src="docs/figures/film.webp" width="720" alt="A 25 second silent film. Two open Turkish speech models, Kashgari and Bitig. On the FLEURS test set, whisper-large-v3 has a word error rate of 6.05%, Kashgari 4.53% and Bitig 4.69%. On TurkASR-Bench, Bitig is first and Kashgari third of 33 models, and the top four are within 0.35 points. Kashgari is for research. Bitig is Apache 2.0 and free for commercial use."></a>
 </p>
 
 Kashgari and Bitig are two speech-to-text models for Turkish, fine-tuned from whisper-large-v3 (Radford et al.,
