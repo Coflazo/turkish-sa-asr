@@ -1,7 +1,8 @@
 # Evaluation protocol
 
-Every number in the report follows the rules below. I wrote them down and committed them before the scores they
-govern existed, and each test set was scored once per frozen model.
+Every number in the report follows the rules on this page. I committed them before any score they govern existed,
+and the SHA256 table further down shows what each file said and when. Under these rules each test set is scored once
+per frozen model.
 
 ## Test sets
 
@@ -19,8 +20,8 @@ first 10 whole sessions instead. None of these sets was used for training, tunin
 
 ## Decoding
 
-CTranslate2 through faster-whisper, float16 on a GPU, language tr, beam 5, no timestamp tokens and no conditioning on
-the previous text. Every system in one comparison is decoded the same way. int8 is never used for a claim.
+For every claim, all systems in the comparison are decoded with CTranslate2 through faster-whisper in float16 on a
+GPU (never int8), with language tr, beam 5, no timestamp tokens and no conditioning on the previous text.
 
 ## Text normalization
 
@@ -31,14 +32,14 @@ tr-norm-v2, which reads ordinal periods and dotted dates the way the TDK spellin
 ## Statistics
 
 * The difference is WER(ours) minus WER(theirs) in points, over the utterances both systems hold.
-* Its 95% interval comes from a paired bootstrap with 10,000 resamples and seed 0, recomputed with 100,000 when the
-  two sided p lies between 0.025 and 0.10.
-* The bootstrap resamples whole blocks, as in the table above. FLEURS reads most sentences two or three times, Common
+* Its 95% interval comes from a paired bootstrap over whole blocks (the last column of the table above), with 10,000
+  resamples and seed 0, recomputed with 100,000 when the two sided p lies between 0.025 and 0.10.
+* Why blocks? FLEURS reads most sentences two or three times, Common
   Voice has many clips per speaker, and parliament clips come from long sittings, so treating clips as independent
   would make the intervals too narrow. The interval over single utterances is reported next to it and decides nothing.
-* A comparison passes only if both block intervals, under tr-norm-v1 and tr-norm-v2, lie wholly below zero.
-* Holm's correction runs over all comparisons of one model (44 for each), with p the larger of its two normalizers'
-  p values. It is reported beside the raw intervals.
+* To pass, a comparison needs its block interval wholly below zero under tr-norm-v1 and again under tr-norm-v2.
+* Holm's correction, reported beside the raw intervals, runs over all comparisons of one model (44 for each), with p
+  the larger of its two normalizers' p values.
 * Gemini was run on requests that join several utterances, so its comparisons use the same joined requests, and the
   request is the block.
 

@@ -1,14 +1,18 @@
 # Claims and where each number comes from
 
-Every number in the README is listed here with the file that holds it and the command that rebuilds it. WER is
-in percent after tr-norm-v1 unless a row says otherwise. Intervals are 95% paired block bootstrap intervals on
-the difference in WER points, ours minus theirs.
+This file pairs every number in the README with the file that holds it and the command that rebuilds it. Unless a
+row says otherwise, WER is in percent after tr-norm-v1, and an interval is the 95% paired block bootstrap interval
+on the WER difference in points (ours minus theirs).
 
 ## Normalization (Section 1)
 
-The example sentence is rebuilt with `python -c "from tsa.text.normalize import normalize; print(normalize(s,
-version=v))"` for v in tr-norm-v1 and tr-norm-v2. The Open ASR Leaderboard numbers are Doruk Dumlu's, measured with
-the board's own scoring code. They are not ours, and his gist reruns them without a GPU.
+Doruk Dumlu measured the five rows below with the Open ASR Leaderboard's own scoring code. His gist reruns them, and
+it needs no GPU.
+
+```bash
+# the example sentence, with v set to tr-norm-v1 and then tr-norm-v2
+python -c "from tsa.text.normalize import normalize; print(normalize(s, version=v))"
+```
 
 | Claim | Value | Source |
 |---|---|---|
@@ -20,22 +24,24 @@ the board's own scoring code. They are not ours, and his gist reruns them withou
 
 ## Worked example (Section 3)
 
-FLEURS test clip `7863199354759930199`, outputs in `results/hyps/fleurs_tr_test.json.gz`, reference from
-`scripts/fetch_refs.py`, both through tr-norm-v1 and aligned with jiwer.
-
 | Claim | Value |
 |---|---|
+| Clip | FLEURS test `7863199354759930199` |
+| Output | `results/hyps/fleurs_tr_test.json.gz` |
+| Reference | `scripts/fetch_refs.py` |
+| Alignment | jiwer, after tr-norm-v1 on the output and the reference |
 | Reference words | 12 |
 | whisper-large-v3: substitutions, deletions, insertions | 2, 0, 0, so 16.7% WER on the sentence |
 | Kashgari and Bitig | 0 errors |
-
-The *tüfeği ile* example in Section 5 is FLEURS clip `6287505816645827074`, from the same files.
+| The *tüfeği ile* example in Section 5 | FLEURS clip `6287505816645827074`, same files |
 
 ## Sealed test sets
 
-Rebuild with `python scripts/fetch_refs.py` and then `python scripts/score_sealed.py --refs refs --speakers
-<file> --check`, which exits 1 if any number below differs from `results/sealed_v4.json`. The whisper-large-v3
-WER per set comes from `python scripts/error_analysis.py`.
+```bash
+python scripts/fetch_refs.py
+python scripts/error_analysis.py   # the whisper-large-v3 WER per set
+python scripts/score_sealed.py --refs refs --speakers <file> --check   # exits 1 if any number below differs from results/sealed_v4.json
+```
 
 | Claim | Value | File and field |
 |---|---|---|
@@ -81,7 +87,7 @@ system add up to its WER.
 
 ## Outside boards
 
-These are published figures, measured by the boards' maintainers, not by us.
+Each board's maintainers measured and published these figures, and we only copied them here.
 
 | Claim | Value | File |
 |---|---|---|
@@ -111,8 +117,8 @@ These come from the audio fingerprint check described on the model cards, which 
 
 ## Paper: scarcity, the two lines and relative change
 
-The paper states these on top of the rows above. Published sizes are other people's figures, kept in
-`results/public_data.json` with the exact place each comes from.
+Published dataset sizes are other people's figures, and `results/public_data.json` says exactly where each one was
+published.
 
 | Claim | Value | File |
 |---|---|---|
