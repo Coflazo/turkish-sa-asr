@@ -9,9 +9,7 @@ Kashgari and Bitig are speech-to-text models for Turkish that we fine-tuned from
 whisper-large-v3 decoded the same way. For Kashgari that is 1.53 points fewer errors, with a 95% interval of 1.09 to
 1.98. Anyone can use Bitig under Apache 2.0, in commercial products too, while Kashgari is shared for research only.
 
-This page is the technical report behind both models. We describe why Turkish is hard to score, what we built, how
-we scored it, and where the models still fail. Every number points to a file in this repo, and one command rebuilds
-them.
+Below is the technical report for both models, and one command rebuilds every number in it.
 
 [Bitig on Hugging Face](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) ·
 [Kashgari on Hugging Face](https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0) ·
@@ -148,15 +146,16 @@ and training settings are not part of this release. The model cards list every s
 
 ## 3. How we scored the models
 
-The rules came first. We wrote them down and committed them before any score existed. Both models were frozen on 7
-December 2026, and each test set was then scored once per frozen model. `docs/protocol.md` has the full protocol, and its
-table of SHA256 hashes fixes the content of every pre-registration file together with its commit time.
+A test set that is scored again and again slowly turns into a dev set, because each look at it can steer the next
+change. So we wrote the scoring rules down and committed them before any score existed. We froze both models on 7
+December 2026 and from then on scored each test set once per frozen model. The table of SHA256 hashes in
+`docs/protocol.md` fixes what every pre-registration file said and when it was committed.
 
 ### Word error rate
 
-Speech recognition is usually scored by the **word error rate** (WER). We align the normalized output with the
-normalized reference by minimum edit distance and count the words that were substituted (S), deleted (D) and
-inserted (I). With N words in the reference, the word error rate is:
+Take a reference of N words. After normalizing both sides we line the transcript up against it word by word, using
+as few edits as possible, and every edit is a word the model substituted (S), deleted (D) or inserted (I). The
+**word error rate** (WER) counts those edits against the length of the reference:
 
 $$\mathrm{WER} = 100 \times \frac{S + D + I}{N}$$
 
@@ -361,11 +360,13 @@ every claim here uses float16. On CPU, both models pass a smoke test in int8 on 
 * Some valid spellings still count as errors. The TDK guide allows *ile* ("with") to be written apart or joined to
   the word before it (Türk Dil Kurumu, n.d.-a), but tr-norm-v1 does not join it. On one FLEURS sentence,
   whisper-large-v3 writes *tüfeği ile* where the reference has *tüfeğiyle*, and the score counts two errors for a
-  correct transcript. A later normalizer should join *ile*. We did not change tr-norm-v1 once scores existed.
-* Scores depend on the normalizer. Holding every claim under two normalizer versions limits this but does not
-  remove it. Other boards use other rules, which is part of why their numbers differ from ours.
-* Each test set was scored once per model, so no tuning touched the test sets, but the numbers describe exactly one
-  version of each model.
+  correct transcript. The next normalizer version should join *ile*, but we left tr-norm-v1 alone once the first
+  scores were in.
+* Scores depend on the normalizer. Every claim here holds under two normalizer versions, which helps, but a third
+  normalizer could still move a number. Other boards normalize in their own way, and that is part of why their
+  numbers differ from ours.
+* We scored each test set once per model and tuned nothing on them, so the numbers hold for exactly one version of
+  each model.
 
 ## 6. Data, licences and responsible use
 
@@ -419,13 +420,14 @@ The main points:
 
 ## 9. Status as of 10 December 2026
 
-Turkish is not yet one of the languages on the Open ASR Leaderboard (Srivastav et al., 2025). On 8 November 2026 we
-opened [issue #279](https://github.com/huggingface/open_asr_leaderboard/issues/279) to add it, and on 20 November
-Eric Bezzam of Hugging Face, one of the authors of the board's paper, welcomed the addition. This route is joint work
-with Doruk Dumlu. His measurements of the board's scoring on Turkish (Section 1) shaped the fixes we proposed in
-[pull request #317](https://github.com/huggingface/open_asr_leaderboard/pull/317) on 3 December. He reran it, found
-one bug in the ordinal rule, and checked the fix on 4 December. [Pull request #322](https://github.com/huggingface/open_asr_leaderboard/pull/322),
-opened on 7 December, adds the Turkish FLEURS test set to the board's multilingual benchmark. Both pull requests are
+On 8 November 2026 we opened [issue #279](https://github.com/huggingface/open_asr_leaderboard/issues/279) to add
+Turkish to the Open ASR Leaderboard (Srivastav et al., 2025), which does not list it yet. Eric Bezzam of Hugging Face,
+one of the authors of the board's paper, welcomed the addition on 20 November. Doruk Dumlu works on
+this route with us. The fixes we proposed in
+[pull request #317](https://github.com/huggingface/open_asr_leaderboard/pull/317) on 3 December came out of his
+measurements of how the board scores Turkish (Section 1), and on 4 December he reran it and found one bug in the
+ordinal rule, then checked the fix. A second one, [pull request #322](https://github.com/huggingface/open_asr_leaderboard/pull/322)
+from 7 December, adds the Turkish FLEURS test set to the board's multilingual benchmark. Both pull requests are
 still open.
 
 ## Citation
