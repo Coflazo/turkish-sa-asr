@@ -3,6 +3,8 @@ message: If you use these models or this evaluation, please cite the report.
 title: "Kashgari and Bitig: Open Speech Recognition for Turkish"
 type: software
 version: 1.0.0
+doi: 10.5281/zenodo.25075447
+date-released: 2026-12-11
 license: MIT
 repository-code: https://github.com/Coflazo/turkish-sa-asr
 authors:
@@ -28,4 +30,5 @@ preferred-citation:
   year: 2026
   institution:
     name: GitHub
+  doi: 10.5281/zenodo.25075447
   url: https://github.com/Coflazo/turkish-sa-asr
