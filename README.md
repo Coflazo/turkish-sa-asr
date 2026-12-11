@@ -4,10 +4,10 @@
   <a href="https://github.com/Coflazo/turkish-sa-asr/releases/download/v1.0/kashgari-bitig-film.mp4"><img src="docs/figures/film.webp" width="720" alt="A 25 second silent film. Two open Turkish speech models, Kashgari and Bitig. On the FLEURS test set, whisper-large-v3 has a word error rate of 6.05%, Kashgari 4.53% and Bitig 4.69%. On TurkASR-Bench, Bitig is first and Kashgari third of 33 models, and the top four are within 0.35 points. Kashgari is for research. Bitig is Apache 2.0 and free for commercial use."></a>
 </p>
 
-Kashgari and Bitig are two speech-to-text models for Turkish, fine-tuned from whisper-large-v3 (Radford et al.,
+Kashgari and Bitig are speech-to-text models for Turkish that we fine-tuned from whisper-large-v3 (Radford et al.,
 2023). On the FLEURS Turkish test set, Kashgari gets 4.53% of words wrong and Bitig 4.69%, against 6.05% for
 whisper-large-v3 decoded the same way. For Kashgari that is 1.53 points fewer errors, with a 95% interval of 1.09 to
-1.98. Bitig is released under Apache 2.0 and is free for commercial use. Kashgari is shared for research only.
+1.98. Anyone can use Bitig under Apache 2.0, in commercial products too, while Kashgari is shared for research only.
 
 This page is the technical report behind both models. We describe why Turkish is hard to score, what we built, how
 we scored it, and where the models still fail. Every number points to a file in this repo, and one command rebuilds
@@ -148,13 +148,13 @@ and training settings are not part of this release. The model cards list every s
 
 ## 3. How we scored the models
 
-The rules came first. We wrote them down and committed them before any score existed, froze both models on 7
-December 2026, and scored each test set once per frozen model. `docs/protocol.md` has the full protocol, and its
+The rules came first. We wrote them down and committed them before any score existed. Both models were frozen on 7
+December 2026, and each test set was then scored once per frozen model. `docs/protocol.md` has the full protocol, and its
 table of SHA256 hashes fixes the content of every pre-registration file together with its commit time.
 
 ### Word error rate
 
-The standard metric for speech recognition is the **word error rate** (WER). We align the normalized output with the
+Speech recognition is usually scored by the **word error rate** (WER). We align the normalized output with the
 normalized reference by minimum edit distance and count the words that were substituted (S), deleted (D) and
 inserted (I). With N words in the reference, the word error rate is:
 
@@ -163,7 +163,7 @@ $$\mathrm{WER} = 100 \times \frac{S + D + I}{N}$$
 Because insertions count, WER can exceed 100%. A score over a whole test set pools the errors and the reference
 words of all its utterances before dividing.
 
-Let's work through one sentence from the FLEURS test set (clip `7863199354759930199`). The reader says *oluşur*
+Take one sentence from the FLEURS test set (clip `7863199354759930199`). The reader says *oluşur*
 ("is made of") twice, and whisper-large-v3 writes *oluşuyor* both times:
 
 ```
@@ -203,7 +203,7 @@ Every comparison is the difference in WER between two systems on the same uttera
 
 $$\Delta = \mathrm{WER}_{\text{ours}} - \mathrm{WER}_{\text{theirs}}$$
 
-A negative Δ means fewer errors for our model. How sure can we be of a difference like −1.53? The classic test for
+A negative Δ means fewer errors for our model. But is a difference like −1.53 real, or could the sentences that happened to be in the test set produce it? The classic test for
 two speech recognizers, the matched-pair sentence segment word error test of Gillick and Cox (1989), compares error
 counts segment by segment and assumes that segments are independent. Our test sets break that assumption: FLEURS
 reads most sentences two or three times, Common Voice has many clips per speaker, and parliament clips come from
@@ -221,8 +221,8 @@ each model and is reported next to the raw intervals.
 
 ## 4. Results
 
-We now turn to the scores, first on our four test sets, then against other systems, then on two boards run by
-other people.
+This section gives the scores in three steps: our four test sets, other systems on the same sets, and two boards
+that other people run.
 
 ### Four test sets
 
@@ -276,10 +276,10 @@ whisper-large-v3 appears twice: once decoded with CTranslate2 like our models, a
 
 ### What the pre-registration asked, and what happened
 
-The protocol named three claims before any sealed score existed. None of them was met, and we report all three.
+The protocol set three claims in advance, before we had a single sealed score. None of them held, and all three are reported below.
 
-1. **Lower WER than every open model we measured, on all four sets.** Not met. On MediaSpeech, Kashgari is behind
-   five open models and ties three. On Common Voice, balbal-v2-manas ties it (0.22 [−0.28, 0.73]).
+1. **Lower WER than every open model we measured, on all four sets.** Not met. MediaSpeech is where Kashgari is weakest:
+   five open models are ahead of it, and three tie with it. On Common Voice, balbal-v2-manas ties it (0.22 [−0.28, 0.73]).
 2. **The same against the APIs whose terms allow benchmarking.** Not met. Gemini ties Kashgari on FLEURS, and on
    Common Voice both Speechmatics (−0.13 [−0.71, 0.44]) and Gemini (−0.50 [−1.15, 0.16]) tie it.
 3. **Kashgari below 3.1% WER on FLEURS.** Not met. It scored 4.53%.
@@ -290,15 +290,15 @@ and losses is in `results/sealed_v4.json`.
 
 ### Outside boards
 
-Two public boards ran the models themselves. These are their numbers, not ours.
+Two public boards ran the models themselves, so the numbers below come from them and not from us.
 
 | Board | What it tests | Kashgari | Bitig | Place |
 |---|---|---:|---:|---|
 | TurkASR-Bench (Tuncer, 2026), digits written as words | 5,200 utterances from 7 sources | 12.37 | 12.04 | Bitig 1st, Kashgari 3rd of 33 |
 | COSMOS Speech Benchmark (YTU COSMOS, 2026), real calls | unpublished recordings of real calls | 22.25 | 24.43 | Kashgari 8th of 19, first among open models |
 
-On TurkASR-Bench the top four are within 0.35 points, and the board's own paired bootstrap does not separate any two
-neighbours among them, so the ranks there are not a win. On COSMOS, Kashgari is the first open model by 0.09 points,
+On TurkASR-Bench, the top four sit within 0.35 points of each other. The board's own paired bootstrap cannot tell any
+two neighbours among them apart, so we do not read those ranks as a win. On COSMOS, Kashgari is the first open model by 0.09 points,
 and the seven systems ahead of it are closed. Snapshots of both boards are in `results/boards/`.
 
 ### Errors by type
@@ -426,7 +426,7 @@ with Doruk Dumlu. His measurements of the board's scoring on Turkish (Section 1)
 [pull request #317](https://github.com/huggingface/open_asr_leaderboard/pull/317) on 3 December. He reran it, found
 one bug in the ordinal rule, and checked the fix on 4 December. [Pull request #322](https://github.com/huggingface/open_asr_leaderboard/pull/322),
 opened on 7 December, adds the Turkish FLEURS test set to the board's multilingual benchmark. Both pull requests are
-open and wait for review by the maintainers.
+still open.
 
 ## Citation
 
