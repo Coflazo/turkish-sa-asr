@@ -134,7 +134,7 @@ We therefore ask four research questions.
   \item[RQ4] Where do the remaining errors lie, and do they fall where public Turkish speech is thin?
 \end{description}
 
-Our contributions are the following:
+Answering these questions gave the five contributions below:
 \begin{itemize}
   \item Two open models fine-tuned from whisper-large-v3 on public data only, Bitig under Apache 2.0 and Kashgari
     for research, scored against open models, two commercial APIs and their base model (RQ1 and RQ2,
@@ -216,9 +216,10 @@ normalizer changes the result.
 
 \subsection{Word error rate}
 
-The standard metric for speech recognition is the \textbf{word error rate} (WER). We align the normalized output
-with the normalized reference by minimum edit distance and count the words that were substituted ($S$), deleted
-($D$) and inserted ($I$). With $N$ words in the reference,
+Take a reference of $N$ words. After normalizing both sides we line the transcript up against it word by word,
+using as few edits as possible (minimum edit distance), and every edit is a word the model substituted ($S$),
+deleted ($D$) or inserted ($I$). The \textbf{word error rate} (WER) counts those edits against the length of the
+reference,
 \begin{equation}
 \WER = 100 \times \frac{S + D + I}{N}.
 \label{eq:wer}
@@ -277,7 +278,7 @@ $\nu = n_8 \circ n_7 \circ \dots \circ n_1$, applied to both sides alike:
   \item $n_8$: every other character that is not a letter, a digit or a space becomes a space, and runs of spaces
     become one.
 \end{enumerate}
-Appendix~\ref{app:rules} gives the number rules in full. Here is what $\nu$ does to one sentence:
+Appendix~\ref{app:rules} gives the number rules in full. Take one sentence and run it through $\nu$:
 
 \medskip
 \begin{center}
@@ -309,7 +310,7 @@ Table~\ref{tab:normalizers} lists the numbers.}
 \label{fig:normalizers}
 \end{figure}
 
-How much does this matter? We scored the same stored outputs four ways (Figure~\ref{fig:normalizers},
+Could the normalizer alone change which model looks better? We scored the same stored outputs four ways (Figure~\ref{fig:normalizers},
 Table~\ref{tab:normalizers}): on raw text, after a \textbf{generic normalizer} (NFKC, default Unicode lowercasing,
 every character that is not a letter, a digit or a space replaced by a space), and after tr-norm-v1 and tr-norm-v2.
 Three things stand out.
@@ -321,12 +322,12 @@ mostly measures how closely the casing and punctuation of an output follow the c
 Second, the Turkish rules matter beyond generic normalization. For whisper-large-v3, tr-norm-v1 removes a further
 0.43 points on FLEURS, 3.63 on parliament, 4.59 on Common Voice and 5.78 on MediaSpeech. The rankings move with
 them. Under the generic normalizer Bitig is ahead of Kashgari on Common Voice (8.17\% against 9.02\%), and under
-tr-norm-v1 the order reverses (6.09\% against 5.39\%). On MediaSpeech a raw score puts Kashgari 18 to 20 points ahead
-of both other systems (22.83\% against 41.23\% and 42.86\%), while after tr-norm-v1 Bitig is first and Kashgari and
+tr-norm-v1 the order reverses (6.09\% against 5.39\%). MediaSpeech moves further. Scored on raw text, Kashgari leads both other
+systems by 18 to 20 points (22.83\% against 41.23\% and 42.86\%). After tr-norm-v1, Bitig is first and Kashgari and
 whisper-large-v3 are level. The two models therefore differ in written conventions that only the Turkish rules
 reconcile, and a comparison under the wrong normalizer would rank them by those conventions.
 
-Third, the choice between our two versions hardly matters. tr-norm-v2 changes no WER in
+Third, it makes little difference which of our two versions we use: tr-norm-v2 changes no WER in
 Table~\ref{tab:normalizers} by more than 0.10 points, which is why the decision rule of Section~\ref{sec:decision}
 can require both without becoming fragile.
 
@@ -446,7 +447,7 @@ clips come from long sittings. Treating related clips as independent makes an in
 
 We therefore use a paired \textbf{block bootstrap}, which resamples whole groups of related clips rather than single
 clips \citep{kunsch1989}. Write $r_i$ for the number of reference words of utterance $i$ and $e^X_i$ for the word
-errors of system $X$ on it, both after normalization. For a multiset $S$ of utterances,
+errors of system $X$ on it, both after normalization. The WER of system $X$ on a multiset $S$ of utterances is then
 \begin{equation}
 \WER_X(S) = 100 \times \frac{\sum_{i \in S} e^X_i}{\sum_{i \in S} r_i},
 \end{equation}
@@ -499,7 +500,7 @@ are independent.
 \centering
 \includegraphics[width=\linewidth]{figures/blocks.pdf}
 \caption{\textbf{Width of the block interval over the width of the utterance interval,} for every comparison of
-each model under tr-norm-v1. A value above 1 means the blocks widen the interval. The black tick is the median.}
+each model under tr-norm-v1. A value above 1 means the blocks widen the interval. Each black tick marks the median.}
 \label{fig:blocks}
 \end{figure}
 
@@ -518,8 +519,8 @@ Section~\ref{sec:sessions} checks it session by session.
 \section{Results}
 \label{sec:results}
 
-We now turn to the scores, which answer RQ1 and RQ2: first on the four sealed sets, then against every other system,
-then between our two lines, and last on two boards run by other people.
+This section answers RQ1 and RQ2 in four steps: the four sealed sets, every other system on the same sets, our two
+lines against each other, and two boards run by other people.
 
 \subsection{Four sealed sets}
 
@@ -598,8 +599,8 @@ Over all four sets, Kashgari passes 32 of its 44 comparisons and Bitig 31 of 44,
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.78\linewidth]{figures/lines.pdf}
-\caption{\textbf{What the research line adds.} Kashgari minus Bitig on each sealed set, with the 95\% block
-interval under both normalizers. Left of zero, Kashgari makes fewer errors.}
+\caption{\textbf{What the research line adds.} The difference in WER, Kashgari minus Bitig, on each of the four sealed sets, with its
+95\% block interval under both normalizers. Left of zero, Kashgari makes fewer errors.}
 \label{fig:lines}
 \end{figure}
 
@@ -613,10 +614,10 @@ goes with the news speech that only Bitig learns from. The speech that Kashgari 
 most where it matches the test audio, and it does not stand in for news speech.
 
 \subsection{What the pre-registration asked, and what happened}
-The protocol named three claims before any sealed score existed. None of them was met.
+The protocol set three claims in advance, before we had a single sealed score, and the sealed runs met none of them.
 \begin{enumerate}
-  \item \textbf{Lower WER than every open model we measured, on all four sets.} Not met. On MediaSpeech, Kashgari is
-    behind five open models and ties three. On Common Voice, balbal-v2-manas ties it (0.22 [$-0.28$, 0.73]).
+  \item \textbf{Lower WER than every open model we measured, on all four sets.} Not met. On MediaSpeech, five open models are
+    ahead of Kashgari and three tie it. On Common Voice, balbal-v2-manas ties it (0.22 [$-0.28$, 0.73]).
   \item \textbf{The same against the APIs whose terms allow benchmarking.} Not met. Gemini ties Kashgari on FLEURS,
     and on Common Voice both Speechmatics ($-0.13$ [$-0.71$, 0.44]) and Gemini ($-0.50$ [$-1.15$, 0.16]) tie it.
   \item \textbf{Kashgari below 3.1\% WER on FLEURS.} Not met. It scored 4.53\%.
@@ -627,8 +628,8 @@ So this paper makes no claim that either model is the most accurate Turkish syst
 \subsection{Outside boards}
 \label{sec:boards}
 Two public boards ran the models themselves, and Table~\ref{tab:boards} gives their numbers, not ours. On
-TurkASR-Bench the top four are within 0.35 points, and the board's own paired bootstrap does not separate any two
-neighbours among them, so the ranks there are not a win. On COSMOS, Kashgari is the first open model by 0.09 points,
+TurkASR-Bench the top four sit within 0.35 points of each other. The board's own paired bootstrap cannot tell any two
+neighbours among them apart, so we do not read those ranks as a win. On COSMOS, Kashgari is the first open model by 0.09 points,
 and the seven systems ahead of it are closed.
 
 \begin{table}[t]
@@ -807,8 +808,8 @@ three pre-registered claims was met, and five open models make fewer errors than
 \paragraph{RQ2: speech not cleared for commercial use} The research line is ahead of the commercial line by 0.70
 points on Common Voice and by 2.88 on parliament, ties it on FLEURS, and trails it by 1.12 on MediaSpeech
 (Section~\ref{sec:lines}). Because the two lines also differ in other sources and in their training schedules, these
-numbers describe how far each line gets rather than measure the worth of one kind of speech. The practical reading
-is simple. A model that anyone may use commercially, trained on what is cleared today, makes 2.88 points more
+numbers describe how far each line gets rather than measure the worth of one kind of speech. Put plainly, a model
+that anyone may use commercially, trained on what is cleared today, makes 2.88 points more
 errors on parliament speech than one that may also learn from parliament recordings, and those recordings are
 already online.
 
@@ -925,7 +926,7 @@ and \url{https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0}.
 \section{All comparisons}
 \label{app:all}
 Table~\ref{tab:all} lists every comparison of the sealed evaluation, generated from the results file of the
-repository. A star marks a win: both block intervals lie below zero and the comparison survives Holm's correction.
+repository. A star means that both block intervals lie below zero and that the comparison survives Holm's correction.
 
 \begin{table}[H]
 \centering
