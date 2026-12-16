@@ -293,11 +293,11 @@ Two public boards ran the models themselves, so the numbers below come from them
 
 | Board | What it tests | Kashgari | Bitig | Place |
 |---|---|---:|---:|---|
-| TurkASR-Bench (Tuncer, 2026), digits written as words | 5,200 utterances from 7 sources | 12.37 | 12.04 | Bitig 1st, Kashgari 3rd of 33 |
+| TurkASR-Bench (Tuncer, 2026), digits written as words | 5,200 utterances from 7 sources | 12.37 | 12.04 | Bitig 1st, Kashgari 5th of 35 |
 | COSMOS Speech Benchmark (YTU COSMOS, 2026), real calls | unpublished recordings of real calls | 22.25 | 24.43 | Kashgari 8th of 19, first among open models |
 
-On TurkASR-Bench, the top four sit within 0.35 points of each other. The board's own paired bootstrap cannot tell any
-two neighbours among them apart, so we do not read those ranks as a win. On COSMOS, Kashgari is the first open model by 0.09 points,
+On TurkASR-Bench, the top five sit within 0.33 points of each other. The board's own paired bootstrap cannot tell any
+two neighbours it tested among them apart, and it has not yet tested the two Kroko models added on 11 December, so we do not read those ranks as a win. On COSMOS, Kashgari is the first open model by 0.09 points,
 and the seven systems ahead of it are closed. Snapshots of both boards are in `results/boards/`.
 
 ### Errors by type

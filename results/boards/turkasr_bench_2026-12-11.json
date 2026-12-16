@@ -1,0 +1,62 @@
+{
+ "source": "https://huggingface.co/spaces/yagmurtuncer/turkish-asr-leaderboard/resolve/main/turkasr_bench.json",
+ "version": "2026-12-11",
+ "fetched": "2026-12-16",
+ "note": "Published by the board's maintainer, not measured by us. Setting num: raw + digits verbalized in Turkish (48 → kırk sekiz). The board's paired bootstrap has no rows yet for the two Kroko models added on 11 Dec.",
+ "utterances": 5200,
+ "models": 35,
+ "top5": [
+  {
+   "rank": 1,
+   "model": "bitig-large-v1.0",
+   "hf_id": "turkish-sa-asr/bitig-large-v1.0",
+   "wer": 12.04
+  },
+  {
+   "rank": 2,
+   "model": "kroko-tr-128-community",
+   "hf_id": "Banafo/Kroko-ASR",
+   "wer": 12.08
+  },
+  {
+   "rank": 3,
+   "model": "whisper-tr-turkmedstt-medical",
+   "hf_id": "turkmedstt/whisper-large-v3-turkish-medical",
+   "wer": 12.08
+  },
+  {
+   "rank": 4,
+   "model": "kroko-tr-64-community",
+   "hf_id": "Banafo/Kroko-ASR",
+   "wer": 12.27
+  },
+  {
+   "rank": 5,
+   "model": "kashgari-large-v1.0",
+   "hf_id": "turkish-sa-asr/kashgari-large-v1.0",
+   "wer": 12.37
+  }
+ ],
+ "adjacent_pairs_top5": [
+  {
+   "better": "bitig-large-v1.0",
+   "worse": "whisper-tr-turkmedstt-medical",
+   "diff": -0.0004,
+   "ci95": [
+    -0.003,
+    0.0025
+   ],
+   "significant": false
+  },
+  {
+   "better": "whisper-tr-turkmedstt-medical",
+   "worse": "kashgari-large-v1.0",
+   "diff": -0.0028,
+   "ci95": [
+    -0.0089,
+    0.0017
+   ],
+   "significant": false
+  }
+ ]
+}
