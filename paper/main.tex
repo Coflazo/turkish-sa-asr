@@ -628,8 +628,8 @@ So this paper makes no claim that either model is the most accurate Turkish syst
 \subsection{Outside boards}
 \label{sec:boards}
 Two public boards ran the models themselves, and Table~\ref{tab:boards} gives their numbers, not ours. On
-TurkASR-Bench the top four sit within 0.35 points of each other. The board's own paired bootstrap cannot tell any two
-neighbours among them apart, so we do not read those ranks as a win. On COSMOS, Kashgari is the first open model by 0.09 points,
+TurkASR-Bench the top five sit within 0.33 points of each other. The board's own paired bootstrap cannot tell any two
+neighbours it tested among them apart, and it has not yet tested the two Kroko models added on 11 December, so we do not read those ranks as a win. On COSMOS, Kashgari is the first open model by 0.09 points,
 and the seven systems ahead of it are closed.
 
 \begin{table}[t]
@@ -642,7 +642,7 @@ and the seven systems ahead of it are closed.
 \toprule
 Board & What it tests & Kashgari & Bitig & Place \\
 \midrule
-TurkASR-Bench \citep{tuncer2026} & 5,200 utterances from 7 sources & 12.37 & 12.04 & Bitig 1st, Kashgari 3rd of 33 \\
+TurkASR-Bench \citep{tuncer2026} & 5,200 utterances from 7 sources & 12.37 & 12.04 & Bitig 1st, Kashgari 5th of 35 \\
 COSMOS \citep{cosmos2026} & unpublished recordings of real calls & 22.25 & 24.43 & Kashgari 8th of 19 \\
 \bottomrule
 \end{tabular}

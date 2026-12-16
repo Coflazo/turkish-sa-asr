@@ -91,7 +91,7 @@ Each board's maintainers measured and published these figures, and we only copie
 
 | Claim | Value | File |
 |---|---|---|
-| TurkASR-Bench, num setting, 33 models, 5,200 utterances: Bitig 1st, Kashgari 3rd | 12.04 and 12.37 | `results/boards/turkasr_bench_2026-11-24.json` |
+| TurkASR-Bench, num setting, 35 models (board of 11 Dec), 5,200 utterances: Bitig 1st, Kashgari 5th | 12.04 and 12.37 | `results/boards/turkasr_bench_2026-12-11.json` |
 | The board's own bootstrap does not separate ranks 1 to 4 | adjacent pairs not significant | same, adjacent_pairs_top5 |
 | COSMOS, real calls, 19 systems: Kashgari 8th and first among open models | 22.25, next open model 22.34 | `results/boards/cosmos_2026-12-09.json` |
 | COSMOS, Bitig | 24.43, 12th | same |
