@@ -20,7 +20,7 @@
 \usepackage{enumitem}
 \usepackage{hyperref}
 
-\definecolor{linkblue}{HTML}{1f4e9c}
+\definecolor{linkblue}{HTML}{1c4286} % Deep Lyons Blue, Wada
 \hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
   pdftitle={Kashgari and Bitig: Open Turkish Speech Recognition from Scarce Public Data},pdfauthor={Çağan Oflazoğlu}}
 
@@ -33,7 +33,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Kashgari and Bitig: open Turkish speech recognition from scarce public data}
+\fancyhead[L]{\small\itshape Kashgari and Bitig}
 \fancyhead[R]{\small\itshape Preprint}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -82,46 +82,46 @@ released under open licences.
 \section{Introduction}
 \label{sec:intro}
 
-A speech recognizer learns from transcribed speech, and little Turkish speech has been transcribed and released for
-anyone to train on. Whisper \citep{radford2023} was trained on 438,218 hours of English speech recognition data and
-on 4,333 hours of Turkish, about 1\% as much, and those hours were never released. The open Turkish corpora are
-smaller again (Figure~\ref{fig:scarcity}). The ISSAI Turkish Speech Corpus, the largest open Turkish corpus when it
-appeared, holds 218.2 hours \citep{mussakhojayeva2023}. Common Voice 17 holds 117 validated hours of Turkish from
-1,588 speakers, against 2,615 hours of English \citep{ardila2020,mozilla2024}, and FLEURS has about 12 hours per
-language \citep{conneau2023}. Public Turkish audio without a careful transcript is easier to find. Audiobooks, news
-programmes and parliament proceedings are online, but much of that audio is not cleared for training a model that
-others may use commercially.
+A speech recognizer learns from transcribed speech, and for Turkish there is little of it that anyone may train on:
+Whisper \citep{radford2023} saw 438,218 hours of English speech recognition data in training and
+4,333 hours of Turkish, about 1\% as much, and OpenAI never released either. The open Turkish corpora in
+Figure~\ref{fig:scarcity} are smaller again, with 218.2 hours in the ISSAI Turkish Speech Corpus, the largest open
+Turkish corpus when it appeared \citep{mussakhojayeva2023}, 117 validated hours of Turkish from 1,588 speakers in
+Common Voice 17 against 2,615 hours of English \citep{ardila2020,mozilla2024}, and about 12 hours per language in
+FLEURS \citep{conneau2023}. Audiobooks, news programmes and parliament proceedings put a lot of Turkish audio online
+without a careful transcript, yet much of it is not cleared for training a model that others may use commercially.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/scarcity.pdf}
-\caption{\textbf{How scarce Turkish speech is.} Published hours of transcribed speech, Turkish in black. Whisper's
-training data was never released. Sources: \citet{radford2023}, \citet{mozilla2024}, \citet{mussakhojayeva2023} and
-\citet{conneau2023}. These are the sizes of the sources, not the amount of speech our models learned from.}
+\caption{\textbf{How scarce Turkish speech is.} Hours of transcribed speech per source, Turkish in black, after
+\citet{radford2023}, \citet{mozilla2024}, \citet{mussakhojayeva2023} and \citet{conneau2023}, where the Whisper bars
+stand for data that was never released and every bar gives the size of a source, not the amount of speech our models
+learned from.}
 \label{fig:scarcity}
 \end{figure}
 
-This paper asks whether data this scarce is still enough. Our thesis has two parts. First, open Turkish speech
+This paper asks whether data this scarce is still enough, and our thesis has two parts. First, open Turkish speech
 recognition built from public data alone, on free compute, can cut the errors of its base model on read speech by a
 fifth to a third and hold its own there against commercial systems. Second, the gaps that remain sit where public Turkish speech
 is thin or not cleared for open use, so further progress, for research and for the Turkish speech community,
 depends on more Turkish speech being released under open licences.
 
 To test the thesis we fine-tune whisper-large-v3 into two models on Kaggle's free notebooks, using only speech that
-anyone can download. Bitig learns only from speech whose licence allows commercial use and is released under Apache
-2.0. Kashgari also learns from public speech that is not cleared for commercial use, such as audiobooks and
+anyone can download: Bitig learns only from speech whose licence allows commercial use and is released under Apache
+2.0, and Kashgari also learns from public speech that is not cleared for commercial use, such as audiobooks and
 parliament recordings, and is shared for research. Part of the training audio has no human transcript, and its text
-was written by whisper-large-v3 itself, a form of pseudo-labelling \citep{gandhi2023}. The model cards list every
-source and its licence.
+was written by whisper-large-v3 itself, a form of pseudo-labelling \citep{gandhi2023}, with every source and its
+licence listed in the model cards.
 
 The test needs a score that can be trusted, and for Turkish that is harder than it looks. Turkish builds words by
-adding suffixes: \textit{evlerinizden} (``from your houses'') is \textit{ev} (house) followed by a plural, a
-possessive and an ablative suffix, and one wrong suffix makes the whole word an error. The alphabet has a dotted and
-a dotless i in both cases, and lowercasing with the default Unicode rules turns I into i instead of ı. Proper nouns
-take their suffixes after an apostrophe \citep{tdk-kesme}, and the Turkish spelling guide allows numbers as digits
-or as words in many places \citep{tdk-sayi}. A model can write the right words in a different but valid form and
-still be marked wrong. The test sets are also grouped by speaker, session or source, so intervals that treat every
-sentence as independent come out too narrow.
+adding suffixes: \textit{evlerinizden} (``from your houses'') is \textit{ev} (house) with a plural, a possessive and
+an ablative suffix after it, and one wrong suffix makes the whole word an error. The alphabet has a dotted and a
+dotless i in both cases, so lowercasing with the default Unicode rules turns I into i where Turkish wants ı. Proper
+nouns take their suffixes after an apostrophe \citep{tdk-kesme}, and the Turkish spelling guide allows numbers as
+digits or as words in many places \citep{tdk-sayi}, so a model can write the right words in a different but valid
+form and still be marked wrong. On top of that the test sets are grouped by speaker, session or source, and intervals
+that treat every sentence as independent come out too narrow.
 
 We therefore ask four research questions.
 \begin{description}
@@ -155,19 +155,20 @@ Answering these questions gave the five contributions below:
 \label{sec:related}
 
 \paragraph{Turkish speech recognition} Agglutinative morphology has shaped Turkish recognition for a long time.
-\citet{arisoy2009} built a Turkish broadcast news system and found that the many word forms of Turkish leave a large
-share of words outside any fixed vocabulary, which lowers recognition accuracy. They used sub-word recognition units
-to recover it. \citet{mussakhojayeva2023} train one recognizer for many Turkic languages, Turkish among them.
-Weakly supervised models trained on hundreds of thousands of hours \citep{radford2023} changed the starting point:
-they decode Turkish out of the box, and a fine-tune starts from a working recognizer. We follow that path and put
-our effort into how the result is measured.
+When \citet{arisoy2009} built a Turkish broadcast news system they found that the many word forms of Turkish leave a
+large share of words outside any fixed vocabulary, which lowers recognition accuracy, and they used sub-word
+recognition units to recover it, while \citet{mussakhojayeva2023} train one recognizer for many Turkic languages,
+Turkish among them.
+Weakly supervised models trained on hundreds of thousands of hours \citep{radford2023} changed the starting point,
+since they decode Turkish out of the box and a fine-tune starts from a working recognizer, and we follow that path and
+put our effort into how the result is measured.
 
 \paragraph{Benchmarks and normalization} A WER is only comparable when both sides are normalized the same way
-\citep[Chapter~16]{jurafsky2026}. Whisper ships its own text normalizers for this reason \citep{radford2023}. The
-Open ASR Leaderboard \citep{srivastav2025} makes the rule explicit for English and a set of other languages, and its
-multilingual path is the closest public standard. Turkish is not yet on the board. We opened an issue to add it and
-two pull requests with Turkish fixes to its normalizer and a Turkish FLEURS test set, and both pull requests are
-open at the time of writing. Two public Turkish boards rank models on their own data, TurkASR-Bench
+\citep[Chapter~16]{jurafsky2026}, and for this reason Whisper ships its own text normalizers \citep{radford2023}. The
+Open ASR Leaderboard \citep{srivastav2025} makes the rule explicit for English and a set of other languages, and
+although its multilingual path is the closest public standard, Turkish is not on the board yet, so we opened an issue to add it
+and two pull requests with Turkish fixes to its normalizer and a Turkish FLEURS test set, both still open at the time
+of writing. Two public Turkish boards rank models on their own data, TurkASR-Bench
 \citep{tuncer2026} and the COSMOS speech benchmark \citep{cosmos2026}, and we report their numbers in
 Section~\ref{sec:boards}.
 
@@ -184,23 +185,21 @@ Holm's procedure \citep{holm1979}.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/approach.pdf}
-\caption{\textbf{The two model lines.} Both start from whisper-large-v3 and are scored the same way. The licence of
-their training speech decides which line a model belongs to.}
+\caption{\textbf{The two model lines.} Kashgari and Bitig both start from whisper-large-v3 and go through the same
+normalizer and the same sealed sets, and the licence of the speech each one learns from puts it in its line.}
 \label{fig:approach}
 \end{figure}
 
-Both models start from whisper-large-v3 \citep{radford2023}, an encoder-decoder transformer with 1.54B parameters,
-keep its architecture, and are fine-tuned on Turkish speech (Figure~\ref{fig:approach}). All of their training
-speech is public, so anyone can download it at no cost, and its licence decides which line a model belongs to.
-\textbf{Bitig} learns only from speech whose licence allows commercial use. It never sees Kashgari, its outputs or
-any speech that is not cleared for commercial use, which is what lets it ship under Apache 2.0. \textbf{Kashgari}
-learns from part of the same speech and from public speech that is not cleared for commercial use: speech under a
-non-commercial licence, audiobooks with no declared licence, and parliament recordings in Turkish. That is why its
-weights are for research only.
-
-The two lines differ in more than the licence of their data. Each also uses some sources the other does not, and
-they were trained on different schedules. Comparing them shows how far each line gets, not the effect of any single
-source (Section~\ref{sec:lines}).
+Both models keep the architecture of whisper-large-v3 \citep{radford2023}, an encoder-decoder transformer with
+1.54B parameters, and are fine-tuned on Turkish speech (Figure~\ref{fig:approach}) that is all public and free to
+download, with its licence deciding the line. \textbf{Bitig} learns only from speech whose licence allows commercial
+use, and it never sees Kashgari, Kashgari's outputs or any speech that is not cleared for commercial use, which is
+what lets it ship under Apache 2.0, while \textbf{Kashgari} learns from part of the same speech and
+also from public speech that is not cleared for commercial use, that is speech under a non-commercial licence,
+audiobooks with no declared licence and Turkish parliament recordings, and for that reason its weights are for
+research only. Each line also uses a few sources the other does not, and the two were trained on different
+schedules, so a comparison between them (Section~\ref{sec:lines}) shows how far each line gets as built and not the
+effect of any single source.
 
 All training ran on Kaggle's free notebooks. Part of the training audio has no human transcript, and
 whisper-large-v3 wrote its text. The data mix, filtering and training settings are not part of this release, and the
@@ -210,9 +209,9 @@ whisper-large-v3 runs and at the same speed (Section~\ref{sec:speed}).
 \section{Scoring Turkish}
 \label{sec:norm}
 
-Before any model can be compared, we have to decide when two transcripts say the same thing. This section answers
-the first half of RQ3. It defines the metric, the normalizer that comes before it, the test sets, and how much the
-normalizer changes the result.
+To compare two models we first have to decide when two transcripts say the same thing. That is the first half of RQ3,
+and this section answers it with the metric, the normalizer in front of it, the test sets, and a measurement of how much
+the normalizer changes the result.
 
 \subsection{Word error rate}
 
@@ -248,9 +247,9 @@ HYP & madde & atomlar & denilen & küçük & parçacıklardan & \textbf{oluşuyo
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:align} works through one sentence. The reader says \textit{oluşur} (``is made of'') twice, and
-whisper-large-v3 writes \textit{oluşuyor} (``is being made of'') both times. The stem is right and the tense suffix
-is wrong, twice. Kashgari and Bitig both write \textit{oluşur}. Much of what separates Turkish systems is errors of
+In the sentence of Table~\ref{tab:align} the reader says \textit{oluşur} (``is made of'') twice, and whisper-large-v3
+writes \textit{oluşuyor} (``is being made of'') both times, so the stem is right and the tense suffix is wrong twice,
+while Kashgari and Bitig both write \textit{oluşur}. Much of what separates Turkish systems is errors of
 this kind: a suffix, not a word.
 
 \subsection{A normalizer for Turkish}
@@ -278,7 +277,10 @@ $\nu = n_8 \circ n_7 \circ \dots \circ n_1$, applied to both sides alike:
   \item $n_8$: every other character that is not a letter, a digit or a space becomes a space, and runs of spaces
     become one.
 \end{enumerate}
-Appendix~\ref{app:rules} gives the number rules in full. Take one sentence and run it through $\nu$:
+Appendix~\ref{app:rules} gives the number rules in full. In the sentence below, $\nu$ lowercases \textit{Kanunun}, reads
+\textit{3.} as \textit{üç}, joins \textit{İstanbul'da} into \textit{istanbulda}, reads \textit{\%3,5} as \textit{yüzde
+üç virgül beş} and drops the bracketed \textit{(alkışlar)}, and the only change from tr-norm-v1 to tr-norm-v2 is
+\textit{üç maddesi} becoming \textit{üçüncü maddesi}:
 
 \medskip
 \begin{center}
@@ -293,9 +295,9 @@ tr-norm-v2 & \texttt{kanunun üçüncü maddesi istanbulda nüfusun yüzde üç 
 \end{center}
 \medskip
 
-Spelling and suffix errors still count. The two versions differ in one place: tr-norm-v2 reads an ordinal such as
-\textit{3. madde} as \textit{üçüncü madde} (``third article'') and reads the parts of a dotted date one by one, the
-way the Turkish spelling guide writes them \citep{tdk-sayi}. Every claim in this paper has to hold under both
+A misspelled word or a wrong suffix is still an error after $\nu$. The two versions differ in one place only: tr-norm-v2
+reads an ordinal such as \textit{3. madde} as \textit{üçüncü madde} (``third article'') and the parts of a dotted date
+one by one, the way the Turkish spelling guide writes them \citep{tdk-sayi}. Every claim in this paper has to hold under both
 versions, so no result depends on how one normalizer reads numbers.
 
 \subsection{How much the normalizer moves the score}
@@ -315,29 +317,29 @@ Table~\ref{tab:normalizers}): on raw text, after a \textbf{generic normalizer} (
 every character that is not a letter, a digit or a space replaced by a space), and after tr-norm-v1 and tr-norm-v2.
 Three things stand out.
 
-First, raw text is not a usable basis for Turkish. The raw WER of whisper-large-v3 is 2.3 to 3.8 times its WER
+First, raw text is not a usable basis for Turkish, since the raw WER of whisper-large-v3 is 2.3 to 3.8 times its WER
 after tr-norm-v1, from 13.91\% against 6.05\% on FLEURS to 42.86\% against 11.21\% on MediaSpeech. A raw score
 mostly measures how closely the casing and punctuation of an output follow the conventions of the references.
 
 Second, the Turkish rules matter beyond generic normalization. For whisper-large-v3, tr-norm-v1 removes a further
-0.43 points on FLEURS, 3.63 on parliament, 4.59 on Common Voice and 5.78 on MediaSpeech. The rankings move with
-them. Under the generic normalizer Bitig is ahead of Kashgari on Common Voice (8.17\% against 9.02\%), and under
-tr-norm-v1 the order reverses (6.09\% against 5.39\%). MediaSpeech moves further. Scored on raw text, Kashgari leads both other
-systems by 18 to 20 points (22.83\% against 41.23\% and 42.86\%). After tr-norm-v1, Bitig is first and Kashgari and
-whisper-large-v3 are level. The two models therefore differ in written conventions that only the Turkish rules
-reconcile, and a comparison under the wrong normalizer would rank them by those conventions.
+0.43 points on FLEURS, 3.63 on parliament, 4.59 on Common Voice and 5.78 on MediaSpeech, and the rankings move with
+them: under the generic normalizer Bitig is ahead of Kashgari on Common Voice (8.17\% against 9.02\%), and under
+tr-norm-v1 the order reverses (6.09\% against 5.39\%). MediaSpeech moves further, because on raw text Kashgari leads
+both other systems by 18 to 20 points (22.83\% against 41.23\% and 42.86\%) and after tr-norm-v1 Bitig is first and
+Kashgari and whisper-large-v3 are level. The two models therefore differ in written conventions that only the Turkish rules reconcile, and a comparison under the
+wrong normalizer would rank them by those conventions.
 
-Third, it makes little difference which of our two versions we use: tr-norm-v2 changes no WER in
-Table~\ref{tab:normalizers} by more than 0.10 points, which is why the decision rule of Section~\ref{sec:decision}
+Third, it makes little difference which of our two versions we use, since tr-norm-v2 changes no WER in
+Table~\ref{tab:normalizers} by more than 0.10 points, and that is why the decision rule of Section~\ref{sec:decision}
 can require both without becoming fragile.
 
-Our numbers agree with an independent measurement. Doruk Dumlu measured normalization on the scoring path of the
-Open ASR Leaderboard \citep{dumlu2026a,dumlu2026b}. On the FLEURS Turkish test set, whisper-large-v3-turbo scores
-7.03\% WER under Whisper's basic normalizer and 4.41\% under the board's multilingual path. Six Turkish fixes on top
-of that path (Turkish casing, the ordinal dot, the percent sign, circumflexes, joined apostrophes and the spoken
-bracket \textit{parantez içinde}) bring it to 3.94\%, and whisper-medium goes from 6.82\% to 6.29\%. Casing alone is
-worth only 0.08 points there, because the board already removes punctuation and joins split words. Numbers matter
-more: without the step that writes digits as words, turbo scores 4.98\% instead of 4.41\%. Gaps of this size are
+Doruk Dumlu measured the same effect on the scoring path of the Open ASR Leaderboard \citep{dumlu2026a,dumlu2026b}, and
+his numbers agree with ours. On the FLEURS Turkish test set, whisper-large-v3-turbo scores 7.03\% WER under Whisper's
+basic normalizer and 4.41\% under the board's multilingual path, and six Turkish fixes on top of that path (Turkish
+casing, the ordinal dot, the percent sign, circumflexes, joined apostrophes and the spoken bracket \textit{parantez
+içinde}) bring it to 3.94\%, while whisper-medium goes from 6.82\% to 6.29\%. Casing alone is worth only 0.08 points
+there, because the board already removes punctuation and joins split words, but numbers matter more: without the step
+that writes digits as words, turbo scores 4.98\% instead of 4.41\%. Gaps of this size are
 larger than many of the differences between systems in Section~\ref{sec:results}, which is why tr-norm-v1 was
 written and committed before any sealed score existed.
 
@@ -416,22 +418,22 @@ fall into 140 clusters, 52 of which hold one clip and 3 more than 50.
 \draw[arr] (ci) -- (holm);
 \draw[arr] (holm) -- (verdict);
 \end{tikzpicture}
-\caption{\textbf{The scoring pipeline.} After decoding, every system passes through the same steps. The blue steps
-are the ones this paper adds to a standard WER evaluation.}
+\caption{\textbf{The scoring pipeline.} Every system's output goes through the same steps after decoding. The three
+blue boxes (the normalizer in both versions, the paired block bootstrap, and Holm's step-down over 52 comparisons) are
+what this paper adds to a standard WER evaluation.}
 \label{fig:pipeline}
 \end{figure}
 
-The rules came first. We wrote them down and committed them before any score existed, froze both models on 7
-December 2026, and scored each test set once per frozen model. The protocol in the repository fixes the content of
-every pre-registration file with a SHA256 hash together with its commit time. Figure~\ref{fig:pipeline} shows the
-pipeline that every comparison passes through, and this section answers the second half of RQ3: how a difference
-between two models is tested.
+We committed the rules before any score existed and froze both models on 7 December 2026, and since then each test set
+has been scored once per frozen model. The protocol in the repository pins the content of every pre-registration file
+by its SHA256 hash and commit time. Figure~\ref{fig:pipeline} shows the pipeline every comparison passes through, and
+the rest of this section takes the second half of RQ3, how a difference between two models is tested.
 
 \subsection{Decoding}
-Kashgari, Bitig and whisper-large-v3 were decoded the same way: CTranslate2 \citep{opennmt} through faster-whisper
+Kashgari, Bitig and whisper-large-v3 were decoded the same way, with CTranslate2 \citep{opennmt} through faster-whisper
 \citep{systran}, float16 on a GPU, language tr, beam 5, no timestamp tokens and no conditioning on the previous text.
-The other open models ran through their authors' own inference code (Transformers, NeMo or the model's own package),
-decoded the way their cards describe. The two APIs ran through their public endpoints.
+The other open models ran through their authors' own inference code (Transformers, NeMo or the model's own package) and
+were decoded the way their cards describe, while the two APIs ran through their public endpoints.
 
 \subsection{Paired block bootstrap}
 \label{sec:bootstrap}
@@ -499,44 +501,40 @@ are independent.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/blocks.pdf}
-\caption{\textbf{Width of the block interval over the width of the utterance interval,} for every comparison of
-each model under tr-norm-v1. A value above 1 means the blocks widen the interval. Each black tick marks the median.}
+\caption{\textbf{Width of the block interval over the width of the utterance interval} for every comparison of each
+model under tr-norm-v1, where a value above 1 means the blocks widen the interval and a black tick marks each median.}
 \label{fig:blocks}
 \end{figure}
 
 Does resampling blocks change anything in practice? For every comparison we also computed the interval over single
-utterances, which is reported beside the block interval and decides nothing. Figure~\ref{fig:blocks} shows the ratio
-of the two widths. On FLEURS the block interval is a median of 1.22 times as wide for Kashgari and 1.24 times for
-Bitig, which is what repeated sentences predict. On MediaSpeech the medians are 1.38 and 1.23, and one comparison
-reaches 3.16, which fits a set where three clusters hold more than 50 clips each. On Common Voice, where most speakers
-have one or two clips, the medians are 1.07 and 1.06.
+utterances, which we report beside the block interval but which decides nothing, and Figure~\ref{fig:blocks} shows the
+ratio of the two widths. On FLEURS the block interval is a median of 1.22 times as wide for Kashgari and 1.24 times for
+Bitig, as repeated sentences predict. On MediaSpeech the medians are 1.38 and 1.23 and one comparison reaches 3.16,
+which fits a set where three clusters hold more than 50 clips each, and on Common Voice, where most speakers have one or
+two clips, the medians are 1.07 and 1.06.
 
-Parliament goes the other way: the medians are 0.97 and 1.11, and the block interval is the narrower one in 7 of
-Kashgari's 12 comparisons and in 6 of Bitig's 12. With only 10
-sessions the bootstrap has few units to resample, and inference from few groups is known to understate the spread
-\citep{cameron2008}. We therefore do not rest the parliament result on its interval alone.
-Section~\ref{sec:sessions} checks it session by session.
+Parliament goes the other way, with medians of 0.97 and 1.11 and a block interval that is the narrower one in 7 of
+Kashgari's 12 comparisons and in 6 of Bitig's 12. With only 10 sessions the bootstrap has few units to resample, and
+inference from few groups is known to understate the spread \citep{cameron2008}, so we do not rest the parliament result
+on its interval alone and check it session by session in Section~\ref{sec:sessions}.
 
 \section{Results}
 \label{sec:results}
-
-This section answers RQ1 and RQ2 in four steps: the four sealed sets, every other system on the same sets, our two
-lines against each other, and two boards run by other people.
 
 \subsection{Four sealed sets}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.78\linewidth]{figures/sets.pdf}
-\caption{\textbf{WER on the four sealed test sets} after tr-norm-v1. Lower is better.}
+\caption{\textbf{WER on the four sealed test sets} after tr-norm-v1, where lower is better.}
 \label{fig:sets}
 \end{figure}
 
 \begin{table}[t]
 \centering
 \small
-\caption{\textbf{WER in percent after tr-norm-v1.} Brackets hold the 95\% block bootstrap interval of the difference
-in points. The best score on each set is in bold.}
+\caption{\textbf{WER in percent after tr-norm-v1,} with the 95\% block bootstrap interval of each difference in points
+in brackets and the best score on each set in bold.}
 \label{tab:main}
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{lrrrll}
@@ -574,23 +572,24 @@ MediaSpeech, centred almost exactly on it, and Bitig on parliament, just to its 
 \centering
 \includegraphics[width=\linewidth]{figures/forest.pdf}
 \caption{\textbf{All 52 comparisons of each model,} our model minus each system on each sealed set, with 95\% block
-bootstrap intervals under tr-norm-v1. The axis is linear between $-2$ and 2 and logarithmic outside. A filled marker
-is a win after Holm's correction, an open marker a tie or a loss. Appendix Table~\ref{tab:all} lists the numbers.}
+bootstrap intervals under tr-norm-v1, on an axis that is linear between $-2$ and 2 and logarithmic outside. A filled
+marker is a win after Holm's correction and an open marker a tie or a loss, and Appendix Table~\ref{tab:all} lists the
+numbers.}
 \label{fig:forest}
 \end{figure}
 
-We ran every system in Figure~\ref{fig:forest} on the same utterances and scored it with the same normalizer. On
-FLEURS both models are ahead of every open model we measured and of the Speechmatics batch API. Gemini 3.5
-Transcribe is a tie: Kashgari minus Gemini is 0.22 [$-0.29$, 0.71]. Gemini ran on the free tier, which forced joined
-requests of several utterances, so that comparison resamples the 28 requests and its interval is wider. The APIs
-were run on FLEURS and Common Voice only.
+Every system in Figure~\ref{fig:forest} ran on the same utterances and went through the same normalizer. On
+FLEURS both models are ahead of every open model we measured and of the Speechmatics batch API, and Gemini 3.5
+Transcribe ties Kashgari at 0.22 [$-0.29$, 0.71]. Gemini ran on the free tier, which forced joined requests of several
+utterances, so that comparison resamples the 28 requests and its interval is wider, and like Speechmatics it was run
+on FLEURS and Common Voice only.
 
 whisper-large-v3 appears twice, once decoded with CTranslate2 like our models and once through Transformers, and the
-two runs of the same weights do not score the same. On FLEURS, Kashgari minus the Transformers run is $-1.25$
-against $-1.53$ for the CTranslate2 run. On Common Voice it is $-4.49$ [$-8.70$, $-2.17$] against $-2.51$, and the
-much wider interval points to a few utterances with many errors in the Transformers run. Differences between
-inference pipelines are therefore of the same size as some differences between models, which is why our own
-baseline is decoded exactly like our models.
+two runs of the same weights do not score the same: on FLEURS, Kashgari minus the Transformers run is $-1.25$
+against $-1.53$ for the CTranslate2 run, and on Common Voice it is $-4.49$ [$-8.70$, $-2.17$] against $-2.51$, where
+the much wider interval points to a few utterances with many errors in the Transformers run. A change of inference
+pipeline can move a score as much as some changes of model, and that is why our own baseline is decoded exactly like
+our models.
 
 Over all four sets, Kashgari passes 39 of its 52 comparisons and Bitig 38 of 52, after Holm's correction.
 
@@ -600,16 +599,16 @@ Over all four sets, Kashgari passes 39 of its 52 comparisons and Bitig 38 of 52,
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.78\linewidth]{figures/lines.pdf}
-\caption{\textbf{What the research line adds.} Kashgari minus Bitig in WER on each of the four sealed sets, with the 95\% block
-interval under tr-norm-v1 and under tr-norm-v2. Left of zero, Kashgari makes fewer errors.}
+\caption{\textbf{What the research line adds.} Kashgari minus Bitig in WER on each of the four sealed sets, with the
+95\% block interval under tr-norm-v1 and under tr-norm-v2. Left of zero, Kashgari makes fewer errors.}
 \label{fig:lines}
 \end{figure}
 
 Kashgari and Bitig are scored on the same utterances, so their difference has a paired interval of its own
-(Figure~\ref{fig:lines}). These four differences are not part of the 52 comparisons, so we report them without
-Holm's correction. On FLEURS the two lines tie, at $-0.16$ points ($-0.48$ to $0.17$). Kashgari is ahead on Common
-Voice by 0.70 points ($-1.09$ to $-0.32$) and on parliament by 2.88 ($-3.17$ to $-2.55$), and Bitig is ahead on
-MediaSpeech by 1.12 ($0.27$ to $1.99$). Both normalizers give the same picture. Kashgari's parliament lead is in
+(Figure~\ref{fig:lines}), and since these four differences are not part of the 52 comparisons, we report them without
+Holm's correction. On FLEURS the two lines tie, at $-0.16$ points ($-0.48$ to $0.17$). Kashgari is ahead on Common Voice
+by 0.70 points ($-1.09$ to $-0.32$) and on parliament by 2.88 ($-3.17$ to $-2.55$), Bitig is ahead on MediaSpeech by
+1.12 ($0.27$ to $1.99$), and both normalizers give the same picture. Kashgari's parliament lead is in
 domain, because its training speech includes parliament recordings from other sessions. Bitig's lead on MediaSpeech
 goes with the news speech that only Bitig learns from. The speech that Kashgari may use and Bitig may not pays off
 most where it matches the test audio, and it does not stand in for news speech.
@@ -700,18 +699,19 @@ lowest in both bins.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/sessions.pdf}
-\caption{\textbf{WER in each held-out parliament session} after tr-norm-v1, on a logarithmic axis. The gray bar
-joins Kashgari and whisper-large-v3. Appendix Table~\ref{tab:sessions} lists the numbers.}
+\caption{\textbf{WER of whisper-large-v3, Kashgari and Bitig in each of the 10 held-out parliament sessions} after
+tr-norm-v1 (log axis). A gray bar joins Kashgari and whisper-large-v3 in each session, and Appendix
+Table~\ref{tab:sessions} has the numbers.}
 \label{fig:sessions}
 \end{figure}
 
-Section~\ref{sec:blocks} left the parliament interval in doubt, because it rests on 10 sessions.
-Figure~\ref{fig:sessions} looks at them one by one. Kashgari has a lower WER than whisper-large-v3 in all 10
-sessions, with relative reductions between 14\% and 42\%. A sign test makes the same point without the bootstrap: if each session
-were a fair coin, 10 of 10 falling in one direction would have a probability of $2 \times 2^{-10} \approx 0.002$, so
-the parliament result for Kashgari does not hang on the block interval. Bitig is lower than whisper-large-v3 in 6 of the 10 sessions and higher in the other 4,
-which agrees with its tie. One session stands apart: session 7 has only 7 utterances, and every system has a WER
-between 53\% and 62\% on it.
+Section~\ref{sec:blocks} left the parliament interval in doubt because it rests on 10 sessions, so
+Figure~\ref{fig:sessions} takes them one at a time, and in all 10 Kashgari's WER is below that of whisper-large-v3, by
+between 14\% and 42\% relative. If each session were a coin flip, all 10 of 10 would fall the same way with probability
+$2 \times 2^{-10} \approx 0.002$, which is the two-sided sign test, and as that test needs no bootstrap at all, the
+parliament result for Kashgari does not hang on the block interval. Bitig is below whisper-large-v3 in 6
+sessions and above it in 4, which fits its tie, and session 7 stands apart, with only 7 utterances and a WER between
+53\% and 62\% for every system.
 
 \subsection{By error type}
 \label{sec:errors}
@@ -839,40 +839,39 @@ kinds of audio where the models fail today.
 \section{Threats to validity}
 \label{sec:limits}
 
-\paragraph{Few sessions} The parliament interval rests on 10 sessions and can be too narrow
-(Section~\ref{sec:blocks}). The session-by-session check supports Kashgari's result there, but it is a check of
-direction, not of size.
+\paragraph{Few sessions} The parliament interval rests on 10 sessions and can be too narrow (Section~\ref{sec:blocks}),
+and the session-by-session check supports Kashgari's result there only in direction, not in size.
 
-\paragraph{Domain} Parliament favours Kashgari. Its research data includes Turkish parliament speech from other
+\paragraph{Domain} Parliament favours Kashgari, whose research data includes Turkish parliament speech from other
 sessions, so the parliament test set is in domain for Kashgari and not for Bitig. Broadcast media is the weak spot
 of both: Kashgari ties whisper-large-v3 on MediaSpeech for the reason in Section~\ref{sec:errors}, and Bitig's
 10.16\% there is more than twice its FLEURS error rate. No sealed set covers telephone audio, and the COSMOS
 real-call scores (22.25\% and 24.43\%) show how much harder it is.
 
 \paragraph{Overlap with training audio} An audio fingerprint check found 1 of the 1,000 MediaSpeech test clips in
-Kashgari's training audio and 4 in Bitig's. Without them the scores change by 0.01 and 0.02 points. The check finds
-about 6 in 10 degraded copies, so it can miss some.
+Kashgari's training audio and 4 in Bitig's, and without them the scores change by 0.01 and 0.02 points, but the check
+finds only about 6 in 10 degraded copies and so can miss some.
 
 \paragraph{Normalization} Scores depend on the normalizer. Holding every claim under two versions limits this, and
 Section~\ref{sec:sensitivity} shows the two versions agree within 0.10 points, but it does not remove the
-dependence. Some valid spellings still count as errors. The spelling guide allows \textit{ile} (``with'') to be
+dependence, and some valid spellings still count as errors: the spelling guide allows \textit{ile} (``with'') to be
 written apart or joined to the word before it \citep{tdk-ile}, but tr-norm-v1 does not join it. On one FLEURS
 sentence, whisper-large-v3 writes \textit{tüfeği ile} where the reference has \textit{tüfeğiyle}, and the score
-counts two errors for a correct transcript. We did not change tr-norm-v1 once scores existed. Other boards use other
-rules, which is part of why their numbers differ from ours.
+counts two errors for a correct transcript. We left tr-norm-v1 as it was once scores existed, and other boards use other rules, which is part of why their numbers
+differ from ours.
 
-\paragraph{Coverage of rivals} Not every rival is measured. Nemotron-3.5-Transcribe-30B-A4B is not in the
-comparison, and the APIs were not run on parliament or MediaSpeech. The other open models ran through their own
-inference code, and Section~\ref{sec:results} shows that the pipeline alone can move a score.
+\paragraph{Coverage of rivals} We did not measure Nemotron-3.5-Transcribe-30B-A4B, we ran the APIs on FLEURS and
+Common Voice only, not on parliament or MediaSpeech, and the other open models ran through their own inference code,
+which Section~\ref{sec:results} shows can move a score by itself.
 
-\paragraph{Two lines, more than one difference} Kashgari and Bitig differ in their sources and their training
-schedules as well as in the licence of their data, so their difference is not the causal effect of speech that is not
-cleared for commercial use (Section~\ref{sec:lines}). Measuring that effect would take two models trained on one
-schedule, with and without that speech.
+\paragraph{Two lines, more than one difference} Kashgari and Bitig differ in their sources and their training schedules
+as well as in the licence of their data, so their difference is not the causal effect of speech that is not cleared for
+commercial use (Section~\ref{sec:lines}), and measuring that effect would take two models trained on one schedule, with
+and without that speech.
 
-\paragraph{One version per model} Each test set was scored once per frozen model, so no tuning touched the test
-sets, but the numbers describe exactly one version of each model. We have no estimate of how much a second training
-run with another seed would differ.
+\paragraph{One version per model} Each test set was scored once per frozen model, so no tuning touched the test sets,
+but the numbers describe exactly one version of each model, and we have no estimate of how much a second training run
+with another seed would differ.
 
 \section{Ethics and release scope}
 \label{sec:ethics}
@@ -916,9 +915,10 @@ Speech Corpus for sharing their data, to the maintainers of TurkASR-Bench and th
 models, and to OpenAI for releasing Whisper.
 
 \section*{Data and code availability}
-Code, normalizer, model outputs and every number in this paper:
-\url{https://github.com/Coflazo/turkish-sa-asr}. Weights: \url{https://huggingface.co/turkish-sa-asr/bitig-large-v1.0}
-and \url{https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0}.
+{\sloppy The code, the normalizer, the model outputs and every number in this paper are at
+\url{https://github.com/Coflazo/turkish-sa-asr}, and the weights are at
+\url{https://huggingface.co/turkish-sa-asr/bitig-large-v1.0} and
+\url{https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0}.\par}
 
 \bibliographystyle{apalike-nd}
 \bibliography{references}
