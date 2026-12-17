@@ -1,8 +1,8 @@
 # Evaluation protocol
 
-Every number in the report follows the rules on this page. I committed them before any score they govern existed,
-and the SHA256 table further down shows what each file said and when. Under these rules each test set is scored once
-per frozen model.
+The rules below govern every number in the report. I committed each of them before any score it governs existed (see
+the SHA256 table at the end for what each file said and when), and under them each test set gets one scoring run per
+frozen model.
 
 ## Test sets
 
@@ -18,28 +18,25 @@ first n by SHA1 of their id, so the subset does not depend on row order. WorldSp
 puts the same sessions in its train and test splits, so I rank sessions by SHA1 of their source URL and hold out the
 first 10 whole sessions instead. None of these sets was used for training, tuning or picking a checkpoint.
 
-## Decoding
+## Decoding and text normalization
 
-For every claim, all systems in the comparison are decoded with CTranslate2 through faster-whisper in float16 on a
-GPU (never int8), with language tr, beam 5, no timestamp tokens and no conditioning on the previous text.
-
-## Text normalization
-
-Scores use tr-norm-v1 (`src/tsa/text/normalize.py`) on both references and hypotheses: casing, punctuation, numbers
-written as digits or words, circumflex and apostrophe style do not count as errors. A claim must also hold under
-tr-norm-v2, which reads ordinal periods and dotted dates the way the TDK spelling guide writes them.
+For every claim, all systems in the comparison are decoded with CTranslate2 through faster-whisper in float16 on a GPU
+(never int8), with language tr, beam 5, no timestamp tokens and no conditioning on the previous text. Scores then use
+tr-norm-v1 (`src/tsa/text/normalize.py`) on both references and hypotheses, so casing, punctuation, numbers written as
+digits or words, circumflexes and apostrophe style do not count as errors, and a claim must also hold under tr-norm-v2,
+which reads ordinal periods and dotted dates the way the TDK spelling guide writes them (*3. madde* as *üçüncü madde*).
 
 ## Statistics
 
-* The difference is WER(ours) minus WER(theirs) in points, over the utterances both systems hold.
-* Its 95% interval comes from a paired bootstrap over whole blocks (the last column of the table above), with 10,000
-  resamples and seed 0, recomputed with 100,000 when the two sided p lies between 0.025 and 0.10.
-* Why blocks? FLEURS reads most sentences two or three times, Common
-  Voice has many clips per speaker, and parliament clips come from long sittings, so treating clips as independent
-  would make the intervals too narrow. The interval over single utterances is reported next to it and decides nothing.
-* To pass, a comparison needs its block interval wholly below zero under tr-norm-v1 and again under tr-norm-v2.
-* Holm's correction, reported beside the raw intervals, runs over all comparisons of one model (52 for each), with p
-  the larger of its two normalizers' p values.
+* The difference is WER(ours) minus WER(theirs) in points, over the utterances both systems hold. Its 95% interval
+  comes from a paired bootstrap over whole blocks (the last column of the table above), with 10,000 resamples and seed
+  0, recomputed with 100,000 when the two sided p lies between 0.025 and 0.10.
+* FLEURS reads most sentences two or three times, Common Voice has many clips per speaker and parliament clips come
+  from long sittings, so treating clips as independent would make the intervals too narrow (the interval over single
+  utterances is reported next to the block interval and decides nothing).
+* To pass, a comparison needs its block interval wholly below zero under tr-norm-v1 and again under tr-norm-v2, and
+  Holm's correction (52 comparisons per model, with p the larger of its two normalizers' p values) is reported beside
+  the raw intervals.
 * Gemini was run on requests that join several utterances, so its comparisons use the same joined requests, and the
   request is the block.
 
@@ -53,8 +50,8 @@ tr-norm-v2, which reads ordinal periods and dotted dates the way the TDK spellin
 | Scoring rules | 8 Dec 2026, 00:52 | `ab5add9dac31864ea67dafd440c6d99b293bf2d5533af2fa6a51b732d90df8bc` |
 | Kroko rivals | 16 Dec 2026, 18:46 | `9f0471bb956a21902ba95a6102bbecc1db4fbc6c52b90b4105be460ce38da07d` |
 
-The files themselves stay private because they name training details. The hashes fix their content, so they can be
-checked if they are ever released.
+The files themselves stay private because they name training details, but the hashes fix their content, so anyone
+can check them if they are ever released.
 
 The protocol set three claims in advance, and I report all three:
 
