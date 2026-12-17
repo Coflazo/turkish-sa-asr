@@ -215,7 +215,7 @@ and Ney (2004) apply the bootstrap to speech recognition. The 2.5th and 97.5th p
 the 95% interval.
 
 A comparison counts as a win only if its interval lies wholly below zero under tr-norm-v1 and under tr-norm-v2.
-Otherwise it is a tie or a loss, and we call it that. Holm's correction (Holm, 1979) runs over the 44 comparisons of
+Otherwise it is a tie or a loss, and we call it that. Holm's correction (Holm, 1979) runs over the 52 comparisons of
 each model and is reported next to the raw intervals.
 
 ## 4. Results
@@ -269,8 +269,10 @@ The open models are
 [hf-audio/omniasr-llm-7b-v2](https://huggingface.co/hf-audio/omniasr-llm-7b-v2),
 [openai/whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo),
 [erayyapagci/balbal-v2-manas](https://huggingface.co/erayyapagci/balbal-v2-manas),
-[BuzzASR/turkish](https://huggingface.co/BuzzASR/turkish) and
-[turkmedstt/whisper-large-v3-turkish-general](https://huggingface.co/turkmedstt/whisper-large-v3-turkish-general).
+[BuzzASR/turkish](https://huggingface.co/BuzzASR/turkish),
+[turkmedstt/whisper-large-v3-turkish-general](https://huggingface.co/turkmedstt/whisper-large-v3-turkish-general) and the
+TR community 128 and 64 streaming models of [Banafo/Kroko-ASR](https://huggingface.co/Banafo/Kroko-ASR), which we
+added on 16 December, after they joined TurkASR-Bench and before we decoded them.
 whisper-large-v3 appears twice: once decoded with CTranslate2 like our models, and once through Transformers.
 
 ### What the pre-registration asked, and what happened
@@ -278,13 +280,13 @@ whisper-large-v3 appears twice: once decoded with CTranslate2 like our models, a
 The protocol set three claims in advance, before we had a single sealed score. None of them held, and all three are reported below.
 
 1. **Lower WER than every open model we measured, on all four sets.** Not met. MediaSpeech is where Kashgari is weakest:
-   five open models are ahead of it, and three tie with it. On Common Voice, balbal-v2-manas ties it (0.22 [−0.28, 0.73]).
+   six open models are ahead of it, and three tie with it. On Common Voice, balbal-v2-manas ties it (0.22 [−0.28, 0.73]).
 2. **The same against the APIs whose terms allow benchmarking.** Not met. Gemini ties Kashgari on FLEURS, and on
    Common Voice both Speechmatics (−0.13 [−0.71, 0.44]) and Gemini (−0.50 [−1.15, 0.16]) tie it.
 3. **Kashgari below 3.1% WER on FLEURS.** Not met. It scored 4.53%.
 
 So this report makes no claim that either model is the most accurate Turkish system. What holds is narrower:
-Kashgari passes 32 of its 44 comparisons and Bitig 31 of 44, after Holm's correction. The full list of wins, ties
+Kashgari passes 39 of its 52 comparisons and Bitig 38 of 52, after Holm's correction. The full list of wins, ties
 and losses is in `results/sealed_v4.json`.
 
 ### Outside boards
@@ -299,6 +301,8 @@ Two public boards ran the models themselves, so the numbers below come from them
 On TurkASR-Bench, the top five sit within 0.33 points of each other. The board's own paired bootstrap cannot tell any
 two neighbours it tested among them apart, and it has not yet tested the two Kroko models added on 11 December, so we do not read those ranks as a win. On COSMOS, Kashgari is the first open model by 0.09 points,
 and the seven systems ahead of it are closed. Snapshots of both boards are in `results/boards/`.
+
+Since the board has not compared the Kroko models yet, we ran both of them on our four sealed sets ourselves, decoded as their own example does, and added them to the comparisons above. Both of our models make fewer errors than both Kroko models on FLEURS, Common Voice and parliament. On MediaSpeech, Kroko 64 is ahead of Kashgari by 1.20 points [0.40, 2.06] and ties Bitig at 0.08 [−0.55, 0.78]. Kroko 128 writes nothing for any of the 716 Common Voice clips of 2 seconds or less. We did not plan this check in advance, but on the 1,284 longer clips its WER is still 25.84 against 5.58 for Kashgari (`results/kroko_cv17_length_view.json`).
 
 ### Errors by type
 
@@ -412,8 +416,7 @@ The main points:
   on Common Voice and parliament, and ties on broadcast media.
 * Bitig, the Apache 2.0 model, is ahead of whisper-large-v3 on FLEURS, Common Voice and broadcast media, and ties on
   parliament.
-* None of the three pre-registered claims was met, so we claim no first place. Kashgari passes 32 and Bitig 31 of
-  44 comparisons after Holm's correction.
+* None of the three pre-registered claims was met, so we claim no first place. Kashgari passes 39 and Bitig 38 of 52 comparisons after Holm's correction.
 * Where Kashgari is ahead, most of its gain is fewer wrong words, fewer insertions and fewer suffix errors. Its main
   weakness is split suffixes on broadcast audio.
 

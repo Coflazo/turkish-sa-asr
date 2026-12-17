@@ -61,11 +61,17 @@ python scripts/score_sealed.py --refs refs --speakers <file> --check   # exits 1
 | Kashgari minus Bitig, Common Voice | −0.70 [−1.09, −0.32] | sets.cv17_tr_test.kashgari_minus_bitig |
 | Kashgari minus Bitig, Parliament | −2.88 [−3.17, −2.55] | sets.worldspeech_tr_heldout.kashgari_minus_bitig |
 | Kashgari minus Bitig, MediaSpeech | 1.12 [0.27, 1.99] | sets.mediaspeech_tr.kashgari_minus_bitig |
-| Comparisons that pass after Holm, Kashgari | 32 of 44 | verdicts."Kashgari Large 1.0".passed_after_holm |
-| Comparisons that pass after Holm, Bitig | 31 of 44 | verdicts."Bitig Large 1.0".passed_after_holm |
+| Comparisons that pass after Holm, Kashgari | 39 of 52 | verdicts."Kashgari Large 1.0".passed_after_holm |
+| Comparisons that pass after Holm, Bitig | 38 of 52 | verdicts."Bitig Large 1.0".passed_after_holm |
 | Kashgari against Gemini 3.5 Transcribe, FLEURS, a tie | 0.22 [−0.29, 0.71] | comparisons, FLEURS, Gemini row |
 | Kashgari against the systems it ties on Common Voice | Speechmatics −0.13 [−0.71, 0.44], balbal-v2-manas 0.22 [−0.28, 0.73], Gemini −0.50 [−1.15, 0.16] | comparisons, cv17_tr_test |
 | No pre registered claim was met | T1, T2 and T3 all false | verdicts, and `docs/protocol.md` |
+| Open models ahead of Kashgari on MediaSpeech, and ties | 6 ahead, 3 tie | comparisons, mediaspeech_tr, both block intervals above zero for ahead |
+| Both models against both Kroko models on FLEURS, Common Voice and parliament | every interval wholly below zero, all pass after Holm | comparisons, the two Banafo/Kroko-ASR rows |
+| Kashgari minus Kroko 64, MediaSpeech | 1.20 [0.40, 2.06] | comparisons, mediaspeech_tr, Kroko-TR-Community-64 row |
+| Bitig minus Kroko 64, MediaSpeech, a tie | 0.08 [−0.55, 0.78] | same, Bitig |
+| Kroko 128 gives no text on Common Voice clips of 2 s or less | 716 of 716, WER 100.0 | `results/kroko_cv17_length_view.json` 2.0s_or_less |
+| Common Voice clips over 2 s, Kroko 128 against Kashgari (not pre registered) | 25.84 against 5.58 on 1,284 clips | same, over_2.0s |
 
 ## Errors by type
 

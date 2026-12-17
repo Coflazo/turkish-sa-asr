@@ -57,6 +57,8 @@ RIVALS = {
     "openai/whisper-large-v3": "openai/whisper-large-v3 (Transformers)",
     "Speechmatics (batch API, enhanced)": "Speechmatics batch API (enhanced)",
     "Google gemini-3.5-transcribe (free tier, joined requests)": "Gemini 3.5 Transcribe (28 joined requests)",
+    "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": "Banafo/Kroko-ASR, TR community 128",
+    "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": "Banafo/Kroko-ASR, TR community 64",
 }
 
 

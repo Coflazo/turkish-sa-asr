@@ -19,6 +19,104 @@
    },
    "comparisons": {
     "Kashgari Large 1.0": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": {
+      "utterances": 743,
+      "tr-norm-v1": {
+       "block": {
+        "units": 329,
+        "resamples": 10000,
+        "diff": -4.19,
+        "ci95": [
+         -4.92,
+         -3.52
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 743,
+        "resamples": 10000,
+        "diff": -4.19,
+        "ci95": [
+         -4.78,
+         -3.64
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 329,
+        "resamples": 10000,
+        "diff": -4.23,
+        "ci95": [
+         -4.95,
+         -3.56
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 743,
+        "resamples": 10000,
+        "diff": -4.23,
+        "ci95": [
+         -4.81,
+         -3.68
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": {
+      "utterances": 743,
+      "tr-norm-v1": {
+       "block": {
+        "units": 329,
+        "resamples": 10000,
+        "diff": -2.79,
+        "ci95": [
+         -3.43,
+         -2.18
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 743,
+        "resamples": 10000,
+        "diff": -2.79,
+        "ci95": [
+         -3.29,
+         -2.32
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 329,
+        "resamples": 10000,
+        "diff": -2.83,
+        "ci95": [
+         -3.46,
+         -2.23
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 743,
+        "resamples": 10000,
+        "diff": -2.83,
+        "ci95": [
+         -3.33,
+         -2.36
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
      "BuzzASR/turkish": {
       "utterances": 743,
       "tr-norm-v1": {
@@ -589,6 +687,104 @@
      }
     },
     "Bitig Large 1.0": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": {
+      "utterances": 743,
+      "tr-norm-v1": {
+       "block": {
+        "units": 329,
+        "resamples": 10000,
+        "diff": -4.03,
+        "ci95": [
+         -4.81,
+         -3.3
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 743,
+        "resamples": 10000,
+        "diff": -4.03,
+        "ci95": [
+         -4.65,
+         -3.44
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 329,
+        "resamples": 10000,
+        "diff": -4.09,
+        "ci95": [
+         -4.86,
+         -3.36
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 743,
+        "resamples": 10000,
+        "diff": -4.09,
+        "ci95": [
+         -4.69,
+         -3.5
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": {
+      "utterances": 743,
+      "tr-norm-v1": {
+       "block": {
+        "units": 329,
+        "resamples": 10000,
+        "diff": -2.63,
+        "ci95": [
+         -3.34,
+         -1.95
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 743,
+        "resamples": 10000,
+        "diff": -2.63,
+        "ci95": [
+         -3.17,
+         -2.11
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 329,
+        "resamples": 10000,
+        "diff": -2.68,
+        "ci95": [
+         -3.39,
+         -2.02
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 743,
+        "resamples": 10000,
+        "diff": -2.68,
+        "ci95": [
+         -3.21,
+         -2.17
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
      "BuzzASR/turkish": {
       "utterances": 743,
       "tr-norm-v1": {
@@ -1225,6 +1421,104 @@
    },
    "comparisons": {
     "Kashgari Large 1.0": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": {
+      "utterances": 2000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 874,
+        "resamples": 10000,
+        "diff": -35.36,
+        "ci95": [
+         -37.15,
+         -33.58
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 2000,
+        "resamples": 10000,
+        "diff": -35.36,
+        "ci95": [
+         -36.88,
+         -33.89
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 874,
+        "resamples": 10000,
+        "diff": -35.37,
+        "ci95": [
+         -37.16,
+         -33.59
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 2000,
+        "resamples": 10000,
+        "diff": -35.37,
+        "ci95": [
+         -36.89,
+         -33.91
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": {
+      "utterances": 2000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 874,
+        "resamples": 10000,
+        "diff": -14.59,
+        "ci95": [
+         -15.52,
+         -13.67
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 2000,
+        "resamples": 10000,
+        "diff": -14.59,
+        "ci95": [
+         -15.43,
+         -13.78
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 874,
+        "resamples": 10000,
+        "diff": -14.59,
+        "ci95": [
+         -15.52,
+         -13.68
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 2000,
+        "resamples": 10000,
+        "diff": -14.59,
+        "ci95": [
+         -15.44,
+         -13.79
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
      "BuzzASR/turkish": {
       "utterances": 2000,
       "tr-norm-v1": {
@@ -1795,6 +2089,104 @@
      }
     },
     "Bitig Large 1.0": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": {
+      "utterances": 2000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 874,
+        "resamples": 10000,
+        "diff": -34.65,
+        "ci95": [
+         -36.43,
+         -32.92
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 2000,
+        "resamples": 10000,
+        "diff": -34.65,
+        "ci95": [
+         -36.18,
+         -33.18
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 874,
+        "resamples": 10000,
+        "diff": -34.65,
+        "ci95": [
+         -36.43,
+         -32.92
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 2000,
+        "resamples": 10000,
+        "diff": -34.65,
+        "ci95": [
+         -36.18,
+         -33.18
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": {
+      "utterances": 2000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 874,
+        "resamples": 10000,
+        "diff": -13.88,
+        "ci95": [
+         -14.77,
+         -13.0
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 2000,
+        "resamples": 10000,
+        "diff": -13.88,
+        "ci95": [
+         -14.7,
+         -13.08
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 874,
+        "resamples": 10000,
+        "diff": -13.88,
+        "ci95": [
+         -14.77,
+         -13.0
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 2000,
+        "resamples": 10000,
+        "diff": -13.88,
+        "ci95": [
+         -14.7,
+         -13.08
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
      "BuzzASR/turkish": {
       "utterances": 2000,
       "tr-norm-v1": {
@@ -2431,6 +2823,104 @@
    },
    "comparisons": {
     "Kashgari Large 1.0": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": {
+      "utterances": 1000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 10,
+        "resamples": 10000,
+        "diff": -8.09,
+        "ci95": [
+         -8.78,
+         -7.27
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -8.09,
+        "ci95": [
+         -8.64,
+         -7.55
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 10,
+        "resamples": 10000,
+        "diff": -8.11,
+        "ci95": [
+         -8.77,
+         -7.3
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -8.11,
+        "ci95": [
+         -8.66,
+         -7.56
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": {
+      "utterances": 1000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 10,
+        "resamples": 10000,
+        "diff": -5.09,
+        "ci95": [
+         -5.68,
+         -4.51
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -5.09,
+        "ci95": [
+         -5.57,
+         -4.59
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 10,
+        "resamples": 10000,
+        "diff": -5.1,
+        "ci95": [
+         -5.68,
+         -4.54
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -5.1,
+        "ci95": [
+         -5.58,
+         -4.6
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
      "BuzzASR/turkish": {
       "utterances": 1000,
       "tr-norm-v1": {
@@ -2923,6 +3413,104 @@
      }
     },
     "Bitig Large 1.0": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": {
+      "utterances": 1000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 10,
+        "resamples": 10000,
+        "diff": -5.22,
+        "ci95": [
+         -5.85,
+         -4.59
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -5.22,
+        "ci95": [
+         -5.68,
+         -4.75
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 10,
+        "resamples": 10000,
+        "diff": -5.31,
+        "ci95": [
+         -5.99,
+         -4.66
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -5.31,
+        "ci95": [
+         -5.77,
+         -4.84
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": {
+      "utterances": 1000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 10,
+        "resamples": 10000,
+        "diff": -2.21,
+        "ci95": [
+         -2.75,
+         -1.79
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -2.21,
+        "ci95": [
+         -2.59,
+         -1.84
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 10,
+        "resamples": 10000,
+        "diff": -2.31,
+        "ci95": [
+         -2.89,
+         -1.86
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -2.31,
+        "ci95": [
+         -2.68,
+         -1.93
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
      "BuzzASR/turkish": {
       "utterances": 1000,
       "tr-norm-v1": {
@@ -3481,6 +4069,104 @@
    },
    "comparisons": {
     "Kashgari Large 1.0": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": {
+      "utterances": 1000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 140,
+        "resamples": 10000,
+        "diff": -5.03,
+        "ci95": [
+         -5.79,
+         -4.18
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -5.03,
+        "ci95": [
+         -5.68,
+         -4.36
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 140,
+        "resamples": 10000,
+        "diff": -5.04,
+        "ci95": [
+         -5.8,
+         -4.2
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -5.04,
+        "ci95": [
+         -5.69,
+         -4.37
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": {
+      "utterances": 1000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 140,
+        "resamples": 10000,
+        "diff": 1.2,
+        "ci95": [
+         0.4,
+         2.06
+        ],
+        "p": 0.0043999999999999595
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": 1.2,
+        "ci95": [
+         0.64,
+         1.8
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 140,
+        "resamples": 10000,
+        "diff": 1.19,
+        "ci95": [
+         0.39,
+         2.05
+        ],
+        "p": 0.004999999999999893
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": 1.19,
+        "ci95": [
+         0.63,
+         1.78
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": false,
+      "p": 0.004999999999999893
+     },
      "BuzzASR/turkish": {
       "utterances": 1000,
       "tr-norm-v1": {
@@ -3973,6 +4659,104 @@
      }
     },
     "Bitig Large 1.0": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": {
+      "utterances": 1000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 140,
+        "resamples": 10000,
+        "diff": -6.15,
+        "ci95": [
+         -6.83,
+         -5.39
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -6.15,
+        "ci95": [
+         -6.76,
+         -5.52
+        ],
+        "p": 0.0001
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 140,
+        "resamples": 10000,
+        "diff": -6.19,
+        "ci95": [
+         -6.87,
+         -5.44
+        ],
+        "p": 0.0001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": -6.19,
+        "ci95": [
+         -6.8,
+         -5.56
+        ],
+        "p": 0.0001
+       }
+      },
+      "passes": true,
+      "p": 0.0001
+     },
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": {
+      "utterances": 1000,
+      "tr-norm-v1": {
+       "block": {
+        "units": 140,
+        "resamples": 10000,
+        "diff": 0.08,
+        "ci95": [
+         -0.55,
+         0.78
+        ],
+        "p": 0.8266
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": 0.08,
+        "ci95": [
+         -0.43,
+         0.62
+        ],
+        "p": 0.8029999999999999
+       }
+      },
+      "tr-norm-v2": {
+       "block": {
+        "units": 140,
+        "resamples": 10000,
+        "diff": 0.04,
+        "ci95": [
+         -0.59,
+         0.73
+        ],
+        "p": 0.9148000000000001
+       },
+       "utterance": {
+        "units": 1000,
+        "resamples": 10000,
+        "diff": 0.04,
+        "ci95": [
+         -0.48,
+         0.58
+        ],
+        "p": 0.9221999999999999
+       }
+      },
+      "passes": false,
+      "p": 0.9148000000000001
+     },
      "BuzzASR/turkish": {
       "utterances": 1000,
       "tr-norm-v1": {
@@ -4543,6 +5327,7 @@
     ],
     "worldspeech_tr_heldout": [],
     "mediaspeech_tr": [
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001",
      "BuzzASR/turkish",
      "erayyapagci/balbal-v2-manas",
      "facebook/seamless-m4t-v2-large",
@@ -4553,8 +5338,10 @@
      "whisper-large-v3 (sealed run)"
     ]
    },
-   "holm_family": 44,
+   "holm_family": 52,
    "passed_after_holm": [
+    "cv17_tr_test / Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001",
+    "cv17_tr_test / Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001",
     "cv17_tr_test / BuzzASR/turkish",
     "cv17_tr_test / Qwen/Qwen3-ASR-1.7B-hf",
     "cv17_tr_test / facebook/seamless-m4t-v2-large",
@@ -4564,6 +5351,8 @@
     "cv17_tr_test / openai/whisper-large-v3-turbo",
     "cv17_tr_test / turkmedstt/whisper-large-v3-turkish-general",
     "cv17_tr_test / whisper-large-v3 (sealed run)",
+    "fleurs_tr_test / Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001",
+    "fleurs_tr_test / Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001",
     "fleurs_tr_test / BuzzASR/turkish",
     "fleurs_tr_test / Qwen/Qwen3-ASR-1.7B-hf",
     "fleurs_tr_test / Speechmatics (batch API, enhanced)",
@@ -4575,8 +5364,11 @@
     "fleurs_tr_test / openai/whisper-large-v3-turbo",
     "fleurs_tr_test / turkmedstt/whisper-large-v3-turkish-general",
     "fleurs_tr_test / whisper-large-v3 (sealed run)",
+    "mediaspeech_tr / Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001",
     "mediaspeech_tr / Qwen/Qwen3-ASR-1.7B-hf",
     "mediaspeech_tr / nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "worldspeech_tr_heldout / Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001",
+    "worldspeech_tr_heldout / Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001",
     "worldspeech_tr_heldout / BuzzASR/turkish",
     "worldspeech_tr_heldout / Qwen/Qwen3-ASR-1.7B-hf",
     "worldspeech_tr_heldout / erayyapagci/balbal-v2-manas",
@@ -4628,6 +5420,7 @@
      "whisper-large-v3 (sealed run)"
     ],
     "mediaspeech_tr": [
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001",
      "BuzzASR/turkish",
      "erayyapagci/balbal-v2-manas",
      "facebook/seamless-m4t-v2-large",
@@ -4635,8 +5428,10 @@
      "turkmedstt/whisper-large-v3-turkish-general"
     ]
    },
-   "holm_family": 44,
+   "holm_family": 52,
    "passed_after_holm": [
+    "cv17_tr_test / Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001",
+    "cv17_tr_test / Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001",
     "cv17_tr_test / BuzzASR/turkish",
     "cv17_tr_test / Qwen/Qwen3-ASR-1.7B-hf",
     "cv17_tr_test / facebook/seamless-m4t-v2-large",
@@ -4645,6 +5440,8 @@
     "cv17_tr_test / openai/whisper-large-v3",
     "cv17_tr_test / openai/whisper-large-v3-turbo",
     "cv17_tr_test / whisper-large-v3 (sealed run)",
+    "fleurs_tr_test / Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001",
+    "fleurs_tr_test / Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001",
     "fleurs_tr_test / BuzzASR/turkish",
     "fleurs_tr_test / Qwen/Qwen3-ASR-1.7B-hf",
     "fleurs_tr_test / Speechmatics (batch API, enhanced)",
@@ -4656,11 +5453,14 @@
     "fleurs_tr_test / openai/whisper-large-v3-turbo",
     "fleurs_tr_test / turkmedstt/whisper-large-v3-turkish-general",
     "fleurs_tr_test / whisper-large-v3 (sealed run)",
+    "mediaspeech_tr / Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001",
     "mediaspeech_tr / Qwen/Qwen3-ASR-1.7B-hf",
     "mediaspeech_tr / nvidia/nemotron-3.5-asr-streaming-0.6b",
     "mediaspeech_tr / openai/whisper-large-v3",
     "mediaspeech_tr / openai/whisper-large-v3-turbo",
     "mediaspeech_tr / whisper-large-v3 (sealed run)",
+    "worldspeech_tr_heldout / Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001",
+    "worldspeech_tr_heldout / Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001",
     "worldspeech_tr_heldout / Qwen/Qwen3-ASR-1.7B-hf",
     "worldspeech_tr_heldout / erayyapagci/balbal-v2-manas",
     "worldspeech_tr_heldout / facebook/seamless-m4t-v2-large",
@@ -4671,6 +5471,8 @@
    ],
    "bitig_bar": {
     "fleurs_tr_test": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": true,
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": true,
      "BuzzASR/turkish": true,
      "Qwen/Qwen3-ASR-1.7B-hf": true,
      "Speechmatics (batch API, enhanced)": true,
@@ -4685,6 +5487,8 @@
      "Google gemini-3.5-transcribe (free tier, joined requests)": false
     },
     "cv17_tr_test": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": true,
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": true,
      "BuzzASR/turkish": true,
      "Qwen/Qwen3-ASR-1.7B-hf": true,
      "Speechmatics (batch API, enhanced)": false,
@@ -4699,6 +5503,8 @@
      "Google gemini-3.5-transcribe (free tier, joined requests)": false
     },
     "worldspeech_tr_heldout": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": true,
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": true,
      "BuzzASR/turkish": false,
      "Qwen/Qwen3-ASR-1.7B-hf": true,
      "erayyapagci/balbal-v2-manas": true,
@@ -4711,6 +5517,8 @@
      "whisper-large-v3 (sealed run)": false
     },
     "mediaspeech_tr": {
+     "Banafo/Kroko-ASR:Kroko-TR-Community-128-L-Streaming-001": true,
+     "Banafo/Kroko-ASR:Kroko-TR-Community-64-L-Streaming-001": false,
      "BuzzASR/turkish": false,
      "Qwen/Qwen3-ASR-1.7B-hf": true,
      "erayyapagci/balbal-v2-manas": false,

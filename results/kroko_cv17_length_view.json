@@ -1,0 +1,35 @@
+{
+ "set": "cv17_tr_test",
+ "rule": "post hoc, not pre-registered: the registered figures are in results/sealed_v4.json",
+ "why": "Kroko-TR-Community-128 returns no text on every clip of 2.0 s or less under the R1b decode (tail padding 0.66 s)",
+ "all": {
+  "utterances": 2000,
+  "wer_tr_norm_v1": {
+   "Kroko-TR-Community-128-L-Streaming-001": 40.75,
+   "Kroko-TR-Community-64-L-Streaming-001": 19.97,
+   "kashgari-large-v1.0": 5.39,
+   "bitig-large-v1.0": 6.09,
+   "whisper-large-v3": 7.9
+  }
+ },
+ "over_2.0s": {
+  "utterances": 1284,
+  "wer_tr_norm_v1": {
+   "Kroko-TR-Community-128-L-Streaming-001": 25.84,
+   "Kroko-TR-Community-64-L-Streaming-001": 16.51,
+   "kashgari-large-v1.0": 5.58,
+   "bitig-large-v1.0": 6.28,
+   "whisper-large-v3": 7.75
+  }
+ },
+ "2.0s_or_less": {
+  "utterances": 716,
+  "wer_tr_norm_v1": {
+   "Kroko-TR-Community-128-L-Streaming-001": 100.0,
+   "Kroko-TR-Community-64-L-Streaming-001": 33.76,
+   "kashgari-large-v1.0": 4.61,
+   "bitig-large-v1.0": 5.34,
+   "whisper-large-v3": 8.49
+  }
+ }
+}
