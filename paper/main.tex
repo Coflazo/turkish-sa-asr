@@ -440,7 +440,7 @@ Every comparison is the difference in WER between two systems on the same uttera
 \begin{equation}
 \Delta = \WER_{\text{ours}} - \WER_{\text{theirs}}.
 \end{equation}
-A negative $\Delta$ means fewer errors for our model. How sure can we be of a difference like $-1.53$? The test of
+A negative $\Delta$ means fewer errors for our model. But is a difference like $-1.53$ real, or could the sentences that happened to be in the test set produce it? The test of
 \citet{gillick1989} assumes independent segments, and our test sets break that assumption, as
 Figure~\ref{fig:anatomy} shows: FLEURS repeats sentences, Common Voice has many clips per speaker, and parliament
 clips come from long sittings. Treating related clips as independent makes an interval too narrow.
@@ -600,8 +600,8 @@ Over all four sets, Kashgari passes 39 of its 52 comparisons and Bitig 38 of 52,
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.78\linewidth]{figures/lines.pdf}
-\caption{\textbf{What the research line adds.} The difference in WER, Kashgari minus Bitig, on each of the four sealed sets, with its
-95\% block interval under both normalizers. Left of zero, Kashgari makes fewer errors.}
+\caption{\textbf{What the research line adds.} Kashgari minus Bitig in WER on each of the four sealed sets, with the 95\% block
+interval under tr-norm-v1 and under tr-norm-v2. Left of zero, Kashgari makes fewer errors.}
 \label{fig:lines}
 \end{figure}
 
@@ -632,7 +632,7 @@ TurkASR-Bench the top five sit within 0.33 points of each other. The board's own
 neighbours it tested among them apart, and it has not yet tested the two Kroko models added on 11 December, so we do not read those ranks as a win. On COSMOS, Kashgari is the first open model by 0.09 points,
 and the seven systems ahead of it are closed.
 
-Since the board has not compared the Kroko models yet, we ran both of them on our four sealed sets ourselves, decoded as their own example does, and added them to the comparisons above. Both of our models make fewer errors than both Kroko models on FLEURS, Common Voice and parliament. On MediaSpeech, Kroko 64 is ahead of Kashgari by 1.20 points (0.40 to 2.06) and ties Bitig at 0.08 ($-0.55$ to 0.78). Kroko 128 writes nothing for any of the 716 Common Voice clips of 2 seconds or less. We did not plan this check in advance, but on the 1,284 longer clips its WER is still 25.84 against 5.58 for Kashgari.
+Since the board has not compared the Kroko models yet, we ran both of them on our four sealed sets ourselves, decoded as their own example does, and added them to the comparisons above. Both of our models make fewer errors than both Kroko models on FLEURS, Common Voice and parliament. On MediaSpeech the order changes. Kroko 64 makes 1.20 points fewer errors than Kashgari there, with an interval of 0.40 to 2.06, while its difference to Bitig, 0.08 with an interval from $-0.55$ to 0.78, is a tie. Kroko 128 writes nothing for any of the 716 Common Voice clips of 2 seconds or less. We did not plan this check in advance, but on the 1,284 longer clips its WER is still 25.84 against 5.58 for Kashgari.
 
 \begin{table}[t]
 \centering
@@ -707,9 +707,9 @@ joins Kashgari and whisper-large-v3. Appendix Table~\ref{tab:sessions} lists the
 
 Section~\ref{sec:blocks} left the parliament interval in doubt, because it rests on 10 sessions.
 Figure~\ref{fig:sessions} looks at them one by one. Kashgari has a lower WER than whisper-large-v3 in all 10
-sessions, with relative reductions between 14\% and 42\%. If each session were a fair coin, 10 of 10 in one direction
-would happen with a probability of $2 \times 2^{-10} \approx 0.002$, so the parliament result for Kashgari does not
-depend on the bootstrap. Bitig is lower than whisper-large-v3 in 6 of the 10 sessions and higher in the other 4,
+sessions, with relative reductions between 14\% and 42\%. A sign test makes the same point without the bootstrap: if each session
+were a fair coin, 10 of 10 falling in one direction would have a probability of $2 \times 2^{-10} \approx 0.002$, so
+the parliament result for Kashgari does not hang on the block interval. Bitig is lower than whisper-large-v3 in 6 of the 10 sessions and higher in the other 4,
 which agrees with its tie. One session stands apart: session 7 has only 7 utterances, and every system has a WER
 between 53\% and 62\% on it.
 
@@ -904,9 +904,9 @@ test set. None of the three pre-registered claims was met, so we claim no first 
 
 What public data could not do is just as clear. Broadcast audio and phone calls remain hard, Kashgari splits
 suffixes off words on broadcast audio, and the commercial model trails the research model by 2.88 points on
-parliament speech. The speech that would close these gaps is either not public or not cleared for open use. Turkish
-speech recognition can be built from the scarce data that exists today, but its next steps, for research and for
-the Turkish speech community, depend on more Turkish speech being released under open licences.
+parliament speech. The speech that would close these gaps is either not public or not cleared for open use. Scarce
+public data was enough to build Kashgari and Bitig, but the next steps for Turkish speech recognition, in research
+and in the wider Turkish speech community, depend on more Turkish speech being released under open licences.
 
 \section*{Acknowledgments}
 Kaggle's free GPU and TPU notebooks carried all training and evaluation. Thanks to Doruk Dumlu for measuring how the

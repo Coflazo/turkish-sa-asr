@@ -4,27 +4,27 @@
 <text x="20.0" y="26.0" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">Training data</text>
 <text x="275.0" y="26.0" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">Fine tuning</text>
 <text x="530.0" y="26.0" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">Evaluation</text>
-<rect x="20" y="50" width="210" height="64" rx="8" fill="#eff1f3" stroke="#c2c2c2"/>
+<rect x="20" y="50" width="210" height="64" rx="8" fill="#ebeced" stroke="#c2c2c2"/>
 <text x="125.0" y="78.2" font-size="12" fill="#1f2328" text-anchor="middle">Speech with licences</text>
 <text x="125.0" y="94.2" font-size="12" fill="#59636e" text-anchor="middle">that allow commercial use</text>
-<rect x="20" y="150" width="210" height="64" rx="8" fill="#eff1f3" stroke="#c2c2c2"/>
+<rect x="20" y="150" width="210" height="64" rx="8" fill="#ebeced" stroke="#c2c2c2"/>
 <text x="125.0" y="178.2" font-size="12" fill="#1f2328" text-anchor="middle">Speech not cleared</text>
 <text x="125.0" y="194.2" font-size="12" fill="#59636e" text-anchor="middle">for commercial use</text>
-<rect x="275" y="100" width="210" height="44" rx="8" fill="#eff1f3" stroke="#c2c2c2"/>
+<rect x="275" y="100" width="210" height="44" rx="8" fill="#ebeced" stroke="#c2c2c2"/>
 <text x="380.0" y="126.2" font-size="12" fill="#1f2328" text-anchor="middle">openai/whisper-large-v3</text>
-<rect x="275" y="30" width="210" height="50" rx="8" fill="#fdeadf" stroke="#c2c2c2"/>
+<rect x="275" y="30" width="210" height="50" rx="8" fill="#f5eaea" stroke="#c2c2c2"/>
 <text x="380.0" y="51.2" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600">Bitig Large 1.0</text>
 <text x="380.0" y="67.2" font-size="12" fill="#59636e" text-anchor="middle">Apache 2.0</text>
-<rect x="275" y="164" width="210" height="50" rx="8" fill="#e3eefc" stroke="#c2c2c2"/>
+<rect x="275" y="164" width="210" height="50" rx="8" fill="#e0f6f3" stroke="#c2c2c2"/>
 <text x="380.0" y="185.2" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600">Kashgari Large 1.0</text>
 <text x="380.0" y="201.2" font-size="12" fill="#59636e" text-anchor="middle">research licence</text>
-<rect x="530" y="30" width="210" height="50" rx="8" fill="#eff1f3" stroke="#c2c2c2"/>
+<rect x="530" y="30" width="210" height="50" rx="8" fill="#ebeced" stroke="#c2c2c2"/>
 <text x="635.0" y="51.2" font-size="12" fill="#1f2328" text-anchor="middle">tr-norm-v1 normalizer</text>
 <text x="635.0" y="67.2" font-size="12" fill="#59636e" text-anchor="middle">same text rules for every system</text>
-<rect x="530" y="100" width="210" height="50" rx="8" fill="#eff1f3" stroke="#c2c2c2"/>
+<rect x="530" y="100" width="210" height="50" rx="8" fill="#ebeced" stroke="#c2c2c2"/>
 <text x="635.0" y="121.2" font-size="12" fill="#1f2328" text-anchor="middle">4 sealed test sets</text>
 <text x="635.0" y="137.2" font-size="12" fill="#59636e" text-anchor="middle">scored once per frozen model</text>
-<rect x="530" y="170" width="210" height="50" rx="8" fill="#eff1f3" stroke="#c2c2c2"/>
+<rect x="530" y="170" width="210" height="50" rx="8" fill="#ebeced" stroke="#c2c2c2"/>
 <text x="635.0" y="191.2" font-size="12" fill="#1f2328" text-anchor="middle">Paired block bootstrap</text>
 <text x="635.0" y="207.2" font-size="12" fill="#59636e" text-anchor="middle">95% intervals, protocol fixed first</text>
 <path d="M230,82 C252.5,82 252.5,55 269,55" fill="none" stroke="#59636e" stroke-width="1.5"/><path d="M268,51 L275,55 L268,59 z" fill="#59636e"/>

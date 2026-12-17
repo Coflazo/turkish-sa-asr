@@ -52,9 +52,10 @@ SYSTEMS = ("whisper-large-v3", "kashgari-large-v1.0", "bitig-large-v1.0")
 LABEL = {"whisper-large-v3": "whisper-large-v3", "kashgari-large-v1.0": "Kashgari", "bitig-large-v1.0": "Bitig"}
 SEALED_NAME = {"kashgari-large-v1.0": "Kashgari Large 1.0", "bitig-large-v1.0": "Bitig Large 1.0"}
 OURS = ("kashgari-large-v1.0", "bitig-large-v1.0")
-# The two model hues pass the dataviz palette checks; the baseline is a neutral gray on purpose, and every system
-# also has its own marker so print and color vision deficiency never rely on hue alone.
-COLOR = {"whisper-large-v3": "#6e7781", "kashgari-large-v1.0": "#257de0", "bitig-large-v1.0": "#f47230"}
+# Colors come from Sanzo Wada's Dictionary of Color Combinations: Sea Green, a Turkic turquoise, for Kashgari, Ochre
+# Red, the terracotta of the Antioch mosaics, for Bitig, and his Slate Color for the baseline. Every system also has
+# its own marker, so print and color vision deficiency never rely on hue alone.
+COLOR = {"whisper-large-v3": "#34454c", "kashgari-large-v1.0": "#00b49b", "bitig-large-v1.0": "#ab544d"}
 MARKER = {"whisper-large-v3": "o", "kashgari-large-v1.0": "s", "bitig-large-v1.0": "^"}
 INK, MUTED, GRID, TINT = "#1f2328", "#59636e", "#e7e7e7", "#d8dce0"
 WIDE, NARROW = 5.5, 4.25  # inches: the text width of the paper and a narrower single figure
