@@ -15,34 +15,36 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/figures"
 FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif'
 
-# Blue and orange pass the dataviz palette checks in both modes. whisper-large-v3 is the baseline, so it takes a
-# neutral gray that recedes instead of a third hue.
+# Colors come from Sanzo Wada's Dictionary of Color Combinations (mattdesl/dictionary-of-colour-combinations).
+# Kashgari is Sea Green, a Turkic turquoise. Bitig is Ochre Red, the terracotta of the Antioch mosaics in Hatay, which
+# Wada's combination 283 pairs with a turquoise. The turquoise has only 2.6:1 contrast on white, which is why every
+# mark keeps a visible label. The baseline, whisper-large-v3, takes a Wada gray (Slate Color, Neutral Gray) and no hue.
 THEMES = {
     "light": {
-        "kashgari": "#257de0",
-        "bitig": "#f47230",
-        "base": "#6e7781",
+        "kashgari": "#00b49b",
+        "bitig": "#ab544d",
+        "base": "#34454c",
         "ink": "#1f2328",
         "muted": "#59636e",
         "grid": "#e7e7e7",
         "axis": "#c2c2c2",
         "page": "#ffffff",
-        "tint_kashgari": "#e3eefc",
-        "tint_bitig": "#fdeadf",
-        "tint_base": "#eff1f3",
+        "tint_kashgari": "#e0f6f3",
+        "tint_bitig": "#f5eaea",
+        "tint_base": "#ebeced",
     },
     "dark": {
-        "kashgari": "#338ced",
-        "bitig": "#e76624",
-        "base": "#7d8590",
+        "kashgari": "#00b49b",
+        "bitig": "#ab544d",
+        "base": "#b6bfc1",
         "ink": "#f0f6fc",
         "muted": "#9198a1",
         "grid": "#262c36",
         "axis": "#3d444d",
         "page": "#0d1117",
-        "tint_kashgari": "#13253d",
-        "tint_bitig": "#33200f",
-        "tint_base": "#1c2128",
+        "tint_kashgari": "#0a3534",
+        "tint_bitig": "#302023",
+        "tint_base": "#21262b",
     },
 }
 OURS = {"kashgari": "Kashgari Large 1.0", "bitig": "Bitig Large 1.0"}
