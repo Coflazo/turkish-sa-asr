@@ -71,7 +71,7 @@ research. To score them fairly we define a Turkish text normalizer, which lowers
 whisper-large-v3 by a further 0.43 to 5.78 points after a generic normalizer, and we test every difference with a
 paired block bootstrap on four sealed test sets. Against whisper-large-v3 decoded the same way, Kashgari's WER is 25
 to 32\% lower on read and parliament speech, 4.53\% against 6.05\% on FLEURS, and Bitig's is 9 to 23\% lower on read
-speech and broadcast media. Of 44 comparisons per model, Kashgari passes 32 and Bitig 31 after Holm's correction,
+speech and broadcast media. Of 52 comparisons per model, Kashgari passes 39 and Bitig 38 after Holm's correction,
 and neither commercial API we measured is significantly better than either model on read speech. None of our three
 pre-registered claims was met. The errors that remain lie in broadcast and telephone audio, and the commercial model
 trails the research model by 2.88 points on parliament speech. Scarce public data is enough for strong open Turkish
@@ -405,7 +405,7 @@ fall into 140 clusters, 52 of which hold one clip and 3 more than 50.
 \node[box, above=0.16in of norm] (ref) {reference text\\at the pinned commit};
 \node[ours, below=0.42in of audio] (boot) {paired block bootstrap\\resample whole blocks};
 \node[box, right=0.22in of boot] (ci) {95\% interval and $p$\\per normalizer};
-\node[ours, right=0.22in of ci] (holm) {Holm's step-down\\over 44 comparisons};
+\node[ours, right=0.22in of ci] (holm) {Holm's step-down\\over 52 comparisons};
 \node[box, right=0.22in of holm] (verdict) {win, or\\tie or loss};
 \draw[arr] (audio) -- (dec);
 \draw[arr] (dec) -- (norm);
@@ -482,7 +482,7 @@ decision near the threshold rests on Monte Carlo noise.
 
 A comparison counts as a \textbf{win} for our model only if its block interval lies wholly below zero under
 tr-norm-v1 and under tr-norm-v2, and the comparison survives Holm's correction. Otherwise it is a tie or a loss, and
-we call it that. Each model has $m = 44$ comparisons over the four sets, and each comparison $c$ gets the larger of
+we call it that. Each model has $m = 52$ comparisons over the four sets, and each comparison $c$ gets the larger of
 its two block $p$ values, $p_c = \max(p_c^{\text{v1}}, p_c^{\text{v2}})$. Holm's step-down procedure
 \citep{holm1979} sorts them, $p_{(1)} \le p_{(2)} \le \dots \le p_{(m)}$, and finds the first rank that fails its
 threshold:
@@ -490,7 +490,7 @@ threshold:
 k^{*} = \min\Bigl\{k : p_{(k)} > \frac{\alpha}{m - k + 1}\Bigr\}, \qquad \alpha = 0.05.
 \end{equation}
 The comparisons ranked before $k^{*}$ survive, and those of them whose intervals meet the rule above are the wins.
-The procedure keeps the chance of even one false win among the 44 at or below 5\%, without assuming the comparisons
+The procedure keeps the chance of even one false win among the 52 at or below 5\%, without assuming the comparisons
 are independent.
 
 \subsection{Why the blocks matter}
@@ -507,11 +507,12 @@ each model under tr-norm-v1. A value above 1 means the blocks widen the interval
 Does resampling blocks change anything in practice? For every comparison we also computed the interval over single
 utterances, which is reported beside the block interval and decides nothing. Figure~\ref{fig:blocks} shows the ratio
 of the two widths. On FLEURS the block interval is a median of 1.22 times as wide for Kashgari and 1.24 times for
-Bitig, which is what repeated sentences predict. On MediaSpeech the medians are 1.38 and 1.24, and one comparison
+Bitig, which is what repeated sentences predict. On MediaSpeech the medians are 1.38 and 1.23, and one comparison
 reaches 3.16, which fits a set where three clusters hold more than 50 clips each. On Common Voice, where most speakers
-have one or two clips, the medians are 1.06 and 1.05.
+have one or two clips, the medians are 1.07 and 1.06.
 
-Parliament goes the other way: the medians are 0.96 and 0.93, so the block interval is often narrower. With only 10
+Parliament goes the other way: the medians are 0.97 and 1.11, and the block interval is the narrower one in 7 of
+Kashgari's 12 comparisons and in 6 of Bitig's 12. With only 10
 sessions the bootstrap has few units to resample, and inference from few groups is known to understate the spread
 \citep{cameron2008}. We therefore do not rest the parliament result on its interval alone.
 Section~\ref{sec:sessions} checks it session by session.
@@ -572,7 +573,7 @@ MediaSpeech, centred almost exactly on it, and Bitig on parliament, just to its 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\linewidth]{figures/forest.pdf}
-\caption{\textbf{All 44 comparisons of each model,} our model minus each system on each sealed set, with 95\% block
+\caption{\textbf{All 52 comparisons of each model,} our model minus each system on each sealed set, with 95\% block
 bootstrap intervals under tr-norm-v1. The axis is linear between $-2$ and 2 and logarithmic outside. A filled marker
 is a win after Holm's correction, an open marker a tie or a loss. Appendix Table~\ref{tab:all} lists the numbers.}
 \label{fig:forest}
@@ -591,7 +592,7 @@ much wider interval points to a few utterances with many errors in the Transform
 inference pipelines are therefore of the same size as some differences between models, which is why our own
 baseline is decoded exactly like our models.
 
-Over all four sets, Kashgari passes 32 of its 44 comparisons and Bitig 31 of 44, after Holm's correction.
+Over all four sets, Kashgari passes 39 of its 52 comparisons and Bitig 38 of 52, after Holm's correction.
 
 \subsection{The research line against the commercial line}
 \label{sec:lines}
@@ -605,7 +606,7 @@ Over all four sets, Kashgari passes 32 of its 44 comparisons and Bitig 31 of 44,
 \end{figure}
 
 Kashgari and Bitig are scored on the same utterances, so their difference has a paired interval of its own
-(Figure~\ref{fig:lines}). These four differences are not part of the 44 comparisons, so we report them without
+(Figure~\ref{fig:lines}). These four differences are not part of the 52 comparisons, so we report them without
 Holm's correction. On FLEURS the two lines tie, at $-0.16$ points ($-0.48$ to $0.17$). Kashgari is ahead on Common
 Voice by 0.70 points ($-1.09$ to $-0.32$) and on parliament by 2.88 ($-3.17$ to $-2.55$), and Bitig is ahead on
 MediaSpeech by 1.12 ($0.27$ to $1.99$). Both normalizers give the same picture. Kashgari's parliament lead is in
@@ -616,14 +617,13 @@ most where it matches the test audio, and it does not stand in for news speech.
 \subsection{What the pre-registration asked, and what happened}
 The protocol set three claims in advance, before we had a single sealed score, and the sealed runs met none of them.
 \begin{enumerate}
-  \item \textbf{Lower WER than every open model we measured, on all four sets.} Not met. On MediaSpeech, five open models are
-    ahead of Kashgari and three tie it. On Common Voice, balbal-v2-manas ties it (0.22 [$-0.28$, 0.73]).
+  \item \textbf{Lower WER than every open model we measured, on all four sets.} Not met. On MediaSpeech, six open models are ahead of Kashgari and three tie it. On Common Voice, balbal-v2-manas ties it (0.22 [$-0.28$, 0.73]).
   \item \textbf{The same against the APIs whose terms allow benchmarking.} Not met. Gemini ties Kashgari on FLEURS,
     and on Common Voice both Speechmatics ($-0.13$ [$-0.71$, 0.44]) and Gemini ($-0.50$ [$-1.15$, 0.16]) tie it.
   \item \textbf{Kashgari below 3.1\% WER on FLEURS.} Not met. It scored 4.53\%.
 \end{enumerate}
 So this paper makes no claim that either model is the most accurate Turkish system. What holds is narrower: the
-32 and 31 comparisons above, each won under both normalizers and after Holm's correction.
+39 and 38 comparisons above, each won under both normalizers and after Holm's correction.
 
 \subsection{Outside boards}
 \label{sec:boards}
@@ -631,6 +631,8 @@ Two public boards ran the models themselves, and Table~\ref{tab:boards} gives th
 TurkASR-Bench the top five sit within 0.33 points of each other. The board's own paired bootstrap cannot tell any two
 neighbours it tested among them apart, and it has not yet tested the two Kroko models added on 11 December, so we do not read those ranks as a win. On COSMOS, Kashgari is the first open model by 0.09 points,
 and the seven systems ahead of it are closed.
+
+Since the board has not compared the Kroko models yet, we ran both of them on our four sealed sets ourselves, decoded as their own example does, and added them to the comparisons above. Both of our models make fewer errors than both Kroko models on FLEURS, Common Voice and parliament. On MediaSpeech, Kroko 64 is ahead of Kashgari by 1.20 points (0.40 to 2.06) and ties Bitig at 0.08 ($-0.55$ to 0.78). Kroko 128 writes nothing for any of the 716 Common Voice clips of 2 seconds or less. We did not plan this check in advance, but on the 1,284 longer clips its WER is still 25.84 against 5.58 for Kashgari.
 
 \begin{table}[t]
 \centering
@@ -799,11 +801,11 @@ laptop RTX 4050, 6 GB & 40 (501 s) & int8\_float16, VAD & Kashgari & 0.081 \\
 \paragraph{RQ1: public data alone} Fine-tuned on public speech only and trained on free notebooks, both models make
 fewer errors than whisper-large-v3 decoded the same way on three of the four sealed sets. Kashgari's WER is 25 to
 32\% lower on FLEURS, Common Voice and parliament, and Bitig's is 9 to 23\% lower on FLEURS, Common Voice and
-MediaSpeech. Kashgari passes 32 of its 44 comparisons after Holm's correction and Bitig 31. On the two read speech
+MediaSpeech. Kashgari passes 39 of its 52 comparisons after Holm's correction and Bitig 38. On the two read speech
 sets, the only ones where we ran them, neither commercial API is significantly better than either model. Gemini 3.5
 Transcribe ties both models on FLEURS and on Common Voice, and the Speechmatics API trails both on FLEURS and ties
 them on Common Voice. Scarce public data was enough for that. It was not enough to come first everywhere: none of the
-three pre-registered claims was met, and five open models make fewer errors than Kashgari on MediaSpeech.
+three pre-registered claims was met, and six open models make fewer errors than Kashgari on MediaSpeech.
 
 \paragraph{RQ2: speech not cleared for commercial use} The research line is ahead of the commercial line by 0.70
 points on Common Voice and by 2.88 on parliament, ties it on FLEURS, and trails it by 1.12 on MediaSpeech

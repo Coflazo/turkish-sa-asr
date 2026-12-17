@@ -167,7 +167,7 @@ def forest():
         ax.set_xticks(ticks, [str(t).replace("-", MINUS) for t in ticks])
         ax.minorticks_off()
         ax.set_title(f"{LABEL[m]} minus system", color=INK)
-        ax.set_xlabel("WER difference, points (symmetric log scale)")
+        ax.set_xlabel("WER difference, points\n(symmetric log scale)")
         ax.grid(axis="y", visible=False)
     axes[0].set_yticks(range(len(rows)), [n if r is None else RIVALS.get(r, r) for n, r in rows])
     for tick, (_, r) in zip(axes[0].get_yticklabels(), rows, strict=True):

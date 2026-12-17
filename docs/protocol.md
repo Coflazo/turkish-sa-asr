@@ -38,7 +38,7 @@ tr-norm-v2, which reads ordinal periods and dotted dates the way the TDK spellin
   Voice has many clips per speaker, and parliament clips come from long sittings, so treating clips as independent
   would make the intervals too narrow. The interval over single utterances is reported next to it and decides nothing.
 * To pass, a comparison needs its block interval wholly below zero under tr-norm-v1 and again under tr-norm-v2.
-* Holm's correction, reported beside the raw intervals, runs over all comparisons of one model (44 for each), with p
+* Holm's correction, reported beside the raw intervals, runs over all comparisons of one model (52 for each), with p
   the larger of its two normalizers' p values.
 * Gemini was run on requests that join several utterances, so its comparisons use the same joined requests, and the
   request is the block.
@@ -51,14 +51,14 @@ tr-norm-v2, which reads ordinal periods and dotted dates the way the TDK spellin
 | Kashgari freeze | 7 Dec 2026, 11:58 | `7d3f0a14f744d783c88a84e4c660fe12a3435eee2640ab4dccaba7faade71c89` |
 | Bitig freeze | 7 Dec 2026, 22:07 | `cca8f077e2baea1e5b7ed5e5fb76f1d1b91e4821cb475b033518e45bd2cf14ef` |
 | Scoring rules | 8 Dec 2026, 00:52 | `ab5add9dac31864ea67dafd440c6d99b293bf2d5533af2fa6a51b732d90df8bc` |
+| Kroko rivals | 16 Dec 2026, 18:46 | `9f0471bb956a21902ba95a6102bbecc1db4fbc6c52b90b4105be460ce38da07d` |
 
 The files themselves stay private because they name training details. The hashes fix their content, so they can be
 checked if they are ever released.
 
 The protocol set three claims in advance, and I report all three:
 
-1. Lower WER than every open model I measured, on all four sets. Not met: on MediaSpeech Kashgari is behind five
-   open models and ties three, and on Common Voice balbal-v2-manas ties it.
+1. Lower WER than every open model I measured, on all four sets. Not met: on MediaSpeech Kashgari is behind six open models and ties three, and on Common Voice balbal-v2-manas ties it.
 2. The same against the commercial APIs whose terms let me benchmark them (Gemini and Speechmatics). Not met: Gemini
    ties Kashgari on FLEURS, and both APIs tie it on Common Voice.
 3. Kashgari below 3.1% WER on FLEURS. Not met: 4.53% under tr-norm-v1.
